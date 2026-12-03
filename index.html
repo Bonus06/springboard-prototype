@@ -2833,7 +2833,7 @@ R.welcome=()=>`<div class="welcome">
     <button type="button" class="sso" data-a="sso"><span class="lg cmu">CMU</span>Continue with CMU account</button>
     <button type="button" class="sso" data-a="sso"><span class="lg ll"><img src="${LLMARK}" alt=""></span>Continue with Lifelong</button>
   </div></div>`;
-R.login=()=>`${topbar("",true)}<div class="auth">
+R.login=()=>`${topbar("",true).replace('class="ib"','class="ib ib-vis"')}<div class="auth">
   <div class="auth-h"><img src="${MARK}" alt=""><h1 id="h1" tabindex="-1">Welcome Back!</h1><p>เข้าสู่ระบบเพื่อดูงานที่เหมาะกับคุณ</p></div>
   <form class="form" style="padding:0" id="loginf">
     <div><label class="lbl" for="lg-u">Username หรือ E-mail</label><input class="inp" id="lg-u" type="email" inputmode="email" autocomplete="username" placeholder="name@cmu.ac.th" aria-describedby="lg-u-e"><p class="ferr" id="lg-u-e" hidden></p></div>
@@ -2847,7 +2847,7 @@ R.login=()=>`${topbar("",true)}<div class="auth">
   <button type="button" class="sso" data-a="sso"><span class="lg ll"><img src="${LLMARK}" alt=""></span>Continue with Lifelong</button>
   <p class="priv" style="justify-content:center">${ic("info")}ต้นแบบ: กรอกอะไรก็ได้ ไม่มีการส่งข้อมูลจริง</p></div>`;
 R.role=()=>{const r=(k,t,d,i,bg,fg,off)=>`<button type="button" class="role" data-a="rolesel" data-v="${k}" aria-pressed="${S.roleSel===k}" ${off?"disabled":""}><span class="ri" style="background:${bg};color:${fg}">${ic(i)}</span><span><b>${t}</b><span>${d}</span></span><span class="chk">${ic("check")}</span></button>`;
- return `${topbar("",true)}<div class="auth"><div class="auth-h"><img src="${MARK}" alt=""><h1 id="h1" tabindex="-1">คุณคือใคร?</h1><p>เลือกครั้งเดียวตอนสมัคร เพื่อเปิดเมนูที่ตรงกับคุณ</p></div>
+ return `${topbar("",true).replace('class="ib"','class="ib ib-vis"')}<div class="auth"><div class="auth-h"><img src="${MARK}" alt=""><h1 id="h1" tabindex="-1">คุณคือใคร?</h1><p>เลือกครั้งเดียวตอนสมัคร เพื่อเปิดเมนูที่ตรงกับคุณ</p></div>
   <div class="roles" role="group" aria-label="บทบาท">${r("student","Student","นักศึกษา มช. หางานและพัฒนาทักษะ","cap","#FFE3D3","#712319")}${r("employer","Entrepreneur","กิจการที่อยากจ้างนักศึกษา","building","#D4E6BD","#1A1A1A")}${r("mentor","Mentor","พี่เลี้ยงดูแลนักศึกษา · เปิดเฟสถัดไป","users","#F0ECEA","#5E5551",true)}</div>
   <button type="button" class="btn btn-g btn-blk" data-a="rolego" style="margin-top:auto">ต่อไป ${ic("chev-r")}</button></div>`;};
 const obSteps=n=>`<div class="steps" aria-label="ขั้นที่ ${n} จาก 3">${[1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div>`;
