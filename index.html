@@ -2582,6 +2582,56 @@ tr.clk:focus-visible{outline:2px solid #F37449;outline-offset:-2px}
 .topbar .ib-vis{margin:8px 0 0 16px;background:#fff;color:#1A1A1A;box-shadow:inset 0 0 0 1.5px #E2D2C9,0 2px 8px rgba(113,35,25,.10)}
 .topbar .ib-vis:hover{background:#FFF1EB;box-shadow:inset 0 0 0 1.5px #F37449,0 2px 8px rgba(113,35,25,.12)}
 .topbar .ib-vis .ic{width:24px;height:24px;stroke-width:2.5}
+/* v197 job-post form: type, place, time cases, pay, payment */
+.jfs{display:flex;flex-direction:column;gap:20px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 12px}
+.jfs .row2>div{min-width:0}
+.jfs input[type=date]{min-width:0;width:100%}
+.jfs-h{font-size:1.0625rem;margin:0}
+.jq{display:flex;align-items:center;gap:8px;font-weight:600;font-size:0.9375rem;margin:0 0 10px;color:#1A1A1A}
+.jq-n{width:24px;height:24px;border-radius:50%;background:#FAD0C2;color:#712319;display:grid;place-items:center;font-family:"Poppins";font-size:0.8125rem;font-weight:600;flex:none}
+.jq-s{margin-left:auto;font-weight:400;font-size:0.75rem;color:var(--muted);background:#FAF6F3;border-radius:99px;padding:2px 10px}
+.jopts{display:grid;gap:8px}
+.jopts.two{grid-template-columns:1fr 1fr}
+.jopts.three{grid-template-columns:repeat(3,1fr)}
+.jopt{display:flex;align-items:center;gap:10px;text-align:left;min-height:52px;padding:10px 12px;border-radius:14px;border:1.5px solid var(--line);background:#fff;color:var(--ink2);transition:border-color .2s,background .2s,transform .35s var(--spring)}
+.jopt:active{transform:scale(.98)}
+.jopts.three .jopt{flex-direction:column;justify-content:center;text-align:center;gap:4px;padding:10px 6px}
+.jopts.three .jo-r{display:none}
+.jo-i{width:32px;height:32px;border-radius:10px;background:#FAF6F3;display:grid;place-items:center;flex:none}
+.jo-i .ic{width:18px;height:18px}
+.jopts.three .jo-i{background:none;width:auto;height:auto}
+.jo-t{display:grid;gap:1px;flex:1;min-width:0}
+.jo-t b{font-weight:500;font-size:0.875rem;color:#1A1A1A}
+.jo-t small{font-size:0.75rem;color:var(--muted)}
+.jo-r{width:20px;height:20px;border-radius:50%;border:2px solid #E2D2C9;flex:none;transition:border .2s}
+.jopt[aria-pressed="true"]{border-color:#F37449;background:#FFF1EB}
+.jopt[aria-pressed="true"] .jo-i{background:#FAD0C2;color:#712319}
+.jopts.three .jopt[aria-pressed="true"] .jo-i{background:none}
+.jopt[aria-pressed="true"] .jo-r{border:6px solid #F37449}
+.jsub{margin-top:12px}
+.jtime{display:flex;flex-direction:column;gap:14px}
+.jsched{display:flex;flex-direction:column;gap:8px}
+.jsched-h{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.jsched-h .linkb{display:inline-flex;align-items:center;gap:4px;font-size:0.8125rem;min-height:40px}
+.jsched-h .linkb .ic{width:16px;height:16px}
+.jd-list{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.jd-row{display:grid;grid-template-columns:86px minmax(0,1fr) 8px minmax(0,1fr) 26px;align-items:center;gap:4px;padding:6px 8px;background:#FCFAF8}
+.jd-row+.jd-row{border-top:1px solid var(--line)}
+.jd-row.on{background:#fff}
+.jd-day{display:flex;align-items:center;gap:8px;min-height:44px;font-size:0.875rem;color:var(--muted);cursor:pointer}
+.jd-row.on .jd-day{color:#1A1A1A;font-weight:500}
+.jd-day input{width:20px;height:20px;accent-color:#F37449;flex:none}
+.jd-t{min-height:40px;padding:6px 4px;font-size:0.8125rem;font-family:"Poppins";min-width:0;width:100%;text-align:center}
+.jd-t::-webkit-calendar-picker-indicator{display:none}
+.jd-t::-webkit-datetime-edit{padding:0}
+.jd-t:disabled{opacity:.45;background:#FAF6F3}
+.jd-to{text-align:center;color:var(--muted)}
+.jd-p{font-size:0.6875rem;color:#712319;text-align:center}
+.jd-err{grid-column:1/-1;margin:0 0 4px}
+.jwk{display:flex;align-items:center;gap:8px;font-size:0.875rem;background:#EEF6E6;color:#2F5A2E;border-radius:12px;padding:10px 12px;margin:0}
+.jwk .ic{width:16px;height:16px;flex:none}
+.jwk b{font-family:"Poppins";font-weight:600}
+.junit{flex:none;font-size:0.875rem;font-weight:500;color:#712319;background:#FFF1EB;border-radius:10px;padding:10px 12px;white-space:nowrap}
 </style>
 
 <div class="studio">
@@ -2790,7 +2840,7 @@ function card(j){
     <div class="cv" style="${cover(c)}">${ic(c.ic)}<div class="tg">${tags.join("")}</div><button type="button" class="mt" data-a="match" data-id="${j.id}" aria-label="ทักษะตรง ${j.match}% แตะเพื่อดูคำอธิบาย"><span class="ring" style="--m:${j.match}"></span>ตรง ${j.match}%</button></div>${heartBtn(j)}
     <div class="bd"><p class="shop"><span class="lg" style="background:${c.c1}">${s.ini}</span><span>${esc(j.shopN||s.n)}</span>${ic("shield","")}</p>
       <h3><button type="button" data-a="job" data-id="${j.id}">${esc(j.t)}</button></h3>
-      <p class="meta">${ic("pin")}<span>${esc(j.place)}</span></p>
+      <p class="meta">${ic("pin")}<span>${esc(j.place)}</span></p>${j.sched?`<p class="meta">${ic("clock")}<span>${esc(j.sched)}</span></p>`:""}
       <div class="ft"><div><small>ค่าตอบแทน</small><span class="price">${tok(16,"tki")}${fmt(j.pay)}<small> /${j.u}</small></span></div></div></div></article>`;
 }
 function homeJobs(){ const k=S.hcat||"", all=JOBS.filter(j=>!k||j.cat===k).sort((a,b)=>b.match-a.match), list=all.slice(0,3);
@@ -3117,14 +3167,14 @@ R.feedback=()=>{ if(S.fbDone) return wrapApp(`<header class="topbar"><button typ
 /* employer */
 const SKOPT=["comm","canva","caption","service","team","photo","english","sheets"], DEVOPT=["plan","insight","brand","present","eventops","problem","lead","dash"];
 const BTYPES=[["food","ร้านอาหาร","coffee"],["craft","หัตถกรรม","pen"],["edu","การศึกษา","book"],["event","อีเวนต์","ticket"],["tech","เทคโนโลยี","code"],["other","อื่น ๆ","grid"]];
-R.eob=()=>{const e=S.eobf||(S.eobf={step:1,name:"ล้านนาคราฟต์ สตูดิโอ",type:"craft",pos:"ผู้ช่วยทำคอนเทนต์โซเชียลมีเดีย",pay:"3,500",u:"โปรเจกต์",hasTax:true,pin:false,docs:new Set(),req:new Set(["canva","caption"]),dev:new Set(["plan","insight"])});
+R.eob=()=>{const e=S.eobf||(S.eobf={step:1,name:"ล้านนาคราฟต์ สตูดิโอ",type:"craft",pos:"ผู้ช่วยทำคอนเทนต์โซเชียลมีเดีย",pay:"60",u:"ชม.",jt:"hour",loc:"hybrid",addr:"ช้างคลาน อ.เมือง เชียงใหม่",part:"ถ่ายรูปสินค้าที่ร้าน สัปดาห์ละครั้ง",tm:"fixed",due:"2027-01-20",est:"6",sd:"2026-12-07",ed:"2027-02-05",wh:"8",days:JWDAYS.map((_,i)=>i===0?{on:true,a:"17:00",b:"20:00"}:i===4?{on:true,a:"13:00",b:"18:00"}:{on:false,a:"09:00",b:"12:00"}),pm:"edon",hasTax:true,pin:false,docs:new Set(),req:new Set(["canva","caption"]),dev:new Set(["plan","insight"])});
  const job=S.scr==="epost", st=e.step, n=job?(st===3?2:1):(st===4?2:1);
  const ttl=job?(st===3?"ตรวจก่อนส่ง":"รายละเอียดงาน"):(st===4?"ตรวจข้อมูลร้าน":"ข้อมูลร้าน");
  const sub=job?(st===3?"นี่คือการ์ดที่นักศึกษาจะเห็นในหน้าแรก":"บอกให้ชัดว่างานต้องใช้อะไร และนักศึกษาจะได้อะไรกลับไป"):(st===4?"ตรวจให้ครบก่อนส่ง วิทยาลัยฯ ใช้ข้อมูลนี้ยืนยันว่าร้านมีอยู่จริง":"กรอกครั้งเดียว · นักศึกษาเห็นชื่อ ประเภท และย่านของร้าน ส่วนเลขผู้เสียภาษีและเอกสารใช้ตรวจสอบเท่านั้น");
  const bars=`<div class="steps" aria-label="ขั้นที่ ${n} จาก 2">${[1,2].map(k=>`<i class="${k<=n?"on":""}"></i>`).join("")}</div>`;
  const head=`<header class="topbar"><button type="button" class="ib" data-a="eback" aria-label="ย้อนกลับ">${ic("chev-l")}</button><h1 id="h1" tabindex="-1">${job?"ลงประกาศงาน":"สร้างโปรไฟล์ร้าน"}</h1>${!job&&S.emp.fresh?`<button type="button" class="skipb" data-a="eskip">ข้ามไปก่อน</button>`:'<span class="sp"></span>'}</header>${bars}<div class="ob-h"><small>ขั้นที่ ${n} จาก 2</small><h2 style="font-size:1.5rem;margin-top:2px">${ttl}</h2><p>${sub}</p></div>`;
  const chip=(g,k)=>`<button type="button" class="chip${g==="dev"?" dev":""}" data-a="echip" data-g="${g}" data-v="${k}" aria-pressed="${e[g].has(k)}">${SK[k]}</button>`;
- const pj={id:0,shop:"lc",shopN:e.name||"ชื่อร้าน",cat:"mkt",t:e.pos||"ชื่อตำแหน่ง",pay:+String(e.pay).replace(/\D/g,"")||0,u:e.u,place:"ช้างคลาน + ออนไลน์",match:88,post:0,req:[...e.req],dev:[...e.dev]};
+ const pj={id:0,shop:"lc",shopN:e.name||"ชื่อร้าน",cat:"mkt",t:e.pos||"ชื่อตำแหน่ง",pay:+String(e.pay).replace(/\D/g,"")||0,u:JTYPES.find(t=>t[0]===e.jt)[4],place:jPlaceText(e),sched:jSchedText(e),match:88,post:0,req:[...e.req],dev:[...e.dev]};
  let body, foot;
  if(st===1){
   body=`<div class="shop-hero"><button type="button" class="sh-cover" data-a="toast" data-m="เลือกภาพหน้าร้าน (จำลอง)">${ic("camera")}เพิ่มภาพหน้าร้าน</button><div class="sh-logo"><span>${e.name==="ล้านนาคราฟต์ สตูดิโอ"?"LC":esc(Array.from(e.name||"?")[0])}</span><button type="button" class="cam" data-a="toast" data-m="เลือกโลโก้ร้าน (จำลอง)" aria-label="เปลี่ยนโลโก้">${ic("camera")}</button></div></div>
@@ -3143,13 +3193,11 @@ R.eob=()=>{const e=S.eobf||(S.eobf={step:1,name:"ล้านนาคราฟ�
   foot=`<button type="button" class="btn btn-g" data-a="estep" data-v="4">ตรวจข้อมูลก่อนส่ง ${ic("chev-r")}</button>`;
  } else if(st===2){
   body=`<div><label class="lbl" for="e-pos">ตำแหน่งงาน</label><input class="inp" id="e-pos" data-live="pos" value="${esc(e.pos)}"></div>
+   <div><label class="lbl" for="e-d">รายละเอียดงาน</label><textarea class="inp" id="e-d">ทำโพสต์ Facebook และ Instagram 8 โพสต์ในหนึ่งเดือน</textarea></div>
    <div><label class="lbl" for="e-q">คุณสมบัติที่ต้องการ</label><input class="inp" id="e-q" value="ใช้ Canva ได้ มีตัวอย่างโพสต์"></div>
    <div class="skpick"><p class="lbl">${ic("listcheck")}Skill ที่งานนี้ต้องใช้</p><div class="chips">${SKOPT.concat(e.cx?.req||[]).map(k=>chip("req",k)).join("")}${addBtn("req","eob","พิมพ์ทักษะ เช่น ถ่ายวิดีโอสั้น")}</div></div>
    <div class="skpick dev"><p class="lbl">${ic("trend")}Skill ที่นักศึกษาจะได้พัฒนา</p><div class="chips">${DEVOPT.concat(e.cx?.dev||[]).map(k=>chip("dev",k)).join("")}${addBtn("dev","eob","พิมพ์ทักษะที่นักศึกษาจะได้")}</div></div>
-   <div><label class="lbl" for="e-pay">ค่าตอบแทน</label><div class="payrow"><span class="baht" aria-hidden="true">${tok(20,"tki")}</span><input class="inp" id="e-pay" data-live="pay" inputmode="numeric" value="${esc(e.pay)}"><div class="seg" role="group" aria-label="หน่วย">${["ชม.","วัน","โปรเจกต์"].map(u=>`<button type="button" data-a="eunit" data-v="${u}" aria-pressed="${e.u===u}">/${u}</button>`).join("")}</div></div></div>
-   <div class="row2"><div><label class="lbl" for="e-h">ชั่วโมงต่อสัปดาห์</label><div class="sfx-in"><input class="inp" id="e-h" inputmode="numeric" maxlength="2" value="8"><span>ชม.</span></div></div><div><label class="lbl" for="e-w">ระยะเวลางาน</label><select class="inp" id="e-w">${["1 สัปดาห์","2 สัปดาห์","4 สัปดาห์","8 สัปดาห์","ทั้งภาคการศึกษา"].map(o=>`<option ${o==="4 สัปดาห์"?"selected":""}>${o}</option>`).join("")}</select></div></div>
-   <div><label class="lbl" for="e-s">วันเริ่มงาน</label><input class="inp" id="e-s" type="date" value="2026-11-18"></div>
-   <div><label class="lbl" for="e-d">รายละเอียดงาน</label><textarea class="inp" id="e-d">ทำโพสต์ Facebook และ Instagram 8 โพสต์ในหนึ่งเดือน</textarea></div>`;
+   ${jFormHTML(e)}`;
   foot=`<button type="button" class="btn btn-g" data-a="estep" data-v="3">ดูตัวอย่างประกาศ ${ic("eye")}</button>`;
  } else if(st===4){
   const bt=BTYPES.find(b=>b[0]===e.type)||BTYPES[5];
@@ -3161,13 +3209,78 @@ R.eob=()=>{const e=S.eobf||(S.eobf={step:1,name:"ล้านนาคราฟ�
  } else {
   body=`<div class="pvwrap">${card(pj)}</div>
    <div class="sum"><div class="sum-h"><b>ประกาศงาน</b><button type="button" class="linkb" data-a="estep" data-v="2">${ic("edit")}แก้ไข</button></div>
-    <div class="r"><span>ตำแหน่ง</span><b>${esc(e.pos)}</b></div><div class="r"><span>ค่าตอบแทน</span><b class="price" style="font-size:1rem">${tok(16,"tki")}${fmt(pj.pay)}<small> /${e.u}</small></b></div>
+    <div class="r"><span>ตำแหน่ง</span><b>${esc(e.pos)}</b></div><div class="r"><span>ประเภทงาน</span><b>${JTYPES.find(t=>t[0]===e.jt)[1]}</b></div><div class="r"><span>สถานที่</span><b>${esc(jPlaceText(e))}</b></div>${e.loc==="hybrid"&&e.part?`<div class="r"><span>ทำที่ร้าน</span><b>${esc(e.part)}</b></div>`:""}<div class="r"><span>เวลา</span><b>${e.jt==="hour"?`${thDate(e.sd)} – ${thDate(e.ed)}<br>`:""}${esc(jSchedText(e))}</b></div><div class="r"><span>ค่าตอบแทน</span><b class="price" style="font-size:1rem">${tok(16,"tki")}${fmt(pj.pay)}<small> ต่อ${JTYPES.find(t=>t[0]===e.jt)[5]}</small></b></div><div class="r"><span>ช่องทางจ่าย</span><b>${JPAYS.find(p=>p[0]===e.pm)[1]}</b></div>
     <div class="r col"><span>Skill ที่ใช้</span><div class="chips">${[...e.req].map(k=>`<span class="sk">${SK[k]}</span>`).join("")||"—"}</div></div>
     <div class="r col"><span>Skill ที่จะได้พัฒนา</span><div class="chips">${[...e.dev].map(k=>`<span class="sk dev">${SK[k]}</span>`).join("")||"—"}</div></div></div>
    <div class="lock-note" style="background:var(--warn-soft);color:var(--warn-ink)">${ic("info")}<span>${S.emp.shopSt==="pending"?"ร้านยังรอวิทยาลัยฯ ตรวจ · ประกาศนี้จะขึ้นให้นักศึกษาเห็นหลังร้านผ่านการตรวจ":"วิทยาลัยฯ ตรวจประกาศภายใน 1–2 วันทำการ แล้วจะขึ้นให้นักศึกษาเห็นทันที"}</span></div>`;
   foot=`<button type="button" class="btn btn-o" data-a="estep" data-v="2">ย้อนกลับ</button><button type="button" class="btn btn-g" data-a="eobdone">ส่งประกาศ ${ic("check")}</button>`;
  }
  return `${head}<div class="form">${body}</div><div class="foot-act">${foot}</div>`;};
+/* v197 job-post form: options are data so new types (e.g. internship) can be added later */
+const JTYPES=[["piece","งานรายชิ้น / รายโครงการ","จ่ายตามชิ้นงาน ส่งตามกำหนด","file","ชิ้น","ชิ้นงาน"],["hour","งานรายชั่วโมง (part-time)","จ่ายตามชั่วโมงที่ทำจริง","clock","ชม.","ชั่วโมง"]];
+const JLOCS=[["online","ออนไลน์","globe"],["onsite","ที่สถานประกอบการ","building"],["hybrid","ผสม","grid"]];
+const JTIMES=[["flex","ยืดหยุ่น","นักศึกษาจัดเวลาเอง"],["fixed","กำหนดตายตัว","ระบุวันและเวลา"]];
+const JPAYS=[["direct","จ้างตรง","ร้านจ่ายค่าตอบแทนให้นักศึกษาเอง","cash"],["edon","ผ่านระบบทุน มช.","ใช้ Token ที่ร้านเติมไว้ สนับสนุนทุนนักศึกษา","gift"]];
+const JWDAYS=[["จ","จันทร์"],["อ","อังคาร"],["พ","พุธ"],["พฤ","พฤหัสบดี"],["ศ","ศุกร์"],["ส","เสาร์"],["อา","อาทิตย์"]];
+const jMin=t=>{ const m=/^(\d{1,2}):(\d{2})$/.exec(t||""); return m?+m[1]*60+ +m[2]:null; };
+const jPeriod=t=>{ const m=jMin(t); return m==null?"":m<720?"เช้า":m<1020?"บ่าย":"เย็น"; };
+function jWeek(e){ let min=0; e.days.forEach(d=>{ if(!d.on) return; const a=jMin(d.a), b=jMin(d.b); if(a!=null&&b!=null&&b>a) min+=b-a; }); return Math.round(min/6)/10; }
+const jH=h=>String(h).replace(/\.0$/,"");
+const thDate=v=>{ if(!v) return "—"; const [y,m,d]=v.split("-").map(Number); return `${d} ${["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."][m-1]} ${String(y+543).slice(2)}`; };
+function jSchedText(e){
+  if(e.jt==="piece") return `ส่งภายใน ${thDate(e.due)} · ประมาณ ${jH(e.est||0)} ชม.`;
+  if(e.tm==="flex") return `${jH(e.wh||0)} ชม./สัปดาห์ · จัดเวลาเอง`;
+  const on=e.days.map((d,i)=>[d,i]).filter(([d])=>d.on);
+  const g=[]; on.forEach(([d,i])=>{ const k=`${d.a}–${d.b}`, x=g.find(y=>y.k===k); x?x.d.push(JWDAYS[i][0]):g.push({k,d:[JWDAYS[i][0]]}); });
+  return `${jH(jWeek(e))} ชม./สัปดาห์ · ${g.map(x=>`${x.d.join(" ")} ${x.k}`).join(" · ")||"ยังไม่เลือกวัน"}`; }
+function jPlaceText(e){ const l=JLOCS.find(x=>x[0]===e.loc)[1]; return e.loc==="online"?l:`${l} · ${e.addr||"ยังไม่ระบุที่ตั้ง"}`; }
+function jWeekHTML(e){ const on=e.days.map((d,i)=>[d,i]).filter(([d])=>d.on);
+  const per=on.map(([d,i])=>jPeriod(d.a)?`${JWDAYS[i][0]} ${jPeriod(d.a)}`:"").filter(Boolean).join(" · ");
+  return on.length?`${ic("clock")}<span>รวม <b>${jH(jWeek(e))} ชม./สัปดาห์</b>${per?` · ${per}`:""}</span>`:`${ic("info")}<span>ติ๊กวันที่ต้องทำงานอย่างน้อย 1 วัน</span>`; }
+function jDayRow(e,i){ const d=e.days[i], dis=d.on?"":"disabled";
+  return `<div class="jd-row${d.on?" on":""}" id="jd-${i}"><label class="jd-day"><input type="checkbox" data-day="${i}" ${d.on?"checked":""}><span>${JWDAYS[i][1]}</span></label>
+   <label class="sr" for="jd-a-${i}">เวลาเข้า ${JWDAYS[i][1]}</label><input class="inp jd-t" id="jd-a-${i}" type="time" data-dt="a" data-i="${i}" value="${d.a}" ${dis} aria-describedby="jd-e-${i}">
+   <span class="jd-to" aria-hidden="true">–</span>
+   <label class="sr" for="jd-b-${i}">เวลาออก ${JWDAYS[i][1]}</label><input class="inp jd-t" id="jd-b-${i}" type="time" data-dt="b" data-i="${i}" value="${d.b}" ${dis} aria-describedby="jd-e-${i}">
+   <span class="jd-p" id="jd-p-${i}">${d.on?jPeriod(d.a):""}</span>
+   <p class="ferr jd-err" id="jd-e-${i}" hidden></p></div>`; }
+function jOpt(act,cur,[k,l,h,i]){ return `<button type="button" class="jopt" data-a="${act}" data-v="${k}" aria-pressed="${cur===k}">${i?`<span class="jo-i">${ic(i)}</span>`:""}<span class="jo-t"><b>${l}</b>${h?`<small>${h}</small>`:""}</span><span class="jo-r" aria-hidden="true"></span></button>`; }
+function jFormHTML(e){
+  const unit=JTYPES.find(t=>t[0]===e.jt)[5];
+  const q=(n,t,extra="")=>`<p class="jq"><span class="jq-n">${n}</span>${t}${extra}</p>`;
+  let time;
+  if(e.jt==="piece") time=`<div class="row2"><div><label class="lbl" for="e-due">กำหนดส่งงาน</label><input class="inp" id="e-due" type="date" data-live="due" value="${e.due}" aria-describedby="e-due-e"><p class="ferr" id="e-due-e" hidden></p></div>
+     <div><label class="lbl" for="e-est">ชั่วโมงโดยประมาณ</label><div class="sfx-in"><input class="inp" id="e-est" inputmode="decimal" maxlength="4" data-live="est" value="${esc(e.est)}" aria-describedby="e-est-e e-est-h"><span>ชม.</span></div><p class="ferr" id="e-est-e" hidden></p></div></div>
+     <p class="fhint" id="e-est-h">${ic("info")}ใช้เป็นชั่วโมงสะสมของนักศึกษาเมื่องานเสร็จ</p>`;
+  else time=`<div class="row2"><div><label class="lbl" for="e-sd">วันเริ่ม</label><input class="inp" id="e-sd" type="date" data-live="sd" value="${e.sd}" aria-describedby="e-sd-e"><p class="ferr" id="e-sd-e" hidden></p></div>
+     <div><label class="lbl" for="e-ed">วันสิ้นสุด</label><input class="inp" id="e-ed" type="date" data-live="ed" value="${e.ed}" aria-describedby="e-ed-e"><p class="ferr" id="e-ed-e" hidden></p></div></div>
+    <div><p class="lbl" id="tm-l">เวลาทำงานเป็นแบบไหน</p><div class="jopts two" role="group" aria-labelledby="tm-l">${JTIMES.map(o=>jOpt("jtm",e.tm,o)).join("")}</div></div>
+    ${e.tm==="flex"?`<div><label class="lbl" for="e-wh">ชั่วโมงต่อสัปดาห์</label><div class="sfx-in" style="max-width:180px"><input class="inp" id="e-wh" inputmode="decimal" maxlength="4" data-live="wh" value="${esc(e.wh)}" aria-describedby="e-wh-e"><span>ชม.</span></div><p class="ferr" id="e-wh-e" hidden></p><p class="fhint">${ic("info")}ไม่ต้องระบุวันหรือเวลา นักศึกษาจัดเอง</p></div>`
+    :`<div class="jsched"><div class="jsched-h"><p class="lbl" id="jd-l" style="margin:0">วันและเวลาทำงาน</p><button type="button" class="linkb" data-a="jsame">${ic("copy")}ใช้เวลาเดียวกันทุกวัน</button></div>
+      <div role="group" aria-labelledby="jd-l" class="jd-list">${JWDAYS.map((_,i)=>jDayRow(e,i)).join("")}</div>
+      <p class="ferr" id="jd-e" hidden></p><p class="jwk" id="jwk" aria-live="polite">${jWeekHTML(e)}</p></div>`}`;
+  return `<section class="jfs" aria-labelledby="jfs-h"><h3 id="jfs-h" class="jfs-h">รูปแบบงาน</h3>
+   <div>${q(1,"ประเภทงาน")}<div class="jopts" role="group" aria-label="ประเภทงาน">${JTYPES.map(o=>jOpt("jtype",e.jt,o)).join("")}</div></div>
+   <div>${q(2,"สถานที่ทำงาน")}<div class="jopts three" role="group" aria-label="สถานที่ทำงาน">${JLOCS.map(([k,l,i])=>jOpt("jloc",e.loc,[k,l,"",i])).join("")}</div>
+    ${e.loc!=="online"?`<div class="jsub"><label class="lbl" for="e-addr">ที่ตั้ง</label><input class="inp" id="e-addr" data-live="addr" value="${esc(e.addr)}" placeholder="เช่น ช้างคลาน อ.เมือง เชียงใหม่" aria-describedby="e-addr-e"><p class="ferr" id="e-addr-e" hidden></p></div>`:""}
+    ${e.loc==="hybrid"?`<div class="jsub"><label class="lbl" for="e-part">ส่วนที่ต้องเข้าไปทำที่สถานประกอบการ</label><input class="inp" id="e-part" data-live="part" maxlength="80" value="${esc(e.part)}" placeholder="เช่น ถ่ายรูปสินค้าที่ร้าน สัปดาห์ละครั้ง" aria-describedby="e-part-e"><p class="ferr" id="e-part-e" hidden></p></div>`:""}</div>
+   <div>${q(3,"เวลา",`<small class="jq-s">${e.jt==="piece"?"งานรายชิ้น":"งานรายชั่วโมง"}</small>`)}<div class="jtime">${time}</div></div>
+   <div>${q(4,"ค่าตอบแทน")}<div class="payrow"><span class="baht" aria-hidden="true">${tok(20,"tki")}</span><label class="sr" for="e-pay">ค่าตอบแทน Token ต่อ${unit}</label><input class="inp" id="e-pay" data-live="pay" inputmode="numeric" value="${esc(e.pay)}" aria-describedby="e-pay-e e-pay-h"><span class="junit">ต่อ${unit}</span></div><p class="ferr" id="e-pay-e" hidden></p><p class="fhint" id="e-pay-h">${ic("info")}หน่วยเปลี่ยนตามประเภทงานในข้อ 1</p></div>
+   <div>${q(5,"ช่องทางจ่ายเงิน")}<div class="jopts" role="group" aria-label="ช่องทางจ่ายเงิน">${JPAYS.map(o=>jOpt("jpay",e.pm,o)).join("")}</div></div>
+  </section>`; }
+function jValidate(){ const e=S.eobf; let bad=null; const f=id=>$("#"+id,scr), err=(id,msg)=>{ bad=setErr(f(id),f(id+"-e"),msg)||bad; };
+  const num=v=>+String(v||"").replace(/[^\d.]/g,"");
+  if(e.loc!=="online") err("e-addr",(e.addr||"").trim()?"":"กรอกที่ตั้งสถานประกอบการ");
+  if(e.loc==="hybrid") err("e-part",(e.part||"").trim()?"":"บอกว่าส่วนไหนต้องเข้าไปทำที่สถานประกอบการ");
+  if(e.jt==="piece"){ err("e-due",e.due?"":"เลือกกำหนดส่งงาน"); err("e-est",num(e.est)>0?"":"ชั่วโมงต้องมากกว่า 0"); }
+  else { err("e-sd",e.sd?"":"เลือกวันเริ่ม"); err("e-ed",!e.ed?"เลือกวันสิ้นสุด":e.sd&&e.ed<e.sd?"วันสิ้นสุดต้องไม่ก่อนวันเริ่ม":"");
+    if(e.tm==="flex") err("e-wh",num(e.wh)>0?"":"ชั่วโมงต่อสัปดาห์ต้องมากกว่า 0");
+    else { const de=f("jd-e"); if(!e.days.some(d=>d.on)){ de.hidden=false; de.innerHTML=`${ic("alert")}<span>ติ๊กวันที่ต้องทำงานอย่างน้อย 1 วัน</span>`; bad=bad||f("jd-0")?.querySelector("input"); } else de.hidden=true;
+      e.days.forEach((d,i)=>{ const box=f("jd-e-"+i), a=jMin(d.a), b=jMin(d.b); if(!d.on){ box.hidden=true; return; }
+        const msg=a==null||b==null?"กรอกเวลาเข้าและเวลาออก":b<=a?"เวลาออกต้องหลังเวลาเข้า":""; bad=setErr(f(`jd-${a==null?"a":"b"}-${i}`),box,msg)||bad; }); } }
+  err("e-pay",num(e.pay)>0?"":"ค่าตอบแทนต้องมากกว่า 0");
+  return bad; }
+function jSync(i){ const e=S.eobf, r=$("#jd-"+i,scr); if(!r) return; const d=e.days[i]; r.classList.toggle("on",d.on); $$(".jd-t",r).forEach(x=>x.disabled=!d.on); $("#jd-p-"+i,scr).textContent=d.on?jPeriod(d.a):""; const w=$("#jwk",scr); if(w) w.innerHTML=jWeekHTML(e); }
 const EDOCS=[["reg","หนังสือรับรอง / ทะเบียนพาณิชย์","ถ้ามี ช่วยให้ตรวจผ่านเร็วขึ้น",false,"file","ทะเบียนพาณิชย์.pdf"],["front","ภาพหน้าร้าน 3 ภาพ","เห็นป้ายชื่อร้านและด้านในร้าน",true,"camera","หน้าร้าน 3 ภาพ"],["id","สำเนาบัตรผู้ประสานงาน","เขียนกำกับ «ใช้กับ SpringBoard เท่านั้น»",true,"user","บัตร_ผู้ประสานงาน.jpg"]];
 function docRow(d,up){ const [k,l,h,req,i,f]=d;
   return up?`<div class="updoc on"><span class="ui">${ic("check")}</span><span class="ut"><b>${l}</b><small>${f} · แนบแล้ว</small></span><button type="button" class="linkb" data-a="edocx" data-v="${k}" aria-label="ลบ ${l}">ลบ</button></div>`
@@ -3679,7 +3792,7 @@ vp.addEventListener("click",e=>{
         const miss=EDOCS.filter(d=>d[3]&&!S.eobf.docs.has(d[0])), de=$("#e-doc-e",scr);
         $$(".updoc.bad",scr).forEach(x=>x.classList.remove("bad"));
         if(miss.length){ de.hidden=false; de.textContent=`แนบ «${miss.map(d=>d[1]).join("» และ «")}» ก่อนไปต่อ`; miss.forEach(d=>{ const r=$("#ud-"+d[0]+" .updoc",scr); if(r) r.classList.add("bad"); }); bad=bad||$("#ud-"+miss[0][0]+" .updoc",scr); } else de.hidden=true;
-        if(bad){ bad.focus(); break; } } S.eobf.step=+v; render(); break; }
+        if(bad){ bad.focus(); break; } } if(S.scr==="epost"&&S.eobf.step===2&&+v===3){ const bad=jValidate(); if(bad){ bad.focus(); toast("ตรวจช่องที่ขึ้นสีแดงอีกครั้ง",false); break; } } S.eobf.step=+v; render(); break; }
     case "edoc": { const box=$("#ud-"+v,scr); if(!box) break; box.innerHTML=`<div class="updoc busy"><span class="ui"><span class="spin"></span></span><span class="ut"><b>กำลังอัปโหลด…</b><small>${EDOCS.find(d=>d[0]===v)[1]}</small></span></div>`;
       setTimeout(()=>{ S.eobf.docs.add(v); const b=$("#ud-"+v,scr); if(!b) return; b.innerHTML=docRow(EDOCS.find(d=>d[0]===v),true); b.firstElementChild.classList.add("pop"); const de=$("#e-doc-e",scr); if(de&&EDOCS.every(d=>!d[3]||S.eobf.docs.has(d[0]))) de.hidden=true; toast("แนบไฟล์แล้ว"); },800); break; }
     case "edocx": { S.eobf.docs.delete(v); const b=$("#ud-"+v,scr); if(b){ b.innerHTML=docRow(EDOCS.find(d=>d[0]===v),false); b.firstElementChild.focus(); } break; }
@@ -3688,6 +3801,8 @@ vp.addEventListener("click",e=>{
     case "eunpin": S.eobf.pin=false; $("#locc",scr).innerHTML=locCard(false); break;
     case "btype": { S.eobf.type=v; $$('[data-a="btype"]',scr).forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v)); const o=$("#bt-other",scr), ob=$('[data-a="btype"][data-v="other"]',scr); if(o){ o.hidden=v!=="other"; ob.setAttribute("aria-expanded",v==="other"); if(v==="other") $("#e-bto",scr).focus(); } break; }
     case "echip": { const g=el.dataset.g, set=S.eobf[g]; set.has(v)?set.delete(v):set.add(v); el.setAttribute("aria-pressed",set.has(v)); break; }
+    case "jtype": case "jloc": case "jtm": case "jpay": { const k={jtype:"jt",jloc:"loc",jtm:"tm",jpay:"pm"}[a]; if(S.eobf[k]===v) break; S.eobf[k]=v; rerenderKeep(); const nb=$(`[data-a="${a}"][data-v="${v}"]`,scr); if(nb) nb.focus({preventScroll:true}); break; }
+    case "jsame": { const e=S.eobf, src=e.days.find(d=>d.on); if(!src){ toast("ติ๊กวันที่ต้องทำงานก่อน",false); break; } e.days.forEach((d,i)=>{ if(d.on){ d.a=src.a; d.b=src.b; const A=$("#jd-a-"+i,scr), B=$("#jd-b-"+i,scr); if(A) A.value=d.a; if(B) B.value=d.b; jSync(i); } }); toast(`ใช้เวลา ${src.a}–${src.b} กับทุกวันที่ติ๊กแล้ว`); break; }
     case "eunit": S.eobf.u=v; $$('[data-a="eunit"]',scr).forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v)); break;
     case "eobdone": { S.eobf.step=2; S.hist=[]; const p=S.emp.shopSt==="pending"; go("ehome"); toast(p?"บันทึกประกาศแล้ว · จะขึ้นหลังร้านผ่านการตรวจ":"ส่งประกาศแล้ว · รอวิทยาลัยฯ ตรวจ 1–2 วัน"); break; }
     case "eshopdone": { S.emp.shopSt="pending"; S.emp.fresh=false; S.eobf.step=1; S.hist=[]; go("ehome"); toast("ส่งข้อมูลร้านให้วิทยาลัยฯ ตรวจแล้ว"); break; }
@@ -3730,6 +3845,7 @@ vp.addEventListener("input",e=>{
   const t=e.target;
   if(t.id==="q"){ S.q=t.value; clearTimeout(vp.qt); vp.qt=setTimeout(()=>refreshResults(400),300); }
   if(t.dataset.a==="rng"){ t.style.setProperty("--v",t.value+"%"); const b=$("#rv-"+t.id.slice(2),scr); if(b) b.textContent=t.value; }
+  if(t.dataset.dt&&S.eobf){ const i=+t.dataset.i; S.eobf.days[i][t.dataset.dt]=t.value; jSync(i); const bx=$("#jd-e-"+i,scr); if(bx&&!bx.hidden){ bx.hidden=true; t.removeAttribute("aria-invalid"); } }
   if(t.dataset.live && S.eobf){ S.eobf[t.dataset.live]=t.value; if(t.dataset.live==="name"){ const l=$(".sh-logo span",scr); if(l) l.textContent=t.value==="ล้านนาคราฟต์ สตูดิโอ"?"LC":Array.from(t.value||"?")[0]; } }
   if(t.id==="tk-amt"){ const d=t.value.replace(/\D/g,"").replace(/^0+/,"").slice(0,6); S.emp.camt=d; S.emp.amt=+d||0; t.value=d?fmt(+d):""; syncDonate(); }
   if(t.id==="f-dream") S.ob.dream=t.value;
@@ -3742,7 +3858,7 @@ vp.addEventListener("input",e=>{
   if(t.id==="stuq"){ const q=t.value.trim().toLowerCase(); let any=0; $$(".stu-g",ov).forEach(g=>{ let hit=0; $$(".stu-o",g).forEach(o=>{ const m=!q||o.dataset.q.includes(q); o.hidden=!m; if(m) hit++; }); g.hidden=!hit; any+=hit; }); const n=$(".stu-o.none",ov); if(n) n.hidden=!!q; const em=$("#stu-empty",ov); if(em) em.hidden=!!any; }
   if(t.id==="finq"||t.id==="usrq"){ const q=t.value.trim().toLowerCase(); const rows=$$("tbody tr",scr); rows.forEach(tr=>{ tr.hidden=!!q&&!tr.textContent.toLowerCase().includes(q); }); const em=$("#q-empty",scr); if(em) em.hidden=rows.some(r=>!r.hidden); }
 });
-vp.addEventListener("change",e=>{ const t=e.target; if(t.id==="sortsel"){ S.sort=t.value; refreshResults(300); } if(t.dataset.a==="echk"&&S.eobf){ const g=t.dataset.g; t.checked?S.eobf[g].add(t.value):S.eobf[g].delete(t.value); updatePreview(); }});
+vp.addEventListener("change",e=>{ const t=e.target; if(t.dataset.day!=null&&S.eobf){ const i=+t.dataset.day; S.eobf.days[i].on=t.checked; jSync(i); if(t.checked){ const de=$("#jd-e",scr); if(de) de.hidden=true; } else { const bx=$("#jd-e-"+i,scr); if(bx) bx.hidden=true; } } if(t.id==="sortsel"){ S.sort=t.value; refreshResults(300); } if(t.dataset.a==="echk"&&S.eobf){ const g=t.dataset.g; t.checked?S.eobf[g].add(t.value):S.eobf[g].delete(t.value); updatePreview(); }});
 vp.addEventListener("submit",e=>{ if(e.target.id==="loginf"){ e.preventDefault();
   const u=$("#lg-u",scr), pw=$("#lg-p",scr); let bad=null;
   bad = setErr(u,$("#lg-u-e",scr), !/^\S+@\S+\.\S+$/.test(u.value.trim()) ? (u.value.trim()?"อีเมลไม่ถูกรูปแบบ ตัวอย่าง name@cmu.ac.th":"กรอกอีเมลที่ใช้สมัคร") : "") || bad;
