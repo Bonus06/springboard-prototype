@@ -2632,6 +2632,46 @@ tr.clk:focus-visible{outline:2px solid #F37449;outline-offset:-2px}
 .jwk .ic{width:16px;height:16px;flex:none}
 .jwk b{font-family:"Poppins";font-weight:600}
 .junit{flex:none;font-size:0.875rem;font-weight:500;color:#712319;background:#FFF1EB;border-radius:10px;padding:10px 12px;white-space:nowrap}
+/* v198 post-job summary */
+.sumcta{display:flex;justify-content:space-between;align-items:center;gap:12px;background:#FFF1EB;border-radius:16px;padding:12px}
+.sumcta>span{display:flex;gap:10px;align-items:flex-start;min-width:0}
+.sumcta>span>span{display:grid;gap:2px;min-width:0}
+.sumcta b{font-size:0.875rem;color:#712319;font-weight:600}
+.sumcta small{font-size:0.75rem;color:var(--muted)}
+.sumcta .ic{color:#712319;flex:none;margin-top:2px}
+.sumcta .btn{flex:none}
+.sumdone{display:grid;gap:8px;background:#FCFAF8;border:1px solid var(--line);border-radius:16px;padding:12px}
+.sumdone .tag{justify-self:start}
+.sd-t{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.sd-t .linkb{display:inline-flex;align-items:center;gap:4px;font-size:0.8125rem}
+.sd-t .linkb .ic{width:14px;height:14px}
+.sd-n{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin:0;font-size:0.8125rem;color:var(--muted)}
+.sd-n b{font-family:"Poppins";font-size:1rem;color:#1A1A1A;display:inline-flex;align-items:center;gap:4px}
+.es-who{display:flex;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+.es-who .av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:600;flex:none}
+.es-who div{display:grid;gap:2px;min-width:0}
+.es-who small{font-size:0.75rem;color:var(--muted)}
+.es-calc{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:0.8125rem;color:#2F5A2E;background:#EEF6E6;border-radius:12px;padding:8px 12px;margin:8px 0 0}
+.es-calc .ic{width:16px;height:16px;flex:none}
+.es-calc b{font-family:"Poppins"}
+.es-calc .linkb{margin-left:auto;font-size:0.8125rem;min-height:32px}
+.es-conf{align-items:flex-start;font-size:0.875rem;line-height:1.5}
+.es-conf input{width:20px;height:20px;accent-color:#F37449;flex:none;margin-top:1px}
+.ss-in{border:0;width:100%;text-align:left;font:inherit;cursor:pointer}
+.ss-in span{flex:1}
+.ss-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px}
+.ss-card .tag{justify-self:start}
+.ss-h{display:flex;gap:10px;align-items:center}
+.ss-h .lg{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:600;font-size:0.8125rem;flex:none}
+.ss-h div{display:grid;gap:2px}
+.ss-h small{font-size:0.75rem;color:var(--muted)}
+.ss-n{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ss-n div{background:#FCFAF8;border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.ss-n small{font-size:0.75rem;color:var(--muted)}
+.ss-n b{font-family:"Poppins";font-size:1.125rem;display:inline-flex;align-items:center;gap:4px}
+.ss-note{display:flex;gap:8px;font-size:0.8125rem;color:var(--ink2);margin:0}
+.ss-note .ic{width:16px;height:16px;flex:none;margin-top:2px;color:var(--muted)}
+.ss-act{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 </style>
 
 <div class="studio">
@@ -2798,14 +2838,14 @@ function calGrid(cal){ const lab={c:"มีเรียน",w:"ทำงาน�
    ${WSLOT.map((t,si)=>`<div role="row" class="wk-r"><span role="rowheader" class="wk-t">${t}</span>${cal.map((day,di)=>`<span role="cell" style="--k:${si*7+di}" class="wk-c ${day[si]}${inWin(di,si)?" jw":" out"}" aria-label="${WDAYS[di]} ${t} ${lab[day[si]]}${inWin(di,si)?" · ช่วงที่ร้านต้องการ":""}"></span>`).join("")}</div>`).join("")}</div>
    <div class="wk-lg"><span><i class="f"></i>ว่าง</span><span><i class="c"></i>มีเรียน</span><span><i class="w"></i>ทำงานอื่น</span><span><i class="jw"></i>ช่วงที่ร้านต้องการ</span></div>`; }
 const WORKERS=[
- {n:"กมลชนก ปัญญา",ini:"ก",pos:"ผู้ช่วยทำคอนเทนต์",h:18,max:32,c:4,pend:3},
- {n:"ศุภวิชญ์ ทองดี",ini:"ศ",pos:"ช่างภาพสินค้า",h:26,max:32,c:5,pend:0}];
+ {n:"กมลชนก ปัญญา",ini:"ก",pos:"ผู้ช่วยทำคอนเทนต์",h:18,max:32,c:4,pend:3,jt:"hour",rate:60,sched:"จ 17:00–20:00 · ศ 13:00–18:00",span:"7 ธ.ค. 69 – 5 ก.พ. 70"},
+ {n:"ศุภวิชญ์ ทองดี",ini:"ศ",pos:"ช่างภาพสินค้า",h:26,max:32,c:5,pend:0,jt:"piece",rate:1000,est:6,sched:"ส่งภายใน 20 ม.ค. 70",span:"1 ชิ้นงาน"}];
 
 /* ── state ── */
 const fresh=()=>({view:null,sort:"match",ptStep:0,draft:{},efs:{},efb:{},tickets:[{no:"VOC-2569-0128",t:"ค่าตอบแทน",st:"กำลังดำเนินการ",d:"2 พ.ย.",n:"แอดมินกำลังประสานร้าน · ตอบล่าสุด 3 พ.ย."},{no:"VOC-2569-0097",t:"งานไม่ตรงประกาศ",st:"ปิดแล้ว",d:"12 ต.ค.",n:"ร้านแก้ประกาศให้ตรงกับงานจริงแล้ว"},{no:"VOC-2569-0061",t:"ความปลอดภัย",st:"ปิดแล้ว",d:"20 ก.ย.",n:"ย้ายกะเลิกงานให้ไม่เกิน 20:00 แล้ว"}],tixTab:"open",etickets:[{no:"BIZ-2569-0031",t:"Token / ใบเสร็จ",st:"กำลังดำเนินการ",d:"6 พ.ย.",n:"ฝ่ายการเงินกำลังออกใบเสร็จรับเงินฉบับแก้ไข"},{no:"BIZ-2569-0019",t:"ประกาศงาน / การตรวจสอบ",st:"ปิดแล้ว",d:"22 ต.ค.",n:"ปรับคำอธิบายงานตามคำแนะนำ ประกาศผ่านการตรวจแล้ว"}],efaq:null,work:null,role:"guest",scr:"welcome",hist:[],dev:innerWidth<760?"phone":"phone",saved:new Set([2]),applied:new Set(),
   roleSel:"student",ob:{skills:new Set(["comm","canva","caption"]),ints:new Set(["mkt","design"]),dream:"นักการตลาดดิจิทัล",test:false},
   jobId:1,openPos:0,q:"",cat:null,loading:false,cv:"idle",voc:{topic:null,job:null},fb:{stars:0},
-  emp:{accepted:new Set(),declined:new Set(),amt:500,custom:false,camt:"",donated:0,approved:new Set()},
+  emp:{accepted:new Set(),declined:new Set(),amt:500,custom:false,camt:"",donated:0,approved:new Set()}, sums:{}, sumW:0, esf:null, sack:null,
   adm:{tab:"emp",verified:new Set(),men:{0:0,2:2},vocTab:"stu",job:1,jtab:"apps"},pw:false,sheet:null});
 let S=fresh();
 const T=[];const later=(f,ms)=>{const id=setTimeout(f,ms);T.push(id);return id;};
@@ -2817,10 +2857,10 @@ const SCREENS={
  ob1:{g:"stu",n:"สมัคร 1 · ข้อมูลส่วนตัว",role:"student"}, ob2:{g:"stu",n:"สมัคร 2 · ทักษะ & อาชีพในฝัน",role:"student"}, ob3:{g:"stu",n:"สมัคร 3 · Personality Test",role:"student"},
  ai:{g:"stu",n:"อาชีพในฝัน",role:"student"}, courses:{g:"stu",n:"Skills4life · 6 คอร์ส",role:"student"},
  home:{g:"stu",n:"Home",role:"student",nav:"home"}, search:{g:"stu",n:"ค้นหา / หมวดงาน",role:"student",nav:"home"}, job:{g:"stu",n:"รายละเอียดร้าน & งาน",role:"student"},
- wish:{g:"stu",n:"Wishlist",role:"student",nav:"wish"}, profile:{g:"stu",n:"Profile",role:"student",nav:"profile"}, sapps:{g:"stu",n:"ใบสมัครของฉัน (ใหม่)",role:"student",nav:"profile"}, swork:{g:"stu",n:"ลงเวลาทำงาน",role:"student",nav:"profile"},
+ wish:{g:"stu",n:"Wishlist",role:"student",nav:"wish"}, profile:{g:"stu",n:"Profile",role:"student",nav:"profile"}, sapps:{g:"stu",n:"ใบสมัครของฉัน (ใหม่)",role:"student",nav:"profile"}, swork:{g:"stu",n:"ลงเวลาทำงาน",role:"student",nav:"profile"}, ssum:{g:"stu",n:"สรุปผลงานจากร้าน (ใหม่)",role:"student",nav:"profile"},
  voc:{g:"stu",n:"ช่วยเหลือ (หน้าหลัก)",role:"any",nav:"voc"}, vocform:{g:"stu",n:"ช่วยเหลือ · แจ้งปัญหา",role:"student",nav:"voc"}, vochist:{g:"stu",n:"ช่วยเหลือ · ประวัติเรื่อง",role:"student",nav:"voc"}, vocset:{g:"stu",n:"ช่วยเหลือ · ตั้งค่า",role:"student",nav:"voc"}, feedback:{g:"stu",n:"Feedback รายเดือน",role:"student",nav:"feedback"},
  esignup:{g:"emp",n:"สร้างบัญชีผู้ประกอบการ (ใหม่)",role:"guest"}, eob:{g:"emp",n:"สร้างโปรไฟล์ร้าน + แนบเอกสาร",role:"employer"}, epost:{g:"emp",n:"ลงประกาศงาน",role:"employer"}, ehome:{g:"emp",n:"Home ผู้ประกอบการ",role:"employer",nav:"home"}, eapps:{g:"emp",n:"ผู้สมัคร",role:"employer",nav:"home"},
- estu:{g:"emp",n:"Profile นศ. (มุมผู้ประกอบการ)",role:"employer",nav:"home"}, ework:{g:"emp",n:"Work · นศ. ที่ทำงาน",role:"employer",nav:"work"}, efeedback:{g:"emp",n:"Feedback ถึง Mentor",role:"employer",nav:"feedback"}, eprofile:{g:"emp",n:"โปรไฟล์ร้าน (ใหม่)",role:"employer",nav:"profile"},
+ estu:{g:"emp",n:"Profile นศ. (มุมผู้ประกอบการ)",role:"employer",nav:"home"}, ework:{g:"emp",n:"Work · นศ. ที่ทำงาน",role:"employer",nav:"work"}, esum:{g:"emp",n:"สรุปผลงาน (ใหม่)",role:"employer"}, efeedback:{g:"emp",n:"Feedback ถึง Mentor",role:"employer",nav:"feedback"}, eprofile:{g:"emp",n:"โปรไฟล์ร้าน (ใหม่)",role:"employer",nav:"profile"},
  adash:{g:"adm",n:"Dashboard",role:"admin"}, ausers:{g:"adm",n:"User & Account",role:"admin"}, afin:{g:"adm",n:"Financial & Tax Receipt",role:"admin"}, aedr:{g:"adm",n:"e-Donation Rate (ใหม่)",role:"admin"}, ajobs:{g:"adm",n:"Job Post & Matching",role:"admin"}, ajob:{g:"adm",n:"รายละเอียดประกาศ (ใหม่)",role:"admin"}, avoc:{g:"adm",n:"VOC & Dispute",role:"admin"},
  mentor:{g:"men",n:"Mentor (เฟสถัดไป)",role:"mentor",off:true}};
 const GROUPS=[["start","เริ่มต้น","#F37449"],["stu","นักศึกษา","#D16F8A"],["emp","ผู้ประกอบการ","#88C887"],["adm","แอดมิน","#712319"],["men","Mentor","#B8A9A2"]];
@@ -3144,7 +3184,7 @@ R.vocform=()=>{ const tp=(k,l,i,bg,fg)=>`<button type="button" class="topic" dat
  return wrapApp(`${topbar("แจ้งปัญหา",true)}<div class="form" style="padding-top:4px"><p class="fhint" style="margin:0">${ic("info")}เลือกเรื่อง เล่ารายละเอียด แล้วแอดมินจะติดต่อกลับภายใน 2 วันทำการ</p>
   <div><p class="lbl">เรื่องที่ต้องการแจ้ง</p><div class="topics" role="group" aria-label="เรื่องที่ต้องการแจ้ง">${tp("pay","ค่าตอบแทน","cash","#FFF0D1","#712319")}${tp("safe","ความปลอดภัย","shield","#FDECEA","#712319")}${tp("mis","งานไม่ตรงประกาศ","alert","#F8E1E8","#AF5577")}${tp("other","อื่น ๆ","help","#F0ECEA","#5E5551")}</div></div>
   ${S.role==="employer"?`<div><p class="lbl">เรื่องนี้เกี่ยวกับนักศึกษาคนไหน <span style="color:var(--muted);font-weight:400">(ไม่บังคับ)</span></p>${stuField()}</div>`:""}<div ${S.role==="employer"?"hidden":""}><p class="lbl">สถานประกอบการ <span style="color:var(--muted);font-weight:400">(เลือกจากงานที่ทำอยู่)</span></p><div class="jobpick">${[[1,"lc","ผู้ช่วยทำคอนเทนต์ · ทำอยู่"],[2,"dd","พนักงานร้านกาแฟ · จบแล้ว ต.ค."]].map(([id,sh,l])=>`<button type="button" data-a="vocjob" data-v="${id}" aria-pressed="${S.voc.job===id}"><span class="lg" style="background:${CAT(JOB(id).cat).c1}">${SHOPS[sh].ini}</span><span><b>${esc(SHOPS[sh].n)}</b><small>${l}</small></span></button>`).join("")}</div></div>
-  <div><label class="lbl" for="voc-d">รายละเอียด</label><textarea class="inp" id="voc-d" placeholder="เล่าสิ่งที่เกิดขึ้น วันที่ และสิ่งที่อยากให้ช่วย"></textarea><p class="fhint">${ic("lock")}${S.role==="employer"?"นักศึกษาไม่เห็นเรื่องที่คุณแจ้ง":"ผู้ประกอบการไม่เห็นเรื่องที่คุณแจ้ง"}</p></div>
+  <div><label class="lbl" for="voc-d">รายละเอียด</label><textarea class="inp" id="voc-d" placeholder="เล่าสิ่งที่เกิดขึ้น วันที่ และสิ่งที่อยากให้ช่วย">${esc(S.voc.pre||"")}</textarea><p class="fhint">${ic("lock")}${S.role==="employer"?"นักศึกษาไม่เห็นเรื่องที่คุณแจ้ง":"ผู้ประกอบการไม่เห็นเรื่องที่คุณแจ้ง"}</p></div>
  </div><div class="foot-act" style="position:static"><button type="button" class="btn btn-g" data-a="vocsend" ${S.voc.topic?"":'aria-disabled="true"'}>${ic("send")} ส่งเรื่อง</button></div>`);};
 const MOODS=["","ต้องปรับปรุง","พอใช้","ดี","ดีมาก","ดีมากที่สุด"];
 const LVW=["","เท่าเดิม","ขึ้นนิดหน่อย","ขึ้นพอสมควร","ขึ้นชัดเจน","ขึ้นมาก"];
@@ -3281,6 +3321,45 @@ function jValidate(){ const e=S.eobf; let bad=null; const f=id=>$("#"+id,scr), e
   err("e-pay",num(e.pay)>0?"":"ค่าตอบแทนต้องมากกว่า 0");
   return bad; }
 function jSync(i){ const e=S.eobf, r=$("#jd-"+i,scr); if(!r) return; const d=e.days[i]; r.classList.toggle("on",d.on); $$(".jd-t",r).forEach(x=>x.disabled=!d.on); $("#jd-p-"+i,scr).textContent=d.on?jPeriod(d.a):""; const w=$("#jwk",scr); if(w) w.innerHTML=jWeekHTML(e); }
+/* v198 post-job summary: the only place hours are approved (no clock in/out) */
+const SUMACK={ok:["t-ok","check","นักศึกษายืนยันแล้ว"],dispute:["t-warn","alert","นักศึกษาโต้แย้ง · แอดมินกำลังตรวจ"],wait:["t-grey","clock","รอนักศึกษาตรวจ"]};
+const jtName=jt=>jt==="piece"?"งานรายชิ้น":"งานรายชั่วโมง";
+function sumBlock(w,i){ const sm=S.sums[i];
+  if(!sm) return `<div class="sumcta"><span>${ic("file")}<span><b>ยังไม่สรุปผลงาน</b><small>${jtName(w.jt)} · ${esc(w.sched)}</small></span></span><button type="button" class="btn btn-p btn-sm" data-a="esumgo" data-v="${i}">สรุปผลงาน</button></div>`;
+  const a=SUMACK[sm.ack||"wait"];
+  return `<div class="sumdone"><div class="sd-t"><span class="tag t-ok">${ic("check")}ส่งสรุปแล้ว${sm.edited?" · แก้ไขแล้ว":""}</span><button type="button" class="linkb" data-a="esumgo" data-v="${i}">${ic("edit")}แก้ไขสรุป</button></div>
+   <p class="sd-n"><span>${esc(sm.per)}</span><b>${jH(sm.hrs)} ชม.</b><b>${tok(14,"tki")}${fmt(sm.pay)}</b></p><span class="tag ${a[0]}">${ic(a[1])}${a[2]}</span></div>`; }
+const sumNum=v=>+String(v||"").replace(/[^\d.]/g,"");
+function esumCalc(w,f){ if(w.jt==="piece") return `${ic("info")}<span>งานรายชิ้น · ราคาในประกาศ ${tok(14,"tki")}<b>${fmt(w.rate)}</b> ต่อชิ้นงาน</span>`;
+  const h=sumNum(f.hrs), t=Math.round(h*w.rate); return h>0?`${ic("info")}<span>อัตราในประกาศ ${fmt(w.rate)} × ${jH(h)} ชม. = ${tok(14,"tki")}<b>${fmt(t)}</b></span>${sumNum(f.pay)!==t?`<button type="button" class="linkb" data-a="esumuse" data-v="${t}">ใช้ยอดนี้</button>`:""}`:`${ic("info")}<span>กรอกชั่วโมงรวม ระบบจะคำนวณตามอัตรา ${fmt(w.rate)} ต่อชั่วโมง</span>`; }
+R.esum=()=>{ const i=S.sumW, w=WORKERS[i], old=S.sums[i];
+  const f=S.esf||(S.esf=old?{...old}:{per:w.jt==="piece"?"จบงาน":"รายเดือน · ธ.ค. 2569",mode:w.jt==="piece"?"end":"month",mon:"ธ.ค. 2569",ok:false,hrs:w.jt==="piece"?String(w.est):"31.5",pay:w.jt==="piece"?String(w.rate):"1890",note:w.jt==="piece"?"":"มาสาย 30 นาที วันจันทร์สัปดาห์ที่ 2 · หักตามเวลาจริง"});
+  const piece=w.jt==="piece", end=f.mode==="end";
+  return wrapApp(`<header class="topbar"><button type="button" class="ib" data-a="go" data-to="ework" aria-label="กลับหน้า Work">${ic("chev-l")}</button><h1 id="h1" tabindex="-1">${old?"แก้ไขสรุปผลงาน":"สรุปผลงาน"}</h1><span class="sp"></span></header>
+  <div class="form" style="padding-top:4px">
+   <div class="es-who"><span class="av" style="background:${AVC[w.c]}">${w.ini}</span><div><b>${w.n}</b><small>${esc(w.pos)} · ${jtName(w.jt)}</small><small>${esc(w.span)} · ${esc(w.sched)}</small></div></div>
+   ${old?`<div class="lock-note" style="background:var(--warn-soft);color:var(--warn-ink)">${ic("info")}<span>แก้ไขเมื่อนักศึกษาโต้แย้งหรือแอดมินขอให้แก้ นักศึกษาจะได้รับแจ้งให้ตรวจอีกครั้ง</span></div>`:""}
+   ${piece?"":`<div><p class="lbl" id="sp-l">สรุปรอบไหน</p><div class="jopts two" role="group" aria-labelledby="sp-l">${[["month","รายเดือน","สำหรับงานยาวหลายเดือน"],["end","จบงาน","สรุปครั้งสุดท้าย"]].map(o=>jOpt("esmode",f.mode,o)).join("")}</div>
+    ${end?"":`<div class="jsub"><label class="lbl" for="es-mon">เดือน</label><select class="inp" id="es-mon" data-sf="mon">${["ธ.ค. 2569","ม.ค. 2570","ก.พ. 2570"].map(m=>`<option ${f.mon===m?"selected":""}>${m}</option>`).join("")}</select></div>`}</div>`}
+   <div><label class="lbl" for="es-h">ชั่วโมงรวม${end||piece?"":"ของเดือนนี้"}</label><div class="sfx-in" style="max-width:200px"><input class="inp" id="es-h" inputmode="decimal" maxlength="5" data-sf="hrs" value="${esc(f.hrs)}" ${piece?"readonly":""} aria-describedby="es-h-e es-h-h"><span>ชม.</span></div><p class="ferr" id="es-h-e" hidden></p>
+    <p class="fhint" id="es-h-h">${ic("info")}${piece?`งานรายชิ้นใช้ชั่วโมงโดยประมาณในประกาศ (${w.est} ชม.) เป็นชั่วโมงสะสม`:"ใช้เวลาที่ทำจริงและคุณอนุมัติ ไม่ใช่ชั่วโมงในประกาศ"}</p></div>
+   <div><label class="lbl" for="es-p">ค่าตอบแทนที่จ่ายรวม</label><div class="payrow"><span class="baht" aria-hidden="true">${tok(20,"tki")}</span><input class="inp" id="es-p" inputmode="numeric" data-sf="pay" value="${esc(f.pay?fmt(sumNum(f.pay)):"")}" aria-describedby="es-p-e es-calc"><span class="junit">Token</span></div><p class="ferr" id="es-p-e" hidden></p><p class="es-calc" id="es-calc" aria-live="polite">${esumCalc(w,f)}</p></div>
+   <div><label class="lbl" for="es-n">หมายเหตุถึงนักศึกษา <span style="color:var(--muted);font-weight:400">(ไม่บังคับ)</span></label><textarea class="inp" id="es-n" data-sf="note" maxlength="200" placeholder="เช่น มาสาย 30 นาที หักตามเวลาจริง หรือจ่ายเพิ่มช่วงเทศกาล">${esc(f.note)}</textarea></div>
+   <label class="chk-line es-conf"><input type="checkbox" id="es-ok" data-sf="ok" ${f.ok?"checked":""} aria-describedby="es-ok-e"> ${end||piece?"ยืนยันว่างานเสร็จแล้ว และตัวเลขข้างบนถูกต้อง":"ยืนยันชั่วโมงและค่าตอบแทนของเดือนนี้"}</label><p class="ferr" id="es-ok-e" hidden></p>
+   <div class="lock-note">${ic("eye")}<span>นักศึกษาเห็นสรุปนี้ ถ้าไม่ตรงกับที่จดไว้ โต้แย้งได้ผ่านช่องร้องเรียน แล้วแอดมินจะขอดูหลักฐานจากทั้งสองฝ่าย</span></div>
+  </div><div class="foot-act" style="position:static"><button type="button" class="btn btn-g" data-a="esumsend">${ic("send")} ${old?"ส่งสรุปที่แก้ไข":"ส่งสรุปผล"}</button></div>`); };
+function ssumItems(){ const sm=S.sums[0], w=WORKERS[0];
+  const cur=sm?{shop:"lc",pos:w.pos,per:sm.per,hrs:sm.hrs,pay:sm.pay,note:sm.note,edited:sm.edited}:{shop:"lc",pos:"ผู้ช่วยทำคอนเทนต์",per:"รายเดือน · ธ.ค. 2569",hrs:31.5,pay:1890,note:"มาสาย 30 นาที วันจันทร์สัปดาห์ที่ 2 · หักตามเวลาจริง"};
+  return [{...cur,k:"cur",ack:S.sack},{k:"old",shop:"dd",pos:"พนักงานร้านกาแฟ",per:"จบงาน · ต.ค. 2569",hrs:24,pay:1440,note:"",ack:"ok"}]; }
+R.ssum=()=>wrapApp(`${topbar("สรุปผลงานจากร้าน",true)}<div class="pad" style="display:grid;gap:12px;padding-bottom:16px">
+  <p class="fhint" style="margin:0">${ic("info")}ร้านสรุปชั่วโมงและค่าตอบแทนตอนจบงานหรือสิ้นเดือน ชั่วโมงสะสมของคุณนับจากสรุปนี้</p>
+  ${ssumItems().map(x=>{ const s=SHOPS[x.shop], a=x.ack&&SUMACK[x.ack];
+   return `<article class="ss-card"><div class="ss-h"><span class="lg" style="background:${CAT(JOB(x.shop==="lc"?1:2).cat).c1}">${s.ini}</span><div><b>${esc(s.n)}</b><small>${esc(x.pos)} · ${esc(x.per)}${x.edited?" · ร้านแก้ไขแล้ว":""}</small></div></div>
+    <div class="ss-n"><div><small>ชั่วโมงรวม</small><b>${jH(x.hrs)} ชม.</b></div><div><small>ค่าตอบแทน</small><b>${tok(16,"tki")}${fmt(x.pay)}</b></div></div>
+    ${x.note?`<p class="ss-note">${ic("edit")}<span>${esc(x.note)}</span></p>`:""}
+    ${a?`<span class="tag ${a[0]}">${ic(a[1])}${x.ack==="ok"?"คุณยืนยันแล้ว · ชั่วโมงสะสมเพิ่มแล้ว":"ส่งเรื่องโต้แย้งแล้ว · แอดมินกำลังตรวจ"}</span>`
+     :`<div class="ss-act"><button type="button" class="btn btn-o btn-sm" data-a="ssdisp">${ic("alert")}ไม่ตรง · โต้แย้ง</button><button type="button" class="btn btn-g btn-sm" data-a="ssok">${ic("check")}ตรงกับที่จดไว้</button></div>`}</article>`; }).join("")}
+ </div>`);
 const EDOCS=[["reg","หนังสือรับรอง / ทะเบียนพาณิชย์","ถ้ามี ช่วยให้ตรวจผ่านเร็วขึ้น",false,"file","ทะเบียนพาณิชย์.pdf"],["front","ภาพหน้าร้าน 3 ภาพ","เห็นป้ายชื่อร้านและด้านในร้าน",true,"camera","หน้าร้าน 3 ภาพ"],["id","สำเนาบัตรผู้ประสานงาน","เขียนกำกับ «ใช้กับ SpringBoard เท่านั้น»",true,"user","บัตร_ผู้ประสานงาน.jpg"]];
 function docRow(d,up){ const [k,l,h,req,i,f]=d;
   return up?`<div class="updoc on"><span class="ui">${ic("check")}</span><span class="ut"><b>${l}</b><small>${f} · แนบแล้ว</small></span><button type="button" class="linkb" data-a="edocx" data-v="${k}" aria-label="ลบ ${l}">ลบ</button></div>`
@@ -3338,7 +3417,7 @@ R.estu=()=>{const a=APPLICANTS.find(x=>x.id===S.stuId)||APPLICANTS[0], acc=S.emp
 R.ework=()=>wrapApp(`${topbar("Work",false)}${shopWeek()}<p class="pad" style="color:var(--muted);font-size:0.875rem;margin:16px 0 12px">นักศึกษาที่กำลังทำงานกับร้าน · Mentor จะแสดงเมื่อเปิดระบบเฟสถัดไป</p>
  <div class="pad" style="display:grid;gap:12px">${WORKERS.map((w,i)=>{const ap=S.emp.approved.has(i);return `<div class="worker"><div class="t"><span class="av" style="background:${AVC[w.c]}">${w.ini}</span><div><b>${w.n}</b><small>ตำแหน่ง: ${w.pos}</small><small>เบอร์ 08x-xxx-${4410+i} · Mentor: เฟสถัดไป</small></div></div>
   <div><p class="hrs"><span>ระยะเวลาที่ทำ</span><span><b>${w.h+(ap?w.pend:0)}</b> / ${w.max} ชม. · 4 สัปดาห์</span></p><div class="hbar"><i data-w="${Math.round((w.h+(ap?w.pend:0))/w.max*100)}"></i></div></div>
-  ${w.pend&&!ap?`<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--warn-soft);border-radius:16px;padding:12px 12px"><span style="font-size:0.875rem;color:var(--warn-ink)">${ic("clock")} ${w.pend} ชม. รออนุมัติ (8–9 พ.ย.)</span><button type="button" class="btn btn-p btn-sm" data-a="approve" data-v="${i}">อนุมัติ</button></div>`:`<span class="tag t-ok" style="align-self:flex-start">${ic("check")}ชั่วโมงอนุมัติครบแล้ว</span>`}
+  ${sumBlock(w,i)}
   <div style="display:flex;gap:8px"><button type="button" class="btn btn-o btn-sm" data-a="fbgo" data-v="${i}" aria-label="ให้ Feedback ${w.n}">${ic("smile")}ให้ Feedback</button></div></div>`;}).join("")}</div>`);
 const SHIFTS=[{d:0,w:0,t:"13:00–17:00",h:4},{d:1,w:1,t:"10:00–14:00",h:4},{d:1,w:0,t:"15:00–17:00",h:2},{d:2,w:0,t:"13:00–17:00",h:4},{d:3,w:1,t:"10:00–14:00",h:4},{d:5,w:1,t:"09:00–15:00",h:6},{d:5,w:0,t:"10:00–12:00",h:2}];
 const WCOL=["#F37449","#AF5577","#88C887","#FA9746","#D16F8A","#712319","#E89A7E","#C98AA4","#6FA86E","#B5651D"];
@@ -3835,6 +3914,17 @@ vp.addEventListener("click",e=>{
       const box=$("#tk-custom",scr); box.hidden=!o; if(o) $("#tk-amt",scr).focus(); syncDonate(); break; }
     case "donate": if(!tkOk()){ $("#tk-amt",scr)?.focus(); break; } donateSheet(); break;
     case "donok": S.emp.donated+=S.emp.amt; closeSheet(); rerenderKeep(); confetti(); toast(`เติม ${fmt(S.emp.amt)} Token แล้ว ขอบคุณที่สนับสนุนนักศึกษา`); break;
+    case "esumgo": S.sumW=+v; S.esf=null; go("esum"); break;
+    case "esmode": { const f=S.esf; if(f.mode===v) break; f.mode=v; f.per=v==="end"?"จบงาน":`รายเดือน · ${f.mon}`; rerenderKeep(); break; }
+    case "esumuse": { S.esf.pay=v; const p=$("#es-p",scr); p.value=fmt(+v); $("#es-calc",scr).innerHTML=esumCalc(WORKERS[S.sumW],S.esf); setErr(p,$("#es-p-e",scr),""); break; }
+    case "esumsend": { const f=S.esf, w=WORKERS[S.sumW]; let bad=null;
+      bad=setErr($("#es-h",scr),$("#es-h-e",scr),sumNum(f.hrs)>0?"":"ชั่วโมงรวมต้องมากกว่า 0")||bad;
+      bad=setErr($("#es-p",scr),$("#es-p-e",scr),sumNum(f.pay)>0?"":"ค่าตอบแทนต้องมากกว่า 0")||bad;
+      const oe=$("#es-ok-e",scr); if(!f.ok){ oe.hidden=false; oe.innerHTML=`${ic("alert")}<span>ติ๊กยืนยันก่อนส่งสรุป</span>`; bad=bad||$("#es-ok",scr); } else oe.hidden=true;
+      if(bad){ bad.focus(); break; }
+      const old=S.sums[S.sumW]; S.sums[S.sumW]={...f,per:f.mode==="end"?"จบงาน":`รายเดือน · ${f.mon}`,hrs:sumNum(f.hrs),pay:sumNum(f.pay),edited:!!old,ack:null}; if(S.sumW===0) S.sack=null; S.esf=null; go("ework"); toast(old?"ส่งสรุปที่แก้ไขแล้ว · นักศึกษาจะได้รับแจ้งให้ตรวจอีกครั้ง":`ส่งสรุปผลแล้ว · ${w.n.split(" ")[0]} จะได้รับแจ้ง`); break; }
+    case "ssok": S.sack="ok"; if(S.sums[0]) S.sums[0].ack="ok"; rerenderKeep(); toast("ยืนยันสรุปแล้ว · ชั่วโมงสะสมเพิ่มแล้ว"); break;
+    case "ssdisp": { const x=ssumItems()[0]; S.voc.topic="pay"; S.voc.job=1; S.voc.pre=`สรุปผลงาน ${x.per}: ร้านสรุป ${jH(x.hrs)} ชม. / ${fmt(x.pay)} Token แต่ฉันจดไว้ ... ชม. (แนบตารางที่จดไว้ให้แอดมินดูได้)`; S.sack="dispute"; if(S.sums[0]) S.sums[0].ack="dispute"; S.vocDone=false; go("vocform"); toast("เล่ารายละเอียดและส่งเรื่อง แอดมินจะขอดูหลักฐานจากทั้งสองฝ่าย",false); break; }
     case "approve": S.emp.approved.add(+v); rerenderKeep(); toastUndo("อนุมัติชั่วโมงแล้ว",()=>{ S.emp.approved.delete(+v); rerenderKeep(); }); break;
     case "atab": S.adm.tab=v; go("ausers",false); break;
     case "vtab": S.adm.vocTab=v; go("avoc",false); break;
@@ -3846,6 +3936,8 @@ vp.addEventListener("input",e=>{
   if(t.id==="q"){ S.q=t.value; clearTimeout(vp.qt); vp.qt=setTimeout(()=>refreshResults(400),300); }
   if(t.dataset.a==="rng"){ t.style.setProperty("--v",t.value+"%"); const b=$("#rv-"+t.id.slice(2),scr); if(b) b.textContent=t.value; }
   if(t.dataset.dt&&S.eobf){ const i=+t.dataset.i; S.eobf.days[i][t.dataset.dt]=t.value; jSync(i); const bx=$("#jd-e-"+i,scr); if(bx&&!bx.hidden){ bx.hidden=true; t.removeAttribute("aria-invalid"); } }
+  if(t.dataset.sf&&S.esf){ const k=t.dataset.sf; if(k==="ok") S.esf.ok=t.checked; else if(k==="pay"){ const d=t.value.replace(/\D/g,"").slice(0,7); S.esf.pay=d; t.value=d?fmt(+d):""; } else S.esf[k]=t.value; if(k==="mon") S.esf.per=`รายเดือน · ${t.value}`;
+    if(k==="hrs"||k==="pay"){ const c=$("#es-calc",scr); if(c) c.innerHTML=esumCalc(WORKERS[S.sumW],S.esf); } const eb=$("#"+t.id+"-e",scr); if(eb&&!eb.hidden){ eb.hidden=true; t.removeAttribute("aria-invalid"); } }
   if(t.dataset.live && S.eobf){ S.eobf[t.dataset.live]=t.value; if(t.dataset.live==="name"){ const l=$(".sh-logo span",scr); if(l) l.textContent=t.value==="ล้านนาคราฟต์ สตูดิโอ"?"LC":Array.from(t.value||"?")[0]; } }
   if(t.id==="tk-amt"){ const d=t.value.replace(/\D/g,"").replace(/^0+/,"").slice(0,6); S.emp.camt=d; S.emp.amt=+d||0; t.value=d?fmt(+d):""; syncDonate(); }
   if(t.id==="f-dream") S.ob.dream=t.value;
@@ -3858,7 +3950,7 @@ vp.addEventListener("input",e=>{
   if(t.id==="stuq"){ const q=t.value.trim().toLowerCase(); let any=0; $$(".stu-g",ov).forEach(g=>{ let hit=0; $$(".stu-o",g).forEach(o=>{ const m=!q||o.dataset.q.includes(q); o.hidden=!m; if(m) hit++; }); g.hidden=!hit; any+=hit; }); const n=$(".stu-o.none",ov); if(n) n.hidden=!!q; const em=$("#stu-empty",ov); if(em) em.hidden=!!any; }
   if(t.id==="finq"||t.id==="usrq"){ const q=t.value.trim().toLowerCase(); const rows=$$("tbody tr",scr); rows.forEach(tr=>{ tr.hidden=!!q&&!tr.textContent.toLowerCase().includes(q); }); const em=$("#q-empty",scr); if(em) em.hidden=rows.some(r=>!r.hidden); }
 });
-vp.addEventListener("change",e=>{ const t=e.target; if(t.dataset.day!=null&&S.eobf){ const i=+t.dataset.day; S.eobf.days[i].on=t.checked; jSync(i); if(t.checked){ const de=$("#jd-e",scr); if(de) de.hidden=true; } else { const bx=$("#jd-e-"+i,scr); if(bx) bx.hidden=true; } } if(t.id==="sortsel"){ S.sort=t.value; refreshResults(300); } if(t.dataset.a==="echk"&&S.eobf){ const g=t.dataset.g; t.checked?S.eobf[g].add(t.value):S.eobf[g].delete(t.value); updatePreview(); }});
+vp.addEventListener("change",e=>{ const t=e.target; if(t.dataset.sf&&S.esf){ if(t.dataset.sf==="ok"){ S.esf.ok=t.checked; if(t.checked){ const oe=$("#es-ok-e",scr); if(oe) oe.hidden=true; } } if(t.dataset.sf==="mon"){ S.esf.mon=t.value; S.esf.per=`รายเดือน · ${t.value}`; } } if(t.dataset.day!=null&&S.eobf){ const i=+t.dataset.day; S.eobf.days[i].on=t.checked; jSync(i); if(t.checked){ const de=$("#jd-e",scr); if(de) de.hidden=true; } else { const bx=$("#jd-e-"+i,scr); if(bx) bx.hidden=true; } } if(t.id==="sortsel"){ S.sort=t.value; refreshResults(300); } if(t.dataset.a==="echk"&&S.eobf){ const g=t.dataset.g; t.checked?S.eobf[g].add(t.value):S.eobf[g].delete(t.value); updatePreview(); }});
 vp.addEventListener("submit",e=>{ if(e.target.id==="loginf"){ e.preventDefault();
   const u=$("#lg-u",scr), pw=$("#lg-p",scr); let bad=null;
   bad = setErr(u,$("#lg-u-e",scr), !/^\S+@\S+\.\S+$/.test(u.value.trim()) ? (u.value.trim()?"อีเมลไม่ถูกรูปแบบ ตัวอย่าง name@cmu.ac.th":"กรอกอีเมลที่ใช้สมัคร") : "") || bad;
@@ -3918,6 +4010,7 @@ R.swork=()=>{const w=workState();
  const plan={t:"13:00–17:00",h:4}, eh=wHrs(w.from,w.to);
  const next=[["พ. 11 พ.ย.","13:00–17:00",4],["ส. 14 พ.ย.","10:00–12:00",2]];
  return wrapApp(`${topbar("ลงเวลาทำงาน",true)}<div class="pad" style="display:grid;gap:16px;padding-bottom:16px">
+  <button type="button" class="remind ss-in" data-a="go" data-to="ssum">${ic("file")}<span>${S.sack?"ดูสรุปผลงานจากร้าน":"ร้านส่งสรุปผลงาน ธ.ค. แล้ว · แตะเพื่อตรวจ"}</span>${ic("chev-r")}</button>
   <div class="wcard"><span class="lg" style="${cover(CAT("mkt"))}">LC</span><div><b>ผู้ช่วยทำคอนเทนต์โซเชียลมีเดีย</b><small>${esc(SHOPS.lc.n)} · สัปดาห์ที่ 3 จาก 4</small></div></div>
   <section class="wt-card" aria-labelledby="wt-h"><div class="wt-top"><p id="wt-h">${ic("cal")}กะวันนี้ · อ. 10 พ.ย.</p><span class="wt-src">ร้านกำหนดในตารางงาน</span></div>
    <div class="wt-shift"><b>${plan.t}</b><span>${plan.h} ชม.</span></div>
