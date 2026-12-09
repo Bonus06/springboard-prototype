@@ -260,12 +260,16 @@ h2{font-weight:600;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.22;margin:
 .faqgrid{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px}
 .faq{display:grid;gap:12px;align-content:start}
 details{background:#fff;border-radius:18px;box-shadow:inset 0 0 0 1px var(--line);transition:box-shadow .25s}
-details[open]{box-shadow:inset 0 0 0 1.5px var(--blush),0 10px 28px -18px rgba(113,35,25,.4)}
+details.is-open{box-shadow:inset 0 0 0 1.5px var(--blush),0 10px 28px -18px rgba(113,35,25,.4)}
 summary{list-style:none;cursor:pointer;padding:20px 60px 20px 22px;font-weight:400;font-size:1.05rem;position:relative}
 summary::-webkit-details-marker{display:none}
 summary::after{content:"+";position:absolute;right:18px;top:50%;width:30px;height:30px;margin-top:-15px;border-radius:10px;background:var(--soft);color:var(--coral);display:grid;place-items:center;font:500 1.3rem/1 "Poppins";transition:transform .35s var(--spring),background .2s,color .2s}
-details[open] summary::after{transform:rotate(45deg);background:var(--coral);color:#fff}
+details.is-open summary::after{transform:rotate(45deg);background:var(--coral);color:#fff}
+details{overflow:hidden}
 details p{padding:0 22px 20px;color:var(--ink2)}
+details.anim p{transition:opacity .7s .15s var(--out),transform .8s .1s var(--out)}
+details.anim.closing p{transition:opacity .35s ease,transform .45s ease}
+details.closing p,details.opening-start p{opacity:0;transform:translateY(-10px)}
 .ask{background:var(--brick);color:#fff;border-radius:24px;padding:28px;margin-top:28px}
 .ask b{display:block;font-size:1.15rem;margin-bottom:6px}
 .ask p{color:#FAD0C2;font-size:.95rem;margin-bottom:18px}
@@ -623,6 +627,22 @@ if(!RM&&PX.length){
   addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(run)}},{passive:true});
   addEventListener('resize',()=>{items.forEach(it=>{it.el.style.opacity=''});run()});run();
 }
+
+// FAQ: slow slide open / close
+$$('.faq details').forEach(d=>{
+  const sum=d.querySelector('summary');let anim=null,want=d.open;
+  sum.addEventListener('click',e=>{
+    e.preventDefault();want=!want;d.classList.toggle('is-open',want);
+    if(RM){d.open=want;return}
+    const start=d.offsetHeight;if(anim)anim.cancel();
+    if(want){d.classList.remove('anim','closing');d.classList.add('opening-start');d.open=true;getComputedStyle(d.querySelector('p')).opacity;
+      requestAnimationFrame(()=>{d.classList.add('anim');d.classList.remove('opening-start')});}
+    else{d.classList.add('anim','closing');}
+    const end=want?d.scrollHeight:sum.offsetHeight;
+    const a=anim=d.animate({height:[start+'px',end+'px']},{duration:want?850:600,easing:'cubic-bezier(.45,0,.2,1)',fill:'forwards'});
+    a.onfinish=()=>{if(!want)d.open=false;d.classList.remove('anim','closing');a.cancel();if(anim===a)anim=null};
+  });
+});
 
 // reviews carousel
 const rail=$('#rail'),cards=$$('.rcard'),dotsEl=$('#dots');let idx=0,auto;
