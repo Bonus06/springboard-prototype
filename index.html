@@ -54,12 +54,12 @@ button{cursor:pointer}
 @media (max-width:999px){.map{flex-direction:row;flex-wrap:wrap;gap:8px}.map .grp{width:100%}}
 .map .grp{font-size:0.875rem;font-weight:600;color:var(--ink2);margin:12px 0 4px;display:flex;gap:8px;align-items:center}
 .map .grp i{width:8px;height:8px;border-radius:50%;display:inline-block}
-.map button{border:0;background:none;text-align:left;padding:8px 12px;border-radius:8px;font-size:0.875rem;color:var(--ink2);display:flex;justify-content:space-between;gap:8px;align-items:center}
-@media (max-width:999px){.map button{border:1px solid var(--line2);border-radius:999px;padding:4px 12px;font-size:0.875rem}}
-.map button:hover{background:var(--bg)}
+.map button,.map .maplink{border:0;background:none;text-align:left;padding:8px 12px;border-radius:8px;font-size:0.875rem;color:var(--ink2);display:flex;justify-content:space-between;gap:8px;align-items:center}
+@media (max-width:999px){.map button,.map .maplink{border:1px solid var(--line2);border-radius:999px;padding:4px 12px;font-size:0.875rem}}
+.map button:hover,.map .maplink:hover{background:var(--bg)}
 .map button[aria-current="true"]{background:var(--ink);color:#fff}
 .map button[disabled]{opacity:.55;cursor:not-allowed}
-.map button small{font-size:0.75rem;opacity:.75}
+.map button small,.map .maplink small{font-size:0.75rem;opacity:.75}
 .seg{display:inline-flex;background:var(--bg);border:1px solid var(--line2);border-radius:999px;padding:4px}
 .seg button{border:0;background:none;border-radius:999px;padding:8px 16px;font-size:0.875rem;color:var(--ink2);min-height:48px}
 .seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
@@ -4139,7 +4139,7 @@ function donateSheet(){ sheet(`<div class="sh-h"><div><h2 id="shh">ยืนย�
   <div class="sh-f"><button type="button" class="btn btn-p btn-blk" data-a="donok">ยืนยันเติม Token</button></div>`);}
 
 /* ── shell ── */
-function buildMap(){ const m=$("#map"); let h=""; for(const [g,label,c] of GROUPS){ h+=`<p class="grp"><i style="background:${c}"></i>${label}</p>`; for(const k in SCREENS){ const s=SCREENS[k]; if(s.g!==g) continue; h+=`<button type="button" data-jump="${k}" ${s.off?"":""}>${s.n}${s.off?"<small>เฟสถัดไป</small>":""}</button>`; } } m.innerHTML=h; }
+function buildMap(){ const m=$("#map"); let h=""; for(const [g,label,c] of GROUPS){ h+=`<p class="grp"><i style="background:${c}"></i>${label}</p>`; if(g==="start") h+=`<a class="maplink" href="landing.html" style="text-decoration:none">Landing page<small>หน้าเว็บแยก</small></a>`; for(const k in SCREENS){ const s=SCREENS[k]; if(s.g!==g) continue; h+=`<button type="button" data-jump="${k}" ${s.off?"":""}>${s.n}${s.off?"<small>เฟสถัดไป</small>":""}</button>`; } } m.innerHTML=h; }
 function syncShell(){
   $$("[data-jump]").forEach(b=>b.setAttribute("aria-current",b.dataset.jump===S.scr));
   const admin=SCREENS[S.scr].role==="admin"; const dev=admin?"desk":S.dev;
