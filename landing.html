@@ -287,6 +287,18 @@ footer .btn-p:hover{background:#fff}
 footer .bot{padding-top:24px;font-size:.88rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
 @media (max-width:760px){footer .top{grid-template-columns:1fr 1fr}footer .top>div:first-child{grid-column:1/-1}}
 
+/* parallax */
+section.s{position:relative}
+.pxdeco{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.pxdeco i{position:absolute;display:block;will-change:translate}
+.pxdeco .ci{border-radius:50%}
+.pxdeco .sq{border-radius:18px;transform:rotate(18deg)}
+.pxdeco .ri{border-radius:50%;border:3px solid;opacity:.4}
+section.s>.wrap{position:relative;z-index:1}
+[data-px]{will-change:translate}
+.map svg.bg{inset:-8% 0;height:116%}
+@media (max-width:760px){.pxdeco i{scale:.7}}
+
 /* scroll reveal */
 .rv{opacity:0;transform:translateY(28px);transition:opacity .7s var(--out),transform .8s var(--out)}
 .rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
@@ -347,10 +359,10 @@ footer .bot{padding-top:24px;font-size:.88rem;display:flex;justify-content:space
 
 <main id="main">
 <section class="hero" id="top">
-  <div class="hero-bg" aria-hidden="true"><i class="g1"></i><i class="g2"></i></div>
+  <div class="hero-bg" aria-hidden="true"><i class="g1" data-px=".3"></i><i class="g2" data-px="-.2"></i></div>
   <div class="wrap">
     <div>
-      <span class="eyebrow in-up" style="animation-delay:.05s"><span class="dot"><svg class="i"><use href="#i-check"/></svg></span>สำหรับนักศึกษามหาวิทยาลัยเชียงใหม่</span>
+      <div class="herotext" data-px=".12" data-fade><span class="eyebrow in-up" style="animation-delay:.05s"><span class="dot"><svg class="i"><use href="#i-check"/></svg></span>สำหรับนักศึกษามหาวิทยาลัยเชียงใหม่</span>
       <h1 class="in-up" style="animation-delay:.15s">งานพาร์ทไทม์ใกล้ มช.<br>ที่<span class="hl">ลงตัว<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 14 C 50 4, 120 4, 197 11"/></svg><svg class="doodle d1" viewBox="0 0 56 40" aria-hidden="true"><path d="M8 30 L16 14"/><path d="M24 28 L34 6"/><path d="M38 32 L52 20"/></svg></span><br>กับตารางเรียน</h1>
       <p class="lead in-up" style="animation-delay:.3s">หางานจากร้านที่ผ่านการตรวจสอบ เลือกงานที่ตรงกับเวลาว่าง แล้วได้ทั้งรายได้ ทักษะ และชั่วโมงสะสมไว้ในโปรไฟล์</p>
       <div class="cta in-up" style="animation-delay:.42s">
@@ -361,13 +373,13 @@ footer .bot{padding-top:24px;font-size:.88rem;display:flex;justify-content:space
         <div class="stack" aria-hidden="true"><span style="background:#F37449">พ</span><span style="background:#AF5577">ม</span><span style="background:#88C887">ก</span><span style="background:#FA9746">น</span></div>
         <div><b>นักศึกษาหลายคณะ</b> ใช้หางานระหว่างเรียน</div>
       </div>
-    </div>
+    </div></div>
 
     <div class="stage" aria-hidden="true">
-      <span class="ring r1"></span><span class="ring r2"></span>
-      <span class="blob"></span>
-      <svg class="spark s1 i"><use href="#i-spark"/></svg><svg class="spark s2 i"><use href="#i-spark"/></svg><svg class="spark s3 i"><use href="#i-spark"/></svg>
-      <div class="phone">
+      <span class="ring r1" data-px=".10"></span><span class="ring r2" data-px=".06"></span>
+      <span class="blob" data-px=".16"></span>
+      <svg class="spark s1 i" data-px=".45"><use href="#i-spark"/></svg><svg class="spark s2 i" data-px="-.5"><use href="#i-spark"/></svg><svg class="spark s3 i" data-px=".3"><use href="#i-spark"/></svg>
+      <div class="phone" data-px="-.10">
         <div class="scr">
           <div class="top"><small>สวัสดี น้องพิม</small><b>หางานที่ใช่ใกล้ มช.</b>
             <div class="srch"><svg class="i"><use href="#i-search"/></svg>ค้นหางาน ร้าน หรือทักษะ</div></div>
@@ -385,9 +397,9 @@ footer .bot{padding-top:24px;font-size:.88rem;display:flex;justify-content:space
           </div></div>
         </div>
       </div>
-      <div class="fl f1"><span class="ic"><svg class="i"><use href="#i-clock"/></svg></span><div><b>ตรงกับเวลาว่าง</b><small>จ. 17:00–20:00</small></div></div>
-      <div class="fl f2"><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><div><b>ร้านตอบรับแล้ว</b><small>เริ่มงาน 18 พ.ย.</small></div></div>
-      <div class="fl f3"><span class="ic"><svg class="i"><use href="#i-star"/></svg></span><div><b>ชั่วโมงสะสม 42</b><div class="bar"><i></i></div></div></div>
+      <div class="fl f1" data-px="-.32"><span class="ic"><svg class="i"><use href="#i-clock"/></svg></span><div><b>ตรงกับเวลาว่าง</b><small>จ. 17:00–20:00</small></div></div>
+      <div class="fl f2" data-px="-.22"><span class="ic"><svg class="i"><use href="#i-check"/></svg></span><div><b>ร้านตอบรับแล้ว</b><small>เริ่มงาน 18 พ.ย.</small></div></div>
+      <div class="fl f3" data-px="-.40"><span class="ic"><svg class="i"><use href="#i-star"/></svg></span><div><b>ชั่วโมงสะสม 42</b><div class="bar"><i></i></div></div></div>
     </div>
   </div>
 
@@ -401,7 +413,7 @@ footer .bot{padding-top:24px;font-size:.88rem;display:flex;justify-content:space
   </div>
 </section>
 
-<section class="s" id="how" aria-labelledby="how-h">
+<section class="s" id="how" aria-labelledby="how-h"><div class="pxdeco" aria-hidden="true"><i class="ci" style="left:4%;top:18%;width:90px;height:90px;background:#FAD0C2" data-px="-.35"></i><i class="ci" style="right:6%;top:10%;width:46px;height:46px;background:#88C887;opacity:.55" data-px=".45"></i><i class="sq" style="right:10%;bottom:8%;width:70px;height:70px;background:#FA9746;opacity:.35" data-px="-.25"></i><i class="ci" style="left:12%;bottom:4%;width:22px;height:22px;background:#D16F8A;opacity:.6" data-px=".6"></i></div>
   <div class="wrap center">
     <div class="rv"><span class="kick">How it works</span>
       <h2 id="how-h">เริ่มได้ใน 3 ขั้น</h2>
@@ -415,10 +427,10 @@ footer .bot{padding-top:24px;font-size:.88rem;display:flex;justify-content:space
   </div>
 </section>
 
-<section class="s mapsec" id="near" aria-labelledby="near-h" style="padding-top:24px">
+<section class="s mapsec" id="near" aria-labelledby="near-h" style="padding-top:24px"><div class="pxdeco" aria-hidden="true"><i class="ci" style="right:3%;top:6%;width:120px;height:120px;background:#FAD0C2;opacity:.7" data-px="-.3"></i><i class="ri" style="left:2%;bottom:6%;width:110px;height:110px;border-color:#F37449" data-px=".35"></i><i class="ci" style="right:30%;bottom:2%;width:18px;height:18px;background:#AF5577;opacity:.6" data-px="-.55"></i></div>
   <div class="wrap">
     <div class="map rv" id="map" role="group" aria-label="ตัวอย่างงานรอบ มช. กดหมุดเพื่อดูรายละเอียด">
-      <svg class="bg" viewBox="0 0 460 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <svg class="bg" data-px=".08" viewBox="0 0 460 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
         <defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.6" fill="#FAD0C2"/></pattern></defs>
         <rect width="460" height="400" fill="#FFF"/>
         <path d="M-20 120 C 120 80, 220 160, 480 110" stroke="rgba(250,208,194,.5)" stroke-width="22" fill="none"/>
@@ -452,7 +464,7 @@ footer .bot{padding-top:24px;font-size:.88rem;display:flex;justify-content:space
 
 <section class="s comm" id="safe" aria-labelledby="safe-h">
   <div class="wrap">
-    <div class="orbit rv" aria-hidden="true">
+    <div class="orbit rv" aria-hidden="true" data-px="-.12">
       <span class="o"></span><span class="o o2"></span>
       <div class="spin">
         <span class="av" style="left:50%;top:0;background:#F37449"><span class="up">พ</span></span>
@@ -505,7 +517,7 @@ footer .bot{padding-top:24px;font-size:.88rem;display:flex;justify-content:space
   </div>
 </section>
 
-<section class="s" id="reviews" aria-labelledby="rv-h">
+<section class="s" id="reviews" aria-labelledby="rv-h"><div class="pxdeco" aria-hidden="true"><i class="sq" style="left:3%;top:14%;width:56px;height:56px;background:#D4E6BD" data-px="-.4"></i><i class="ci" style="right:4%;top:30%;width:100px;height:100px;background:#FAD0C2;opacity:.6" data-px=".3"></i><i class="ri" style="right:20%;bottom:0;width:60px;height:60px;border-color:#D16F8A" data-px="-.5"></i></div>
   <div class="wrap">
     <div class="rv-head rv">
       <div><span class="kick">Reviews</span><h2 id="rv-h">เสียงจากผู้ใช้</h2><p class="sub">ตัวอย่างความเห็นในต้นแบบ</p></div>
@@ -596,6 +608,21 @@ function trigger(el){el.classList.add('in');
   if(el.id==='map'){el.classList.add('go');if(!RM)tour();}}
 if(RM||!('IntersectionObserver' in window)){$$('.rv').forEach(trigger);}
 else{const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){trigger(e.target);io.unobserve(e.target)}}),{threshold:.15});$$('.rv').forEach(el=>io.observe(el));}
+
+// parallax: each layer moves at its own speed relative to its section
+const PX=$$('[data-px]');
+if(!RM&&PX.length){
+  const items=PX.map(el=>({el,sp:+el.dataset.px,sec:el.closest('section')||document.body,fade:el.hasAttribute('data-fade')}));
+  const k=()=>innerWidth<760?.6:1;let ticking=false;
+  const run=()=>{ticking=false;const vh=innerHeight,m=k();
+    for(const it of items){const r=it.sec.getBoundingClientRect();if(r.bottom<-200||r.top>vh+200)continue;
+      const hero=it.sec.classList.contains("hero"),narrow=innerWidth<900;const d=hero?-scrollY:(r.top+r.height/2)-vh/2;
+      let sp=it.sp;if(hero&&narrow)sp=it.fade?0:Math.abs(sp)*.5;
+      it.el.style.translate=`0 ${(-d*sp*m).toFixed(1)}px`;
+      if(it.fade&&!narrow){const q=Math.min(1,Math.max(0,-r.top/(r.height*.7)));it.el.style.opacity=(1-q*.85).toFixed(3)}}};
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(run)}},{passive:true});
+  addEventListener('resize',()=>{items.forEach(it=>{it.el.style.opacity=''});run()});run();
+}
 
 // reviews carousel
 const rail=$('#rail'),cards=$$('.rcard'),dotsEl=$('#dots');let idx=0,auto;
