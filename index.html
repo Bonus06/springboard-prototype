@@ -3392,12 +3392,9 @@ function locCard(pin){ return pin?`<div class="lmap on"><span class="lpin">${ic(
 const ehead=()=>{ const st=S.emp.shopSt; return `<div class="hhead" style="padding-bottom:72px"><div class="hh-top emp-top"><span class="av">${st==="none"?"อร":"LC"}</span><div style="min-width:0"><p class="emp-meta"><span>${st==="none"?"บัญชีผู้ประกอบการ":esc(SHOPS.lc.type)}</span>${st==="none"?`<span class="vpill np">${ic("info")}ยังไม่มีข้อมูลร้าน</span>`:st==="pending"?`<span class="vpill np">${ic("clock")}รอตรวจสอบ</span>`:`<span class="vpill">${ic("shield")}ตรวจสอบแล้ว</span>`}</p><b>${st==="none"?"คุณอรุณี":esc(SHOPS.lc.n)}</b></div><button type="button" class="ib" data-a="toast" data-m="มีผู้สมัครใหม่ 4 คน" aria-label="การแจ้งเตือน">${ic("bell")}<span class="dot"></span></button></div></div>`; };
 const TK_MIN=100, TK_MAX=100000;
 function tkOk(){ const a=S.emp.amt; return a>=TK_MIN&&a<=TK_MAX; }
-function tkPriceHTML(){ const set=edrNow(), ok=tkOk(), q=S.emp.amt, base=set.tiers[0].r;
- const tiers=set.tiers.map((t,i)=>`<li class="${ok&&edrTier(set,q)===t?"on":""}" style="--k:${set.tiers.length>1?(i/(set.tiers.length-1)).toFixed(2):0}"><span>${edrRange(set.tiers,i)}</span><b>฿${edrFmt(t.r)}</b></li>`).join("");
- let line="เลือกจำนวนเพื่อดูยอดที่ต้องชำระ";
- if(ok){ const t=edrTier(set,q), tot=q*t.r, save=q*base-tot; line=`<span>ยอดชำระ</span><b>฿${edrFmt(tot)}</b><small>฿${edrFmt(t.r)} ต่อ Token${save>0?` · ประหยัด ฿${edrFmt(save)}`:""}</small>`; }
- const nx=edrNext();
- return `<div class="tk-tiers"><p>ราคาตามจำนวนที่เติม <span>(฿ ต่อ 1 Token)</span></p><ul>${tiers}</ul>${nx?`<p class="tk-nx">${ic("clock")}ราคาใหม่มีผล ${thd(nx.d)} · ${nx.tiers.map((t,i)=>`${edrRange(nx.tiers,i)} ฿${edrFmt(t.r)}`).join(" · ")}</p>`:""}</div><div class="tk-row"><p class="tk-pay" id="tk-pay" aria-live="polite">${line}</p><button type="button" class="btn btn-sm" data-a="donate" ${ok?"":"disabled"}>${ok?`เติม ${fmt(q)} Token`:"ระบุจำนวน Token"}</button></div>`; }
+function tkPriceHTML(){ const ok=tkOk(), q=S.emp.amt;
+ const line=ok?`<span>ยอดชำระ</span><b>฿${fmt(q)}</b>`:"เลือกจำนวนเพื่อดูยอดที่ต้องชำระ";
+ return `<p class="tk-pay" id="tk-pay" aria-live="polite">${line}</p>`; }
 function syncDonate(){ const pw=$("#tk-pw",scr); if(pw) pw.innerHTML=tkPriceHTML();
   const b=$('[data-a="donate"]',scr); if(!b) return; const ok=tkOk(); b.disabled=!ok; b.textContent=ok?`เติม ${fmt(S.emp.amt)} Token`:"ระบุจำนวน Token";
   const h=$("#tk-help",scr), i=$("#tk-amt",scr); if(!h||!i) return; const a=S.emp.amt, typed=S.emp.camt!=="";
@@ -3422,7 +3419,7 @@ R.ehome=()=>{const e=S.emp; const newApps=APPLICANTS.filter(a=>!e.accepted.has(a
   <div class="amts" role="group" aria-label="จำนวน Token">${[300,500,1000,2000].map(a=>`<button type="button" data-a="amt" data-v="${a}" aria-pressed="${!e.custom&&e.amt===a}">${tok(16)}${fmt(a)}</button>`).join("")}<button type="button" class="amt-o" data-a="amt" data-v="other" aria-pressed="${e.custom}" aria-expanded="${e.custom}" aria-controls="tk-custom">${ic("edit")}อื่นๆ</button></div>
   <div class="tk-custom" id="tk-custom" ${e.custom?"":"hidden"}><label for="tk-amt">ระบุจำนวน Token ที่ต้องการ</label><div class="tk-in">${tok(20)}<input id="tk-amt" type="text" inputmode="numeric" autocomplete="off" placeholder="เช่น 1,500" value="${e.camt?fmt(+e.camt):""}" aria-describedby="tk-help"><span>Token</span></div><p class="tk-help" id="tk-help">ขั้นต่ำ 100 · สูงสุด 100,000 Token</p></div>
   <div id="tk-pw">${tkPriceHTML()}</div></div>
-  <p class="fhint">${ic("info")}เติมมาก ราคาต่อ Token ถูกลง · ชำระผ่าน QR</p></section>`);};
+  <p class="fhint">${ic("info")}1 Token = ฿1 · ชำระผ่าน QR</p></section>`);};
 R.eapps=()=>wrapApp(`${topbar("ผู้สมัคร · ผู้ช่วยทำคอนเทนต์",true)}<p class="pad" style="color:var(--muted);font-size:0.875rem;margin-bottom:12px">เรียงตามทักษะที่ตรงกับประกาศ · เห็นเฉพาะข้อมูลที่จำเป็นต่อการคัดเลือก</p>
  <div class="pad" style="display:grid;gap:12px">${APPLICANTS.map(a=>{const st=a.wd?`<span class="tag t-grey">${ic("x")}ยกเลิกใบสมัคร</span>`:S.emp.accepted.has(a.id)?`<span class="tag t-ok">${ic("check")}รับแล้ว</span>`:S.emp.declined.has(a.id)?`<span class="tag t-grey">ไม่ผ่าน</span>`:`<span class="match" title="ทักษะตรงกับประกาศ ${a.match}%"><span class="ring" style="--m:${a.match}"></span>${a.match}%</span>`;
   const sub=a.wd?`<small class="wd-r">${ic("info")}เหตุผล: ${esc(a.wd.r)}</small>`:`<small class="fh">${fitTag(a)}</small>`;
@@ -3529,7 +3526,7 @@ R.afin=()=>admShell("afin",`<div class="adm-h"><div><h1 id="h1" tabindex="-1">Fi
 const EDR_TODAY="2026-11-10", TMS=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
 const thd=iso=>{ const [y,m,d]=iso.split("-").map(Number); return `${d} ${TMS[m-1]} ${y+543}`; };
 const edrFmt=r=>Number(r).toLocaleString("th-TH",{minimumFractionDigits:2,maximumFractionDigits:2});
-const EDR=[{d:"2025-08-01",tiers:[{min:1,r:1.2}],n:"ช่วงทดลองระบบ",by:"LE Admin"},{d:"2026-01-01",tiers:[{min:1,r:1},{min:1000,r:0.95},{min:5000,r:0.9}],n:"อัตราเริ่มต้นของโครงการ",by:"LE Admin"}];
+const EDR=[{d:"2025-08-01",tiers:[{min:1,r:1.2}],n:"ช่วงทดลองระบบ",by:"LE Admin"},{d:"2026-01-01",tiers:[{min:1,r:1}],n:"อัตราเริ่มต้นของโครงการ",by:"LE Admin"}];
 const edrNow=()=>[...EDR].filter(x=>x.d<=EDR_TODAY).sort((a,b)=>b.d.localeCompare(a.d))[0];
 const edrNext=()=>[...EDR].filter(x=>x.d>EDR_TODAY).sort((a,b)=>a.d.localeCompare(b.d))[0];
 const edrTier=(set,q)=>{ let t=set.tiers[0]; set.tiers.forEach(x=>{ if(q>=x.min) t=x; }); return t; };
@@ -4135,7 +4132,7 @@ function payoutSheet(){ sheet(`<div class="sh-h"><div><h2 id="shh">ค่าต�
   <p class="priv">${ic("info")}แลก Token เป็นเงินเข้าบัญชีนักศึกษา (1 Token = ฿1) รอ LE สรุป ต้นแบบนี้แสดงเฉพาะสถานะ</p></div>
   <div class="sh-f"><button type="button" class="btn btn-o btn-blk" data-a="close">ปิด</button></div>`);}
 function donateSheet(){ sheet(`<div class="sh-h"><div><h2 id="shh">ยืนยันการเติม Token</h2><p>${esc(SHOPS.lc.n)}</p></div><button type="button" class="ib" data-a="close" aria-label="ปิด">${ic("x")}</button></div>
-  <div class="sh-b tk-sh">${tok(72,"pop")}<span class="price">${fmt(S.emp.amt)} <small>Token</small></span>${(()=>{ const set=edrNow(), t=edrTier(set,S.emp.amt), tot=S.emp.amt*t.r, save=S.emp.amt*set.tiers[0].r-tot; return `<p class="tk-eq">ยอดชำระ <b>฿${edrFmt(tot)}</b> · ฿${edrFmt(t.r)} ต่อ Token</p>${save>0?`<p class="tk-save">${ic("check")}ได้ราคาช่วงเติม ${edrRange(set.tiers,set.tiers.indexOf(t))} · ประหยัด ฿${edrFmt(save)}</p>`:""}`; })()}<p style="color:var(--ink2)">เข้ากองทุน SpringBoard เพื่อมอบเป็นทุนและรางวัลให้นักศึกษา · ออกใบเสร็จลดหย่อนภาษีให้อัตโนมัติ</p><p class="priv">${ic("info")}ช่องทางชำระจริง (QR ธนาคาร) รอ LE ยืนยัน</p></div>
+  <div class="sh-b tk-sh">${tok(72,"pop")}<span class="price">${fmt(S.emp.amt)} <small>Token</small></span><p class="tk-eq">ยอดชำระ <b>฿${fmt(S.emp.amt)}</b> · 1 Token = ฿1</p><p style="color:var(--ink2)">เข้ากองทุน SpringBoard เพื่อมอบเป็นทุนและรางวัลให้นักศึกษา · ออกใบเสร็จลดหย่อนภาษีให้อัตโนมัติ</p><p class="priv">${ic("info")}ช่องทางชำระจริง (QR ธนาคาร) รอ LE ยืนยัน</p></div>
   <div class="sh-f"><button type="button" class="btn btn-p btn-blk" data-a="donok">ยืนยันเติม Token</button></div>`);}
 
 /* ── shell ── */
