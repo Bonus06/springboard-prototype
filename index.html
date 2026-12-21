@@ -4140,7 +4140,7 @@ function donateSheet(){ sheet(`<div class="sh-h"><div><h2 id="shh">ยืนย�
   <div class="sh-f"><button type="button" class="btn btn-p btn-blk" data-a="donok">ยืนยันเติม Token</button></div>`);}
 
 /* ── shell ── */
-function buildMap(){ const m=$("#map"); let h=""; for(const [g,label,c] of GROUPS){ h+=`<p class="grp"><i style="background:${c}"></i>${label}</p>`; if(g==="start") h+=`<a class="maplink" href="landing.html" style="text-decoration:none">Landing page<small>หน้าเว็บแยก</small></a>`; for(const k in SCREENS){ const s=SCREENS[k]; if(s.g!==g) continue; h+=`<button type="button" data-jump="${k}" ${s.off?"":""}>${s.n}${s.off?"<small>เฟสถัดไป</small>":""}</button>`; } } m.innerHTML=h; }
+function buildMap(){ const m=$("#map"); let h=""; for(const [g,label,c] of GROUPS){ h+=`<p class="grp"><i style="background:${c}"></i>${label}</p>`; if(g==="start") h+=`<a class="maplink" href="landing.html" style="text-decoration:none">Landing page<small>หน้าเว็บแยก</small></a>`; for(const k in SCREENS){ const s=SCREENS[k]; if(s.g!==g) continue; h+=`<button type="button" data-jump="${k}" ${s.off?"":""}>${s.n}${s.off?"<small>เฟสถัดไป</small>":""}</button>`; } if(g==="adm") h+=`<a class="maplink" href="dispute-flow.html" style="text-decoration:none">Flow ระบบโต้แย้งชั่วโมง<small>หน้าเว็บแยก</small></a>`; } m.innerHTML=h; }
 function syncShell(){
   $$("[data-jump]").forEach(b=>b.setAttribute("aria-current",b.dataset.jump===S.scr));
   const admin=SCREENS[S.scr].role==="admin"; const dev=admin?"desk":S.dev;
