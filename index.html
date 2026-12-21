@@ -2858,7 +2858,7 @@ function calGrid(cal){ const lab={c:"มีเรียน",w:"ทำงาน�
    ${WSLOT.map((t,si)=>`<div role="row" class="wk-r"><span role="rowheader" class="wk-t">${t}</span>${cal.map((day,di)=>`<span role="cell" style="--k:${si*7+di}" class="wk-c ${day[si]}${inWin(di,si)?" jw":" out"}" aria-label="${WDAYS[di]} ${t} ${lab[day[si]]}${inWin(di,si)?" · ช่วงที่ร้านต้องการ":""}"></span>`).join("")}</div>`).join("")}</div>
    <div class="wk-lg"><span><i class="f"></i>ว่าง</span><span><i class="c"></i>มีเรียน</span><span><i class="w"></i>ทำงานอื่น</span><span><i class="jw"></i>ช่วงที่ร้านต้องการ</span></div>`; }
 const WORKERS=[
- {n:"กมลชนก ปัญญา",ini:"ก",pos:"ผู้ช่วยทำคอนเทนต์",h:18,max:32,c:4,pend:3,jt:"hour",rate:60,sched:"จ 17:00–20:00 · ศ 13:00–18:00",span:"3 พ.ย. 69 – 31 ม.ค. 70"},
+ {n:"ปภาวรินทร์ ใจดี",ini:"ป",pos:"ผู้ช่วยทำคอนเทนต์",h:18,max:32,c:4,pend:3,jt:"hour",rate:60,sched:"จ 17:00–20:00 · ศ 13:00–18:00",span:"3 พ.ย. 69 – 31 ม.ค. 70"},
  {n:"ศุภวิชญ์ ทองดี",ini:"ศ",pos:"ช่างภาพสินค้า",h:26,max:32,c:5,pend:0,jt:"piece",rate:1000,est:6,sched:"ส่งภายใน 20 ม.ค. 70",span:"1 ชิ้นงาน"}];
 
 /* ── state ── */

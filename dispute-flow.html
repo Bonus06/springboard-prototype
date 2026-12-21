@@ -148,17 +148,17 @@ const WHO={stu:["นักศึกษา","w-stu","var(--stu)","var(--stu-bg)"]
 const S=[
 {w:"shop",t:"ร้านส่งสรุปผลงาน",sub:"ชม.รวม + Token ที่จ่าย",bar:"Work · ผู้ทำงาน",
  d:"ตอนจบงานหรือสิ้นเดือน ร้านกรอกชั่วโมงรวมและ Token ที่จ่ายรวม แล้วกดส่ง ชั่วโมงสะสมของนักศึกษานับทันที",
- s:`<div class="card"><b style="font-weight:500">สรุปผลงาน พ.ย. 2569</b><div class="muted">แพรว · ผู้ช่วยทำคอนเทนต์โซเชียลมีเดีย</div></div>
+ s:`<div class="card"><b style="font-weight:500">สรุปผลงาน พ.ย. 2569</b><div class="muted">ปภาวรินทร์ ใจดี · ผู้ช่วยทำคอนเทนต์โซเชียลมีเดีย</div></div>
  <div class="card"><div class="row"><span class="muted">ชั่วโมงรวม</span><b style="font-weight:500">31.5 ชม.</b></div></div>
  <div class="card"><div class="row"><span class="muted">Token ที่จ่ายรวม</span><b style="font-weight:500">กรอกแล้ว</b></div></div>
  <div class="note n-info">ยืนยันว่าชั่วโมงตรงกับที่ทำงานจริง</div>
  <span class="btn p hot">ส่งสรุปผลงาน</span>`,
  n:[["นักศึกษา","ร้านส่งสรุปผลงาน พ.ย. · 31.5 ชม.","m"]]},
-{w:"stu",t:"นักศึกษาตรวจสรุป",sub:"ตรงกับที่จดไว้ไหม?",dec:1,side:["ตรง","ยืนยันสรุป","นับชม. · โอน Token"],bar:"สรุปผลงานจากร้าน",
- d:"ถ้าตรงกับที่จดไว้ กดยืนยัน เรื่องจบ ชั่วโมงสะสมเพิ่ม และระบบโอน Token ภายใน 3 วันทำการ ถ้าไม่ตรง กดลิงก์โต้แย้ง",
+{w:"stu",t:"นักศึกษาตรวจสรุป",sub:"ตรงกับที่จดไว้ไหม?",dec:1,side:["ตรง","ไม่ต้องทำอะไร","นับชม.แล้ว · ได้ Token"],bar:"สรุปผลงานจากร้าน",
+ d:"ชั่วโมงสะสมนับทันทีที่ร้านส่ง ไม่มีปุ่มยืนยัน ถ้าตรงกับที่จดไว้ นักศึกษาไม่ต้องทำอะไร และได้ Token ภายใน 3 วันทำการ ถ้าไม่ตรง กดลิงก์โต้แย้ง",
  s:`<div class="note n-info">ชั่วโมงสะสมนับทันทีที่ร้านส่ง ถ้าไม่ตรงกับที่คุณจดไว้ โต้แย้งได้</div>
  <div class="card"><div class="row"><b style="font-weight:500">ล้านนาคราฟต์ สตูดิโอ</b><span class="muted">เมื่อวาน</span></div><div class="row" style="margin-top:6px"><span class="muted">พ.ย. 2569</span><b style="font-weight:500;font-size:1.1rem">31.5 ชม.</b></div></div>
- <span class="btn p">ยืนยันสรุป</span>
+ <div class="row"><span class="got" style="background:var(--mint);padding:2px 8px;border-radius:8px">✓ นับเป็นชั่วโมงสะสมแล้ว</span></div>
  <span class="btn dg hot">ไม่ตรงกับที่จดไว้? โต้แย้ง</span>`,
  n:[]},
 {w:"stu",t:"นักศึกษาส่งเรื่องโต้แย้ง",sub:"เล่ารายละเอียด + แนบตาราง",bar:"แจ้งปัญหา",
@@ -209,7 +209,7 @@ function show(i,scroll){cur=i;const s=S[i],w=WHO[s.w];
  $("bar").textContent=s.bar;$("sc").innerHTML=s.s;
  const who=$("who");who.className="who "+w[1];who.querySelector("span").textContent=w[0];
  $("tt").textContent=`ขั้น ${i+1} · ${s.t}`;$("dd").textContent=s.d;
- $("nt").innerHTML=s.n.length?s.n.map(([to,msg,ch])=>`<div class="ni"><span><b style="font-weight:500">ถึง${to}</b> · ${msg}</span><span class="ch ${ch}">${ch==="m"?"อีเมล + เว็บ":"ในเว็บ"}</span></div>`).join(""):`<div class="ni" style="color:var(--ink2)">ไม่มี · รอนักศึกษาตัดสินใจ</div>`;
+ $("nt").innerHTML=s.n.length?s.n.map(([to,msg,ch])=>`<div class="ni"><span><b style="font-weight:500">ถึง${to}</b> · ${msg}</span><span class="ch ${ch}">${ch==="m"?"อีเมล + เว็บ":"ในเว็บ"}</span></div>`).join(""):`<div class="ni" style="color:var(--ink2)">ไม่มี · นักศึกษาดูสรุปแล้วตัดสินใจว่าจะโต้แย้งไหม</div>`;
  $("pv").disabled=i===0;$("nx").textContent=i===S.length-1?"เริ่มใหม่":"ถัดไป";
  if(scroll)$("screens").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(b)show(+b.dataset.i,b.classList.contains("fn"));});
