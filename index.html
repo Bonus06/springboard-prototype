@@ -622,6 +622,14 @@ tr.clk:hover td{background:#FFF7F3}
 .nitem b{display:block;font-weight:500;font-size:0.875rem;line-height:1.45}
 .nitem small{display:block;color:var(--muted);font-size:0.875rem;margin-top:2px}
 .nitem em{display:block;font-style:normal;color:var(--pink-ink);font-size:0.75rem;margin-top:4px}
+.nch{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:0.6875rem;font-weight:500;padding:2px 8px;border-radius:999px;background:#F0ECEA;color:#5E5551}
+.nch.m{background:#FFE3D3;color:#712319}
+.nch .ic{width:12px;height:12px}
+.st-lock{display:grid;gap:6px;padding:8px 0 4px}
+.st-lock b{font-size:0.875rem;font-weight:500;display:flex;gap:6px;align-items:center}
+.st-lock b .ic{width:14px;height:14px;color:#712319}
+.st-lock ul{margin:0;padding-left:20px;font-size:0.8125rem;color:var(--ink2);display:grid;gap:2px}
+.st-lock small{font-size:0.75rem;color:var(--muted)}
 .hsum{overflow:hidden;transition:transform .35s var(--spring),background .2s,box-shadow .25s}
 .hsum:hover{transform:translateY(-2px);box-shadow:0 10px 24px -14px rgba(40,10,5,.6)}
 .hsum::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);transform:translateX(-120%);animation:shine 1.3s var(--out) .35s 1 both;pointer-events:none}
@@ -3071,7 +3079,7 @@ R.home=()=>{const newj=[...JOBS].sort((a,b)=>a.post-b.post).slice(0,6), fit=[...
    <div class="hjobs pad" id="hjobs" aria-live="polite">${homeJobs()}</div></section>
   <section class="sec"><div class="banner-w"><div class="banner" id="banner">
     <button type="button" class="bn" data-a="toast" data-m="เปิดหน้ากิจกรรม Career Seminar"><img src="${HERO}" alt="" style="object-position:70% 35%"><small>กิจกรรม · 28 พ.ย.</small><b>Student Part-Time Career Seminar</b><span>พบกิจการที่เปิดรับนักศึกษา</span></button>
-    <button type="button" class="bn g1" data-a="go" data-to="feedback"><span class="big">${ic("smile")}</span><small>ทุกสิ้นเดือน</small><b>เล่าประสบการณ์เดือนนี้ ใช้เวลา 2 นาที</b><span>ทำ Feedback และ Reflection</span></button>
+    <button type="button" class="bn g1" data-a="go" data-to="feedback"><span class="big">${ic("smile")}</span><small>ทุกสิ้นเดือน · ส่งภายใน 7 วัน</small><b>เล่าประสบการณ์เดือนนี้ ใช้เวลา 2 นาที</b><span>ทำ Feedback และ Reflection</span></button>
     <button type="button" class="bn g2" data-a="go" data-to="courses"><span class="big">${ic("cap")}</span><small>Skills4life</small><b>อีก 2 คอร์สก็ปิดช่องว่าง «การคิดเชิงวิพากษ์»</b><span>เรียนต่อบนเว็บ LE</span></button>
   </div><div class="dots" id="bdots" aria-hidden="true"><i class="on"></i><i></i><i></i></div></div></section>
   <section class="sec"><div class="sec-h"><h2>${ic("target")}งานที่เหมาะกับฉัน</h2><button type="button" data-a="viewall" data-v="fit">ดูทั้งหมด ${ic("chev-r")}</button></div><div class="rail-x">${fit.map(card).join("")}</div></section>
@@ -3186,10 +3194,10 @@ R.voc=()=>{ if(S.role==="employer") return R.evoc(); const open=S.tickets.filter
   <button type="button" class="hh-row" data-a="go" data-to="feedback">${ic("smile")}<span><b>อยากเล่าประสบการณ์ทำงาน?</b><small>ใช้ Feedback รายเดือน · ไม่ใช่การแจ้งปัญหา</small></span>${ic("chev-r")}</button>
  </div>`); };
 R.vochist=()=>wrapApp(`${topbar("ประวัติเรื่องที่แจ้ง",true)}<div class="pad" style="display:grid;gap:16px;padding-bottom:16px">${ticketsHTML()||'<p class="tix-empty">ยังไม่เคยแจ้งเรื่อง</p>'}<button type="button" class="btn btn-o btn-blk" data-a="vocreport">${ic("plus")}แจ้งเรื่องใหม่</button></div>`);
-R.vocset=()=>{ const st=S.set||(S.set={newjob:true,hrs:true,exam:false,profile:true,lang:"th"});
+R.vocset=()=>{ const st=S.set||(S.set={newjob:true,save:true,hrs:true,fbmail:true,exam:false,profile:true,lang:"th"});
  const sw=(k,t,d)=>`<div class="st-row"><span><b id="st-${k}">${t}</b><small>${d}</small></span><button type="button" class="sw" role="switch" aria-checked="${!!st[k]}" aria-labelledby="st-${k}" data-a="setsw" data-v="${k}"><i></i></button></div>`;
  return wrapApp(`${topbar("ตั้งค่า",true)}<div class="pad" style="display:grid;gap:16px;padding-bottom:16px">
-  <section class="st-g" aria-labelledby="st-n"><h2 id="st-n">${ic("bell")}การแจ้งเตือน</h2>${sw("newjob","งานใหม่ที่ตรงกับฉัน","ตามทักษะและอาชีพในฝัน")}${sw("hrs","ชั่วโมงได้รับอนุมัติ","และ Token ที่ได้รับ")}${sw("exam","โหมดช่วงสอบ","ปิดแจ้งเตือนงานใหม่ชั่วคราว 2 สัปดาห์")}</section>
+  <section class="st-g" aria-labelledby="st-n"><h2 id="st-n">${ic("bell")}การแจ้งเตือน</h2><div class="st-lock"><b>${ic("lock")}ส่งทางอีเมลเสมอ · ปิดไม่ได้</b><ul><li>ผลการสมัคร: รับเข้าทำงาน หรือไม่ผ่าน</li><li>ร้านขอข้อมูลเพิ่ม</li><li>ร้านส่งหรือแก้สรุปผลงาน</li><li>ได้รับ Token</li><li>ขอให้แนบหลักฐานชั่วโมง</li></ul><small>เรื่องที่ต้องทำต่อ หรือเกี่ยวกับชั่วโมงและ Token</small></div>${sw("newjob","งานใหม่ตรงกับอาชีพในฝัน","ในเว็บ · หมวดอาชีพในฝัน เรียงตามทักษะ")}${sw("save","งานที่บันทึกใกล้ปิดรับ","ในเว็บ · 2 วันก่อนปิด แจ้งครั้งเดียว")}${sw("hrs","ร้านอนุมัติเวลารายกะ","ในเว็บ")}${sw("fbmail","เตือน Feedback รายเดือนทางอีเมล","1 ครั้งก่อนครบกำหนดส่ง")}${sw("exam","โหมดช่วงสอบ","ปิดแจ้งเตือนงานใหม่ชั่วคราว 2 สัปดาห์")}</section>
   <section class="st-g" aria-labelledby="st-p"><h2 id="st-p">${ic("lock")}ความเป็นส่วนตัว</h2>${sw("profile","ให้ร้านค้นเจอโปรไฟล์","ร้านเชิญสมัครงานได้ · ปิดแล้วยังสมัครงานเองได้")}<button type="button" class="st-link" data-a="toast" data-m="เปิดรายการข้อมูลที่ร้านเห็น (จำลอง)">ดูข้อมูลที่ร้านเห็น ${ic("chev-r")}</button></section>
   <section class="st-g" aria-labelledby="st-l"><h2 id="st-l">${ic("globe")}ภาษา</h2><div class="lang-seg" role="group" aria-label="ภาษา">${[["th","ไทย","TH"],["en","English","EN"]].map(([k,l,c])=>`<button type="button" data-a="setlang" data-v="${k}" aria-pressed="${st.lang===k}"><span class="lc">${c}</span>${l}${st.lang===k?ic("check"):""}</button>`).join("")}</div></section>
   <section class="st-g" aria-labelledby="st-a"><h2 id="st-a">${ic("user")}บัญชี</h2><button type="button" class="st-link" data-a="toast" data-m="เปิด CMU Account (จำลอง)">แก้ข้อมูลส่วนตัวที่ CMU Account ${ic("ext")}</button><button type="button" class="st-link danger" data-a="logout">ออกจากระบบ ${ic("logout")}</button></section>
@@ -3224,7 +3232,7 @@ R.feedback=()=>{ if(S.fbDone) return wrapApp(`<header class="topbar"><button typ
  const rng=(n,v)=>`<div class="rng"><p class="t"><label for="r-${n}">${n}</label><b id="rv-${n}">${v}</b></p><input type="range" id="r-${n}" data-a="rng" min="0" max="100" value="${v}" style="--v:${v}%"></div>`;
  return wrapApp(`${topbar("Feedback",false)}<div class="form" style="padding-top:4px">
   <button type="button" class="remind ss-in" data-a="go" data-to="ssum">${ic("file")}<span>ร้านส่งสรุปผลงาน พ.ย. แล้ว · ดูชั่วโมงและค่าตอบแทน</span>${ic("chev-r")}</button>
-  <div class="remind">${ic("bell")}<span>Reflection รายเดือน · ระบบจะเตือนทุกสิ้นเดือน · พฤศจิกายน 2569</span></div>
+  <div class="remind">${ic("bell")}<span>Reflection เดือน พ.ย. 2569 · ส่งภายใน 7 ธ.ค. · เตือนสิ้นเดือน และอีเมลเตือนอีกครั้งก่อนครบกำหนด</span></div>
   <div class="card" style="padding:16px"><p class="lbl">ประสบการณ์เดือนนี้เป็นอย่างไร</p><div class="stars" role="radiogroup" aria-label="ให้คะแนน 1 ถึง 5">${[1,2,3,4,5].map(i=>`<button type="button" role="radio" aria-checked="${S.fb.stars===i}" aria-label="${i} ดาว" data-a="star" data-v="${i}" class="${i<=S.fb.stars?"on":""}">${ic("star")}</button>`).join("")}</div><p class="mood" id="mood">${S.fb.stars?MOODS[S.fb.stars]:"1 = ต้องปรับปรุง · 5 = ดีมาก"}</p></div>
   <div class="card" style="padding:16px;display:grid;gap:12px"><p class="lbl" style="margin:0">Skill ที่รู้สึกว่าพัฒนาขึ้น</p>${lvl("Communication",3)}${lvl("Teamwork",2)}${lvl("Problem Solving",2)}</div>
   <div class="card" style="padding:16px"><label class="lbl" for="refl">Reflection</label><p class="fhint" style="margin:-2px 0 8px">เดือนนี้ทำอะไร ได้เรียนรู้อะไร และอยากลองอะไรต่อ</p><textarea class="inp" id="refl" placeholder="เช่น ได้ลองวางแผนคอนเทนต์ทั้งเดือนครั้งแรก รู้ว่าโพสต์วิดีโอสั้นได้ยอดดีกว่า"></textarea></div>
@@ -3392,7 +3400,7 @@ function docRow(d,up){ const [k,l,h,req,i,f]=d;
    :`<button type="button" class="updoc" data-a="edoc" data-v="${k}"><span class="ui">${ic(i)}</span><span class="ut"><b>${l}${req?`<span class="req" aria-hidden="true">*</span><span class="sr">(จำเป็น)</span>`:""}</b><small>${req?"":"ไม่บังคับ · "}${h}</small></span><span class="upb">${ic("plus")}แนบไฟล์</span></button>`; }
 function locCard(pin){ return pin?`<div class="lmap on"><span class="lpin">${ic("pin")}</span></div><div class="lmeta"><span>${ic("check")}<b>ปักหมุดแล้ว</b> · ช้างคลาน อ.เมือง เชียงใหม่</span><button type="button" class="linkb" data-a="eunpin">เปลี่ยน</button></div>`
   :`<div class="lmap"><span class="lpin off">${ic("pin")}</span><span>ยังไม่ได้ปักหมุดร้าน</span></div><div class="lacts"><button type="button" class="btn btn-o btn-sm" data-a="epin">${ic("target")}ใช้ตำแหน่งปัจจุบัน</button><button type="button" class="btn btn-o btn-sm" data-a="epin">${ic("pin")}ปักหมุดบนแผนที่</button></div>`; }
-const ehead=()=>{ const st=S.emp.shopSt; return `<div class="hhead" style="padding-bottom:72px"><div class="hh-top emp-top"><span class="av">${st==="none"?"อร":"LC"}</span><div style="min-width:0"><p class="emp-meta"><span>${st==="none"?"บัญชีผู้ประกอบการ":esc(SHOPS.lc.type)}</span>${st==="none"?`<span class="vpill np">${ic("info")}ยังไม่มีข้อมูลร้าน</span>`:st==="pending"?`<span class="vpill np">${ic("clock")}รอตรวจสอบ</span>`:`<span class="vpill">${ic("shield")}ตรวจสอบแล้ว</span>`}</p><b>${st==="none"?"คุณอรุณี":esc(SHOPS.lc.n)}</b></div><button type="button" class="ib" data-a="toast" data-m="มีผู้สมัครใหม่ 4 คน" aria-label="การแจ้งเตือน">${ic("bell")}<span class="dot"></span></button></div></div>`; };
+const ehead=()=>{ const st=S.emp.shopSt; return `<div class="hhead" style="padding-bottom:72px"><div class="hh-top emp-top"><span class="av">${st==="none"?"อร":"LC"}</span><div style="min-width:0"><p class="emp-meta"><span>${st==="none"?"บัญชีผู้ประกอบการ":esc(SHOPS.lc.type)}</span>${st==="none"?`<span class="vpill np">${ic("info")}ยังไม่มีข้อมูลร้าน</span>`:st==="pending"?`<span class="vpill np">${ic("clock")}รอตรวจสอบ</span>`:`<span class="vpill">${ic("shield")}ตรวจสอบแล้ว</span>`}</p><b>${st==="none"?"คุณอรุณี":esc(SHOPS.lc.n)}</b></div><button type="button" class="ib" data-a="enotif" aria-label="การแจ้งเตือน 2 รายการใหม่">${ic("bell")}<span class="dot"></span></button></div></div>`; };
 const TK_MIN=100, TK_MAX=100000;
 function tkOk(){ const a=S.emp.amt; return a>=TK_MIN&&a<=TK_MAX; }
 function tkPriceHTML(){ const ok=tkOk(), q=S.emp.amt;
@@ -3796,6 +3804,7 @@ vp.addEventListener("click",e=>{
     case "clearview": S.view=null; go("search",false); refreshResults(300); break;
     case "match": { const j=JOB(+el.dataset.id); if(!j) break; const have=j.req.filter(k=>ME.skills.includes(k)); toast(`ทักษะในโปรไฟล์ตรงกับงานนี้ ${have.length} จาก ${j.req.length} ข้อ${have.length?` (${have.map(k=>SK[k]).join(", ")})`:""}`,false); break; }
     case "notif": notifSheet(); break;
+    case "enotif": enotifSheet(); break;
     case "ngo": closeSheet(); if(el.dataset.cat){ S.cat=el.dataset.cat; S.q=""; S.view=null; go("search"); refreshResults(500);} else if(el.dataset.id){ S.jobId=+el.dataset.id; S.openPos=0; go("job"); } else go(el.dataset.to); break;
     case "tog": el.setAttribute("aria-pressed", el.getAttribute("aria-pressed")!=="true"); break;
     case "askinfo": askSheet(v); break;
@@ -4063,15 +4072,28 @@ R.eprofile=()=>wrapApp(`${ehead()}<h1 class="sr" id="h1" tabindex="-1">โปร
   <div class="win">${ic("shield")}<div><b>ตรวจสอบโดยวิทยาลัยฯ แล้ว</b><small>เมื่อ 20 ก.ย. 2569 · นักศึกษาเห็นป้าย «ตรวจสอบแล้ว» บนประกาศของร้าน</small></div></div>
   <div class="kv"><div><b>${SHOPS.lc.hired}</b><span>จ้างนักศึกษาแล้ว</span></div><div><b>2</b><span>ประกาศที่เปิด</span></div><div><b class="tk-v">${tok(18)}${fmt(12000+S.emp.donated)}</b><span>Token สะสม</span></div></div>
   <div class="lo-wrap"><button type="button" class="lo-out" data-a="logout">${ic("logout")}ออกจากระบบ</button><p class="lo-ver">SpringBoard v0.2 · วิทยาลัยการศึกษาตลอดชีวิต มช.</p></div></div>`);
-function notifSheet(){ const it=(cls,bg,fg,i,t,sm,why,attrs)=>`<button type="button" class="nitem ${cls}" data-a="ngo" ${attrs}><span class="ni" style="background:${bg};color:${fg}">${ic(i)}</span><span><b>${t}</b><small>${sm}</small>${why?`<em>${why}</em>`:""}</span></button>`;
+const nCh=m=>m?`<span class="nch m">${ic("mail")}อีเมล + ในเว็บ</span>`:`<span class="nch">${ic("bell")}ในเว็บ</span>`;
+const nIt=(cls,bg,fg,i,t,sm,why,attrs,m)=>`<button type="button" class="nitem ${cls}" data-a="ngo" ${attrs}><span class="ni" style="background:${bg};color:${fg}">${ic(i)}</span><span><b>${t}</b><small>${sm}</small>${why?`<em>${why}</em>`:""}${nCh(m)}</span></button>`;
+const NOTE_CH=`<p class="priv">${ic("mail")}เรื่องที่ต้องทำต่อ หรือเกี่ยวกับชั่วโมงและ Token ส่งทางอีเมลด้วยเสมอ · เรื่องอื่นแสดงในเว็บ</p>`;
+function notifSheet(){ const it=nIt;
   sheet(`<div class="sh-h"><div><h2 id="shh">การแจ้งเตือน</h2><p>ใหม่ 3 รายการ</p></div><button type="button" class="ib" data-a="close" aria-label="ปิด">${ic("x")}</button></div>
   <div class="sh-b"><div class="nlist">
-   ${it("new","#D4E6BD","#1A1A1A","check","บ้านเรียนรู้ฮักเจียงใหม่ รับคุณเข้าทำงานแล้ว","5 นาทีที่แล้ว","เพราะคุณส่งใบสมัครไว้",'data-to="sapps"')}
-   ${it("new","#FEE8D2","#712319","heart","งานที่บันทึกไว้ «พนักงานร้านกาแฟ» ปิดรับในอีก 2 วัน","1 ชม. ที่แล้ว","เพราะคุณกดหัวใจเก็บงานนี้",'data-id="2"')}
-   ${it("new","#FBE9EF","#AF5577","target","มีงานใหม่ตรงกับอาชีพในฝัน: นักการตลาดดิจิทัล","วันนี้ 09:00","เพราะคุณตั้ง Dream Job ไว้",'data-cat="mkt"')}
-   ${it("","#F8E1E8","#AF5577","file","ร้านส่งสรุปผลงาน พ.ย. · 31.5 ชม.","เมื่อวาน","ตรวจและยืนยัน แล้วชั่วโมงสะสมจะเพิ่ม",'data-to="ssum"')}
-   ${it("","#FFF1EB","#712319","smile","Feedback เดือนพฤศจิกายนรอคุณอยู่","2 วันที่แล้ว","",'data-to="feedback"')}
-  </div><p class="priv">${ic("bell")}ปิดเสียงแจ้งเตือนช่วงสอบได้ที่ตั้งค่า (ออกแบบรอบถัดไป)</p></div>`);}
+   ${it("new","#D4E6BD","#1A1A1A","check","บ้านเรียนรู้ฮักเจียงใหม่ รับคุณเข้าทำงานแล้ว","5 นาทีที่แล้ว","เพราะคุณส่งใบสมัครไว้",'data-to="sapps"',1)}
+   ${it("new","#FEE8D2","#712319","heart","งานที่บันทึกไว้ «พนักงานร้านกาแฟ» ปิดรับในอีก 2 วัน","1 ชม. ที่แล้ว","แจ้งครั้งเดียว 2 วันก่อนปิด เพราะคุณกดหัวใจเก็บงานนี้",'data-id="2"',0)}
+   ${it("new","#FBE9EF","#AF5577","target","มีงานใหม่ตรงกับอาชีพในฝัน: นักการตลาดดิจิทัล","วันนี้ 09:00","อยู่ในหมวดอาชีพในฝันของคุณ · เรียงตามทักษะที่กรอกไว้",'data-cat="mkt"',0)}
+   ${it("","#F8E1E8","#AF5577","file","ร้านส่งสรุปผลงาน พ.ย. · 31.5 ชม.","เมื่อวาน","นับชั่วโมงแล้ว · ถ้าไม่ตรงกับที่จดไว้ โต้แย้งได้",'data-to="ssum"',1)}
+   ${it("","#D4E6BD","#1A1A1A","cash","ได้รับ 1,440 Token จากสรุปผลงาน ต.ค.","3 วันที่แล้ว","ดอยดิน คอฟฟี่ โรสเตอร์ · โอนหลังร้านส่งสรุป",'data-to="profile"',1)}
+   ${it("","#FFF1EB","#712319","clock","ร้านอนุมัติเวลา อ. 10 พ.ย. · 4 ชม.","4 วันที่แล้ว","",'data-to="swork"',0)}
+   ${it("","#FFF1EB","#712319","smile","Feedback เดือน พ.ย. รอคุณอยู่ · ส่งภายใน 7 ธ.ค.","2 วันที่แล้ว","อีเมลเตือนอีกครั้งก่อนครบกำหนด",'data-to="feedback"',0)}
+  </div>${NOTE_CH}</div>`);}
+function enotifSheet(){ const it=nIt;
+  sheet(`<div class="sh-h"><div><h2 id="shh">การแจ้งเตือน</h2><p>ใหม่ 2 รายการ</p></div><button type="button" class="ib" data-a="close" aria-label="ปิด">${ic("x")}</button></div>
+  <div class="sh-b"><div class="nlist">
+   ${it("new","#D4E6BD","#1A1A1A","shield","ผลตรวจสอบร้าน: ผ่านแล้ว","วันนี้ 10:12","นักศึกษาเห็นป้าย «ตรวจสอบแล้ว» บนประกาศของร้าน",'data-to="eprofile"',1)}
+   ${it("new","#FFE3D3","#712319","users","สรุปผู้สมัครใหม่วันนี้ · 4 คน","วันนี้ 08:00","อีเมลสรุปวันละครั้ง ไม่ส่งทีละคน",'data-to="eapps"',1)}
+   ${it("","#FFF1EB","#712319","alert","แอดมินขอให้แนบตารางชั่วโมง · VOC-2569-0142","เมื่อวาน","ปภาวรินทร์ ใจดี · สรุปผลงาน พ.ย.",'data-to="ework"',1)}
+   ${it("","#F0ECEA","#5E5551","x","ธนกฤต วงศ์ใหญ่ ยกเลิกใบสมัคร","2 วันที่แล้ว","เหตุผล: ได้งานอื่นที่เวลาซ้ำกัน",'data-to="eapps"',0)}
+  </div>${NOTE_CH}</div>`);}
 const PC_RS=["ได้คนทำงานแล้ว","ต้องแก้รายละเอียดงาน","ไม่ต้องการจ้างแล้ว","อื่น ๆ"];
 function pcSheet(){ S.pcR=null; sheet(`<div class="sh-h"><div><h2 id="shh">ยกเลิกประกาศนี้?</h2><p>ออกแบบโลโก้และแพ็กเกจสินค้า · รอตรวจสอบ</p></div><button type="button" class="ib" data-a="close" aria-label="ปิด">${ic("x")}</button></div>
  <div class="sh-b" style="display:grid;gap:16px"><div class="lock-note" style="background:var(--warn-soft);color:var(--warn-ink)">${ic("info")}<span>วิทยาลัยฯ จะหยุดตรวจ และยังไม่มีนักศึกษาเห็นประกาศนี้ · ส่งตรวจใหม่ได้ภายหลัง</span></div>
