@@ -2429,6 +2429,72 @@ tr.clk:focus-visible{outline:2px solid #F37449;outline-offset:-2px}
 .pfm-msg:hover{background:#E6F3DB}
 .pfm-msg:active{transform:translateY(2px);box-shadow:0 0 0 #D4E6BD}
 .pfm-msg:focus-visible{outline:2px solid #88C887;outline-offset:2px}
+/* v218 mentor (next phase, draft) */
+.bnav.n4{grid-template-columns:repeat(4,1fr)}
+.bnav.n4 .ind{width:calc((100% - 12px)/4)!important}
+.mt-w{display:grid;gap:24px;padding-bottom:24px}
+.mt-w>*{min-width:0}
+.mt-st{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border:1px solid var(--line);border-radius:16px;margin-top:-48px;position:relative;z-index:3;box-shadow:0 6px 18px -12px rgba(113,35,25,.25);overflow:hidden}
+.mt-st button{border:0;background:none;font:inherit;color:inherit;cursor:pointer;padding:14px 8px;min-height:72px;display:grid;gap:2px;justify-items:center;align-content:center;text-align:center;transition:background .2s}
+.mt-st button+button{border-left:1px solid var(--line)}
+.mt-st button:hover{background:#FFF7F3}
+.mt-st b{font-family:"Poppins","Kanit",sans-serif;font-size:1.5rem;font-weight:600;line-height:1.2}
+.mt-st span{font-size:0.8125rem;color:var(--ink2)}
+.mt-st button:focus-visible,.mt-row:focus-visible,.mt-link:focus-visible{outline:2px solid var(--act);outline-offset:-2px}
+.mt-sub{font-size:0.875rem;color:var(--muted);margin:0 0 12px}
+.mt-list{display:grid;gap:12px}
+.mt-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px}
+.mt-id{display:flex;gap:12px;align-items:center;min-width:0}
+.mt-id>div{flex:1;min-width:0}
+.mt-av{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-weight:600;flex:none;background:#FAD0C2;color:#712319}
+.mt-id b{display:block;font-weight:600;font-size:1rem;line-height:1.4}
+.mt-id small{display:block;font-size:0.8125rem;color:var(--muted);line-height:1.45}
+.mt-why{display:flex;gap:8px;align-items:flex-start;font-size:0.9375rem;line-height:1.55;color:var(--ink);margin:0}
+.mt-why .ic{width:18px;height:18px;margin-top:3px;flex:none;color:#712319}
+.mt-why small{display:block;color:var(--muted);font-size:0.8125rem}
+.mt-act{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mt-act .btn{min-height:44px;padding-inline:12px;font-size:0.9375rem}
+.mt-rows{background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.mt-row{display:flex;align-items:center;gap:12px;width:100%;min-height:72px;padding:12px 16px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .2s}
+.mt-row+.mt-row{border-top:1px solid var(--line)}
+.mt-row:hover{background:#FFF7F3}
+.mt-row>span.mt-tx{flex:1;min-width:0;display:grid;gap:2px}
+.mt-row b{font-weight:500;font-size:1rem;line-height:1.4}
+.mt-row small{font-size:0.8125rem;color:var(--muted);line-height:1.45}
+.mt-row>.ic{color:var(--muted);flex:none;width:18px;height:18px}
+.mt-flag{display:inline-flex;gap:4px;align-items:center;color:#712319!important;font-weight:500}
+.mt-flag .ic{width:14px;height:14px;flex:none}
+.mt-chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px}
+.mt-chips::-webkit-scrollbar{display:none}
+.mt-chips .chip{min-height:44px;flex:none}
+.mt-cnt{font-size:0.875rem;color:var(--muted);margin:0}
+.mt-hr{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.mt-hr b{font-family:"Poppins","Kanit",sans-serif;font-size:1.5rem;font-weight:600}
+.mt-hr b small{font-size:0.875rem;color:var(--muted);font-weight:500}
+.mt-hr span{font-size:0.875rem;color:var(--ink2);text-align:right}
+.mt-bar{height:8px;border-radius:999px;background:#F3EBE6;overflow:hidden}
+.mt-bar i{display:block;height:100%;border-radius:999px;background:#88C887}
+.mt-bar.low i{background:#F37449}
+.mt-stars{display:inline-flex;gap:2px;color:#E5D7CF}
+.mt-stars .ic{width:16px;height:16px;fill:currentColor}
+.mt-stars .on{color:#F5B83D}
+.mt-fbh{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:0.8125rem;color:var(--muted)}
+.mt-log{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.mt-log li{border-left:3px solid #FAD0C2;padding-left:12px;display:grid;gap:4px;font-size:0.9375rem;line-height:1.55}
+.mt-log small{font-size:0.8125rem;color:var(--muted)}
+.mt-log .tag{justify-self:start}
+.mt-none{font-size:0.9375rem;color:var(--muted);margin:0}
+.mt-done{display:flex;gap:12px;align-items:center;background:#F6FBF1;border:1px solid #D4E6BD;border-radius:16px;padding:16px;font-size:0.9375rem}
+.mt-done .ic{color:#2F5A2E;flex:none}
+.mt-out{display:grid;gap:8px}
+.mt-out button{display:flex;gap:12px;align-items:center;text-align:left;min-height:56px;padding:8px 16px;border:1.5px solid var(--line2);border-radius:14px;background:#fff;font:inherit;color:inherit;cursor:pointer}
+.mt-out button::before{content:"";width:20px;height:20px;border-radius:50%;border:2px solid #B8A9A2;flex:none;box-sizing:border-box}
+.mt-out button[aria-checked="true"]{border-color:var(--act);background:#FFF7F3}
+.mt-out button[aria-checked="true"]::before{border:6px solid var(--act)}
+.mt-out b{display:block;font-weight:500}
+.mt-out small{display:block;font-size:0.8125rem;color:var(--muted)}
+.mt-w .lbl{margin-bottom:8px}
+@container app (min-width:760px){.bnav.n4{display:none}.mt-w,.mt-top{max-width:880px;margin-inline:auto;width:100%}.mt-top{padding-inline:32px}.mt-list{grid-template-columns:1fr 1fr;align-items:start}}
 /* v161 logout card */
 .lo-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:14px;box-shadow:0 6px 18px -12px rgba(113,35,25,.25)}
 .lo-me{display:flex;align-items:center;gap:12px}
@@ -2714,7 +2780,7 @@ tr.clk:focus-visible{outline:2px solid #F37449;outline-offset:-2px}
       <li>หน้า Home เป็นแบบ marketplace: หมวดงาน แบนเนอร์ และแถวการ์ดงาน 3 แถวตามไฟล์ (งานใหม่ / ตรงทักษะ / ตรงคณะ)</li>
       <li>การ์ดงานบอกค่าตอบแทน สถานที่ และความตรงกับทักษะทันที ไม่ต้องกด «ดูรายละเอียด» ก่อน</li>
       <li>ตำแหน่งงานในหน้าร้านพับ/กางได้ แยก skill ที่ใช้กับ skill ที่จะได้พัฒนา</li>
-      <li>Mentor อยู่เฟสถัดไปตาม TOR จึงแสดงไว้แต่ยังกดไม่ได้</li><li>รอบรีวิว: เพิ่มหน้าใบสมัครของฉัน งานที่กำลังทำ Feedback ถึงนักศึกษา โปรไฟล์ร้าน และการแจ้งเตือน (กดกระดิ่งที่ Home)</li>
+      <li>Mentor อยู่เฟสถัดไปตาม TOR หน้าเลือกบทบาทจึงยังกดไม่ได้ ดูแบบร่างได้จากกลุ่ม Mentor ในเมนูนี้</li><li>รอบรีวิว: เพิ่มหน้าใบสมัครของฉัน งานที่กำลังทำ Feedback ถึงนักศึกษา โปรไฟล์ร้าน และการแจ้งเตือน (กดกระดิ่งที่ Home)</li>
       <li>ช่อง Username/Password ทำตามไฟล์ แต่ยังรอ LE ยืนยันว่าใช้ได้หรือต้องผ่าน CMU Account/Lifelong อย่างเดียว</li>
     </ul></div>
     <div class="note"><b>ลูกเล่น</b><ul><li>ทุกการเคลื่อนไหวใช้จังหวะเด้งแบบสปริงให้เข้ากับแบรนด์</li><li>โลโก้เด้งหน้า Welcome · สโลแกนพิมพ์เอง · หัวใจเด้ง · แถบทักษะวิ่ง · วงแหวนชั่วโมง · คอนเฟตตีตอนสมัครสำเร็จ</li><li>ผู้ที่ตั้งค่าลดการเคลื่อนไหวในเครื่องจะเห็นแบบนิ่ง</li></ul></div>
@@ -2874,7 +2940,7 @@ const fresh=()=>({view:null,sort:"match",ptStep:0,draft:{},efs:{},efb:{},tickets
   roleSel:"student",ob:{skills:new Set(["comm","canva","caption"]),ints:new Set(["mkt","design"]),dream:"นักการตลาดดิจิทัล",test:false},
   jobId:1,openPos:0,q:"",cat:null,loading:false,cv:"idle",voc:{topic:null,job:null},fb:{stars:0},
   emp:{accepted:new Set(),declined:new Set(),amt:500,custom:false,camt:"",donated:0,approved:new Set()}, sums:{}, sfix:false, dp:{st:"review",days:[true,true],claim:101,att:false,ev:false,evS:false,evE:false,miss:null,pick:null,fin:null,short:0,pend:false}, av:["e","e","e","e","ae","ma","ma"], sumW:0, esf:null, sack:null,
-  adm:{tab:"emp",verified:new Set(),men:{0:0,2:2},vocTab:"stu",job:1,jtab:"apps"},pw:false,sheet:null});
+  adm:{tab:"emp",verified:new Set(),men:{0:0,2:2},vocTab:"stu",job:1,jtab:"apps"},mt:{read:new Set(),notes:{},q:"",f:"all",id:"x0",ch:"โทร",out:null},pw:false,sheet:null});
 let S=fresh();
 const T=[];const later=(f,ms)=>{const id=setTimeout(f,ms);T.push(id);return id;};
 const clearT=()=>{T.splice(0).forEach(clearTimeout)};
@@ -2890,7 +2956,7 @@ const SCREENS={
  esignup:{g:"emp",n:"สร้างบัญชีผู้ประกอบการ (ใหม่)",role:"guest"}, eob:{g:"emp",n:"สร้างโปรไฟล์ร้าน + แนบเอกสาร",role:"employer"}, epost:{g:"emp",n:"ลงประกาศงาน",role:"employer"}, ehome:{g:"emp",n:"Home ผู้ประกอบการ",role:"employer",nav:"home"}, eapps:{g:"emp",n:"ผู้สมัคร",role:"employer",nav:"home"},
  estu:{g:"emp",n:"Profile นศ. (มุมผู้ประกอบการ)",role:"employer",nav:"home"}, ework:{g:"emp",n:"Work · นศ. ที่ทำงาน",role:"employer",nav:"work"}, esum:{g:"emp",n:"สรุปผลงาน (ใหม่)",role:"employer"}, efeedback:{g:"emp",n:"Feedback ถึง Mentor",role:"employer",nav:"feedback"}, eprofile:{g:"emp",n:"โปรไฟล์ร้าน (ใหม่)",role:"employer",nav:"profile"},
  adash:{g:"adm",n:"Dashboard",role:"admin"}, ausers:{g:"adm",n:"User & Account",role:"admin"}, afin:{g:"adm",n:"Financial & Tax Receipt",role:"admin"}, aedr:{g:"adm",n:"e-Donation Rate (ใหม่)",role:"admin"}, ajobs:{g:"adm",n:"Job Post & Matching",role:"admin"}, ajob:{g:"adm",n:"รายละเอียดประกาศ (ใหม่)",role:"admin"}, avoc:{g:"adm",n:"VOC & Dispute",role:"admin"},
- mentor:{g:"men",n:"Mentor (เฟสถัดไป)",role:"mentor",off:true}};
+ mhome:{g:"men",n:"หน้าแรก Mentor",role:"mentor",nav:"home",off:true}, mstus:{g:"men",n:"นักศึกษาในความดูแล",role:"mentor",nav:"stus",off:true}, mstu:{g:"men",n:"รายละเอียดนักศึกษา",role:"mentor",nav:"stus",off:true}, mfb:{g:"men",n:"Feedback จากร้าน",role:"mentor",nav:"feedback",off:true}, mprofile:{g:"men",n:"โปรไฟล์ Mentor",role:"mentor",nav:"profile",off:true}};
 const GROUPS=[["start","เริ่มต้น","#F37449"],["stu","นักศึกษา","#D16F8A"],["emp","ผู้ประกอบการ","#88C887"],["adm","แอดมิน","#712319"],["men","Mentor","#B8A9A2"]];
 
 
@@ -2924,7 +2990,7 @@ function rowCard(j){
 }
 let navLast=-1;
 function bnav(){
-  const n=SCREENS[S.scr].nav, emp=S.role==="employer";
+  const n=SCREENS[S.scr].nav, emp=S.role==="employer"; if(S.role==="mentor") return mnav(n);
   const it=(k,to,i,l,b="")=>`<button type="button" data-a="go" data-to="${to}" ${n===k?'aria-current="page"':""}>${ic(i)}<span>${l}</span>${b}</button>`;
   const wb=S.saved.size?`<span class="badge" id="wbadge">${S.saved.size}</span>`:"";
   const mid = emp ? it("work","ework","brief","ผู้ทำงาน") : it("wish","wish","heart","ที่บันทึก",wb);
@@ -3657,7 +3723,89 @@ R.avoc=()=>{const tb=S.adm.vocTab; const data={stu:[["ปภาวรินท�
  return admShell("avoc",`<div class="adm-h"><div><h1 id="h1" tabindex="-1">VOC & Dispute Management</h1><p>เลขบนแท็บคือเรื่องใหม่ ถ้าไม่มีเรื่องใหม่จะไม่แสดงเลข</p></div><span class="sample">ข้อมูลตัวอย่าง</span></div>
  <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="${tb==="stu"}" data-a="vtab" data-v="stu">คำร้องเรียนนักศึกษา <span class="cnt">${data.stu.filter(r=>r[4]==="ใหม่").length}</span></button><button type="button" role="tab" aria-selected="${tb==="emp"}" data-a="vtab" data-v="emp">คำร้องเรียนผู้ประกอบการ <span class="cnt">2</span></button><button type="button" role="tab" aria-selected="${tb==="men"}" data-a="vtab" data-v="men">คำร้องเรียน Mentor</button></div>
  ${rows.length?`<div class="tbl"><table><thead><tr><th>${tb==="emp"?"นักศึกษาที่ถูกรายงาน":"ชื่อ"}</th><th>ประเภทคำร้องเรียน</th><th>คณะ</th><th>สถานประกอบการ</th><th>สถานะ</th></tr></thead><tbody>${rows.map(r=>`<tr class="clk" tabindex="0" data-a="vocd" data-n="${r[0]}" data-k="${r[1]}" data-s="${r[3]}" data-e="${tb==="emp"?1:""}"><td>${stuCell(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]==="ใหม่"?'<span class="tag t-new">ใหม่</span>':r[4]==="ปิดแล้ว"?'<span class="tag t-ok">ปิดแล้ว</span>':'<span class="tag t-blue">กำลังดำเนินการ</span>'}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty"><h2>ยังไม่มีคำร้องเรียน</h2><p>ระบบ Mentor เปิดใช้ในเฟสถัดไป</p></div>`}`);};
-R.mentor=()=>`<div class="ok-screen"><span class="big" style="background:#F0ECEA;color:#5E5551">${ic("users")}</span><h1 id="h1" tabindex="-1">Mentor เปิดใช้เฟสถัดไป</h1><p>ตาม TOR เฟสแรกรองรับ Student, Entrepreneur และ Admin ระบบออกแบบให้เพิ่ม Mentor ได้ภายหลัง</p><button type="button" class="btn btn-o" data-a="go" data-to="welcome">กลับหน้าแรก</button></div>`;
+/* ── Mentor (next phase, draft) · signed in as MENT[0] ── */
+const MT_ME=0, MT_GOAL=60, MT_WK=4;
+const MSX=[
+ ["ชนาธิป แสงคำ","ช","ปี 2","660610041","work","ดอยดิน คอฟฟี่ โรสเตอร์","พนักงานร้านกาแฟ",31,{d:"วันนี้ 09:20",no:"VOC-2569-0141",t:"ขาดกะ 2 ครั้งสัปดาห์นี้ ร้านติดต่อไม่ได้"},[["ต.ค. 2569",4,"เรียนรู้งานไว ลูกค้าชอบ อยากให้มาตรงเวลาขึ้นอีกนิด",0]]],
+ ["พิชญา เรือนแก้ว","พ","ปี 3","650610207","work","ล้านนาคราฟต์ สตูดิโอ","ผู้ช่วยจัดสต็อก",27,null,[["ต.ค. 2569",2,"นับสต็อกผิดหลายครั้ง และไม่ค่อยถามเมื่อไม่แน่ใจ อยากให้ช่วยคุยเรื่องการสื่อสาร",1]]],
+ ["ณภัทร สุริยะ","ณ","ปี 1","670610119","none","","",12,null,[]],
+ ["กัญญาณัฐ ปินตา","ก","ปี 3","650610088","work","นอร์ทเทิร์น อีเวนต์ แล็บ","ผู้ช่วยจัดงาน",46,null,[["ต.ค. 2569",5,"รับผิดชอบดีมาก แก้ปัญหาหน้างานได้เอง",1]]],
+ ["ธีรภัทร์ คำมูล","ธ","ปี 4","640610152","work","ไร่ภูฟ้าออร์แกนิก","ผู้ช่วยการตลาด",52,null,[["ต.ค. 2569",4,"ทำคอนเทนต์ได้ตรงกับแบรนด์ อยากให้ฝึกสรุปตัวเลขยอดขาย",1]]],
+ ["ศิริกานต์ วงค์ษา","ศ","ปี 2","660610233","work","ดอยดิน คอฟฟี่ โรสเตอร์","แคชเชียร์",38,null,[["ต.ค. 2569",4,"ละเอียด ปิดยอดไม่เคยพลาด",0]]],
+ ["อภิวัฒน์ จันทร์ดี","อ","ปี 3","650610176","work","ล้านนาคราฟต์ สตูดิโอ","ผู้ช่วยแพ็กสินค้า",33,null,[]],
+ ["วริศรา ใจมา","ว","ปี 4","640610064","work","นอร์ทเทิร์น อีเวนต์ แล็บ","ประสานงานลูกค้า",57,null,[["ต.ค. 2569",5,"พูดกับลูกค้าได้ดี พร้อมทำงานจริงแล้ว",0]]],
+ ["ปุณยวีร์ ตาคำ","ป","ปี 2","660610190","none","","",24,null,[]],
+ ["ภัทรวดี อินต๊ะ","ภ","ปี 1","670610071","work","ไร่ภูฟ้าออร์แกนิก","พนักงานขายหน้าร้าน",22,null,[]],
+ ["กิตติพศ มูลเมือง","ก","ปี 3","650610245","work","ดอยดิน คอฟฟี่ โรสเตอร์","พนักงานร้านกาแฟ",41,null,[["ต.ค. 2569",4,"ขยัน ช่วยสอนงานน้องใหม่ได้",0]]]];
+/* one list: students the admin assigned + sample students; feedback sent from the shop screen shows up here */
+function mStus(){
+  const a=ASTU.map((r,i)=>[r,i]).filter(([,i])=>S.adm.men[i]===MT_ME).map(([r,i])=>{ const job=r[8].find(x=>x[2]==="กำลังทำ"), w=WORKERS.findIndex(x=>x.n===r[0]);
+    const fb=i===0?[{id:"a0-10",m:"ต.ค. 2569",shop:"ดอยดิน คอฟฟี่ โรสเตอร์",s:4,t:"ตั้งใจเรียนรู้ ทำงานเป็นทีมได้ดี",nw:0}]:[];
+    if(w>=0&&S.efb[w]) fb.unshift({id:"a"+i+"-11",m:"พ.ย. 2569",shop:job?job[0]:SHOPS.lc.n,s:S.efs[w],t:(S.efc||{})[w]||"",nw:1});
+    return {id:"a"+i,n:r[0],ini:r[1],yr:r[7],sid:r[6],st:job?"work":r[3]==="รอผลสมัคร"?"wait":"none",shop:job?job[0]:"",pos:job?job[1]:"",h:r[4],rep:null,fb}; });
+  const x=MSX.map((r,i)=>({id:"x"+i,n:r[0],ini:r[1],yr:r[2],sid:r[3],st:r[4],shop:r[5],pos:r[6],h:r[7],rep:r[8],fb:r[9].map((f,k)=>({id:"x"+i+"-"+k,m:f[0],shop:r[5],s:f[1],t:f[2],nw:f[3]}))}));
+  return [...a,...x]; }
+const mGet=id=>mStus().find(x=>x.id===id)||mStus()[0];
+/* why this student needs a talk, most urgent first */
+function mWhy(x){ const o=[];
+  if(x.rep) o.push({k:"rep",p:0,i:"alert",s:"ร้านแจ้งขาดงาน",t:x.rep.t,sub:`${x.shop} · แอดมินส่งต่อ ${x.rep.d}`});
+  const f=x.fb[0]; if(f&&f.s<=2) o.push({k:f.id,p:1,i:"star",s:`ร้านให้ ${f.s} จาก 5 ดาว`,t:f.t||"ร้านไม่ได้เขียนความเห็น",sub:`${f.shop} · Feedback ${f.m}`});
+  const left=MT_GOAL-x.h; if(left/MT_WK>10) o.push({k:"hr",p:2,i:"clock",s:`ชั่วโมงอาจไม่ครบ`,t:`ทำไป ${x.h} จาก ${MT_GOAL} ชม. ขาดอีก ${left} ชม. เหลือ ${MT_WK} สัปดาห์`,sub:x.st==="work"?`${x.shop}`:x.st==="wait"?"กำลังรอผลสมัครงาน":"ตอนนี้ยังไม่มีงาน"});
+  return o; }
+const mLast=x=>(S.mt.notes[x.id]||[])[0];
+const mNeed=x=>{ const l=mLast(x); return mWhy(x).some(w=>!l||l.out==="follow"||!l.seen.includes(w.k)); };
+const mNeedList=()=>mStus().filter(mNeed).sort((a,b)=>mWhy(a)[0].p-mWhy(b)[0].p);
+const mUnread=()=>mStus().flatMap(x=>x.fb.filter(f=>f.nw&&!S.mt.read.has(f.id)).map(f=>[x,f]));
+const MOUT={ok:["เรียบร้อยแล้ว","เอาออกจากรายการที่ต้องคุย","t-ok"],follow:["ติดตามต่อ","ยังอยู่ในรายการที่ต้องคุย","t-warn"],adm:["ส่งต่อแอดมิน","แอดมินเห็นบันทึกนี้และช่วยดูแลต่อ","t-blue"]};
+const mStars=n=>`<span class="mt-stars" role="img" aria-label="${n} จาก 5 ดาว">${[1,2,3,4,5].map(k=>ic("star",k<=n?"on":"")).join("")}</span>`;
+const mAv=x=>`<span class="mt-av" aria-hidden="true">${x.ini}</span>`;
+const mJob=x=>x.st==="work"?`${esc(x.pos)} · ${esc(x.shop)}`:x.st==="wait"?"กำลังรอผลสมัครงาน":"ยังไม่มีงาน";
+function mnav(n){
+  const u=mUnread().length, T=[["home","mhome","home","หน้าแรก"],["stus","mstus","users","นักศึกษา"],["feedback","mfb","smile","Feedback"],["profile","mprofile","user","โปรไฟล์"]];
+  const ni=T.findIndex(t=>t[0]===n), np=navLast<0?ni:Math.min(navLast,3); navLast=ni;
+  const b=k=>k==="feedback"&&u?`<span class="badge">${u}<span class="sr"> รายการยังไม่ได้อ่าน</span></span>`:"";
+  const it=(t,x)=>`<button type="button" data-a="go" data-to="${t[1]}" ${t[0]===n?'aria-current="page"':""}>${x}</button>`;
+  return {top:`<header class="tnav"><button type="button" class="brand" data-a="go" data-to="mhome"><img src="${MARK}" alt="">Spring Board</button><nav aria-label="เมนูหลัก">${T.map(t=>it(t,t[3]+b(t[0]))).join("")}</nav></header>`,
+   bottom:`<nav class="bnav n4${np!==ni?" moved":""}" aria-label="เมนูหลัก" style="--i:${ni};--p:${np}"><span class="ind" aria-hidden="true"></span>${T.map(t=>it(t,`${ic(t[2])}<span>${t[3]}</span>${b(t[0])}`)).join("")}</nav>`}; }
+const mWhyHTML=w=>`<p class="mt-why">${ic(w.i)}<span>${esc(w.t)}<small>${esc(w.sub)}</small></span></p>`;
+function mNeedCard(x){ const w=mWhy(x), l=mLast(x);
+  return `<article class="mt-card"><div class="mt-id">${mAv(x)}<div><b>${esc(x.n)}</b><small>${esc(w[0].s)}${w.length>1?` และอีก ${w.length-1} เรื่อง`:""}</small></div>${l?`<span class="tag t-warn">ติดตามต่อ</span>`:""}</div>${mWhyHTML(w[0])}
+   <div class="mt-act"><button type="button" class="btn btn-o" data-a="mtopen" data-v="${x.id}" aria-label="ดูรายละเอียด ${esc(x.n)}">ดูรายละเอียด</button><button type="button" class="btn btn-p" data-a="mtcall" data-v="${x.id}" aria-label="โทรหา ${esc(x.n)}">${ic("phone")}โทร</button></div></article>`; }
+R.mhome=()=>{ const all=mStus(), need=mNeedList(), u=mUnread(), m=MENT[MT_ME], c=k=>all.filter(x=>k==="work"?x.st==="work":x.st!=="work").length;
+ return wrapApp(`<div class="hhead" style="padding-bottom:72px"><div class="hh-top mt-top"><span class="av" aria-hidden="true">${m.ini}</span><div style="min-width:0"><small>Mentor · ${esc(m.fac)}</small><b>${esc(m.n)}</b></div></div></div><h1 class="sr" id="h1" tabindex="-1">หน้าแรก Mentor</h1>
+ <div class="pad mt-w"><div class="mt-st"><button type="button" data-a="mtgo" data-v="all"><b>${all.length}</b><span>ดูแลทั้งหมด</span></button><button type="button" data-a="mtgo" data-v="work"><b>${c("work")}</b><span>กำลังทำงาน</span></button><button type="button" data-a="mtgo" data-v="none"><b>${c("none")}</b><span>ยังไม่มีงาน</span></button></div>
+  <section aria-labelledby="mt-n"><div class="sec-h" style="padding:0"><h2 id="mt-n">ควรคุยด้วย ${need.length} คน</h2></div>${need.length?`<div class="mt-list">${need.map(mNeedCard).join("")}</div>`:`<div class="mt-done">${ic("check")}<span>คุยครบทุกคนแล้ว ถ้ามีเรื่องใหม่จะขึ้นตรงนี้</span></div>`}</section>
+  <section aria-labelledby="mt-f"><div class="sec-h" style="padding:0"><h2 id="mt-f">Feedback จากร้าน</h2><button type="button" data-a="go" data-to="mfb">ดูทั้งหมด ${ic("chev-r")}</button></div>${u.length?`<div class="mt-rows">${u.slice(0,3).map(([x,f])=>`<button type="button" class="mt-row" data-a="mtopen" data-v="${x.id}">${mAv(x)}<span class="mt-tx"><b>${esc(x.n)}</b><small>${esc(f.shop)}</small>${mStars(f.s)}</span>${ic("chev-r")}</button>`).join("")}</div>`:`<div class="mt-done">${ic("check")}<span>อ่าน Feedback ครบแล้ว</span></div>`}</section></div>`); };
+const MTF=[["all","ทั้งหมด",()=>true],["need","ควรคุยด้วย",mNeed],["work","กำลังทำงาน",x=>x.st==="work"],["none","ยังไม่มีงาน",x=>x.st!=="work"]];
+function mList(){ const q=S.mt.q.trim().toLowerCase(), l=mStus().filter(MTF.find(f=>f[0]===S.mt.f)[2]).filter(x=>!q||(x.n+x.shop+x.pos+x.sid).toLowerCase().includes(q));
+  return `<p class="mt-cnt" role="status">พบ ${l.length} คน</p>${l.length?`<div class="mt-rows">${l.map(x=>`<button type="button" class="mt-row" data-a="mtopen" data-v="${x.id}">${mAv(x)}<span class="mt-tx"><b>${esc(x.n)}</b><small>${mJob(x)}</small>${mNeed(x)?`<small class="mt-flag">${ic(mWhy(x)[0].i)}${esc(mWhy(x)[0].s)}</small>`:`<small>${x.h} จาก ${MT_GOAL} ชม.</small>`}</span>${ic("chev-r")}</button>`).join("")}</div>`:`<div class="empty">${ic("search")}<h2>ไม่พบนักศึกษา</h2><p>ลองพิมพ์คำอื่น หรือเลือก «ทั้งหมด»</p><button type="button" class="btn btn-o" data-a="mtclr">ดูทั้งหมด</button></div>`}`; }
+R.mstus=()=>wrapApp(`${topbar("นักศึกษาในความดูแล",false)}<div class="pad mt-w" style="gap:16px"><label class="sfield">${ic("search")}<span class="sr">ค้นหานักศึกษา</span><input id="mtq" type="search" value="${esc(S.mt.q)}" placeholder="ชื่อ รหัส หรือร้าน" autocomplete="off"></label>
+ <div class="mt-chips" role="group" aria-label="กรองนักศึกษา">${MTF.map(f=>`<button type="button" class="chip" data-a="mtf" data-v="${f[0]}" aria-pressed="${S.mt.f===f[0]}">${f[1]} ${mStus().filter(f[2]).length}</button>`).join("")}</div><div id="mtl" style="display:grid;gap:12px">${mList()}</div></div>`);
+R.mstu=()=>{ const x=mGet(S.mt.id), w=mWhy(x), need=mNeed(x), l=S.mt.notes[x.id]||[], left=Math.max(0,MT_GOAL-x.h), low=left/MT_WK>10;
+ return wrapApp(`${topbar("รายละเอียดนักศึกษา")}<div class="pad mt-w">
+  <section class="mt-card"><div class="mt-id">${mAv(x)}<div><b>${esc(x.n)}</b><small>บริหารธุรกิจ ${x.yr} · รหัส ${x.sid}</small></div></div><div class="mt-act"><button type="button" class="btn btn-o" data-a="mtcall" data-v="${x.id}">${ic("phone")}โทร</button><button type="button" class="btn btn-o" data-a="toast" data-m="เปิดอีเมลถึง ${esc(x.n)} (ต้นแบบ)">${ic("mail")}อีเมล</button></div></section>
+  ${w.length?`<section aria-labelledby="ms-w"><div class="sec-h" style="padding:0"><h2 id="ms-w">${need?"เรื่องที่ควรคุย":"เรื่องที่คุยแล้ว"}</h2></div><div class="mt-card">${w.map(mWhyHTML).join("")}<button type="button" class="btn ${need?"btn-p":"btn-o"} btn-blk" data-a="mtnote" data-v="${x.id}">${ic("edit")}บันทึกการคุย</button></div></section>`:""}
+  <section aria-labelledby="ms-j"><div class="sec-h" style="padding:0"><h2 id="ms-j">งานและชั่วโมง</h2></div><div class="mt-card"><div class="mt-id"><div><b>${x.st==="work"?esc(x.pos):mJob(x)}</b><small>${x.st==="work"?esc(x.shop):"ลองชวนดูงานที่ตรงทักษะในหน้าหางาน"}</small></div><span class="tag ${x.st==="work"?"t-ok":x.st==="wait"?"t-warn":"t-grey"}">${x.st==="work"?"กำลังทำงาน":x.st==="wait"?"รอผลสมัคร":"ยังไม่มีงาน"}</span></div>
+   <div class="mt-hr"><b>${x.h}<small> / ${MT_GOAL} ชม.</small></b><span>${left?`ขาดอีก ${left} ชม. เหลือ ${MT_WK} สัปดาห์`:"ครบแล้ว"}</span></div><div class="mt-bar${low?" low":""}" aria-hidden="true"><i style="width:${Math.min(100,x.h/MT_GOAL*100)}%"></i></div></div></section>
+  <section aria-labelledby="ms-f"><div class="sec-h" style="padding:0"><h2 id="ms-f">Feedback จากร้าน</h2></div>${x.fb.length?`<div class="mt-list" style="grid-template-columns:1fr">${x.fb.map(f=>mFb(x,f,false)).join("")}</div>`:`<p class="mt-none">ร้านยังไม่ได้ส่ง Feedback ร้านส่งให้ทุกสิ้นเดือน</p>`}</section>
+  <section aria-labelledby="ms-l"><div class="sec-h" style="padding:0"><h2 id="ms-l">บันทึกของฉัน</h2>${w.length?"":`<button type="button" data-a="mtnote" data-v="${x.id}">เพิ่มบันทึก</button>`}</div>${l.length?`<ol class="mt-log">${l.map(z=>`<li><small>${z.d} · ${esc(z.ch)}</small><span>${esc(z.t)}</span><span class="tag ${MOUT[z.out][2]}">${MOUT[z.out][0]}</span></li>`).join("")}</ol>`:`<p class="mt-none">ยังไม่มีบันทึก</p>`}</section>
+  <p class="priv">${ic("lock")}<span>นักศึกษาและร้านไม่เห็นบันทึกนี้ ส่วนคุณไม่เห็นค่าตอบแทนและเรื่องที่นักศึกษาแจ้งใน «ช่วยเหลือ»</span></p></div>`); };
+function mFb(x,f,who){ const un=f.nw&&!S.mt.read.has(f.id);
+  return `<article class="mt-card">${who?`<div class="mt-id">${mAv(x)}<div><b>${esc(x.n)}</b><small>${esc(f.shop)}</small></div>${un?`<span class="tag t-new">ใหม่</span>`:""}</div>`:""}<div class="mt-fbh">${mStars(f.s)}<span>${who?"":esc(f.shop)+" · "}${f.m}</span></div><p class="quote" style="margin:0">${f.t?esc(f.t):"ร้านไม่ได้เขียนความเห็น"}</p>${who||un?`<div class="mt-act"${who&&un?"":' style="grid-template-columns:1fr"'}>${who?`<button type="button" class="btn btn-o" data-a="mtopen" data-v="${x.id}" aria-label="ดูรายละเอียด ${esc(x.n)}">ดูรายละเอียด</button>`:""}${un?`<button type="button" class="btn ${who?"btn-p":"btn-o"}" data-a="mtread" data-v="${f.id}" aria-label="อ่าน Feedback ของ ${esc(x.n)} แล้ว">${ic("check")}อ่านแล้ว</button>`:""}</div>`:""}</article>`; }
+R.mfb=()=>{ const all=mStus().flatMap(x=>x.fb.map(f=>[x,f])), un=all.filter(([,f])=>f.nw&&!S.mt.read.has(f.id)), rd=all.filter(r=>!un.includes(r));
+ return wrapApp(`${topbar("Feedback จากร้าน",false)}<div class="pad mt-w"><p class="priv">${ic("lock")}<span>นักศึกษาไม่เห็นข้อความนี้ ช่วยสรุปและคุยกับนักศึกษาด้วยคำของคุณเอง</span></p>
+  <section aria-labelledby="mf-u"><div class="sec-h" style="padding:0"><h2 id="mf-u">ยังไม่ได้อ่าน ${un.length}</h2></div>${un.length?`<div class="mt-list">${un.map(([x,f])=>mFb(x,f,true)).join("")}</div>`:`<div class="mt-done">${ic("check")}<span>อ่านครบแล้ว ร้านส่งรอบถัดไปสิ้นเดือนนี้</span></div>`}</section>
+  <section aria-labelledby="mf-r"><div class="sec-h" style="padding:0"><h2 id="mf-r">อ่านแล้ว ${rd.length}</h2></div><div class="mt-list">${rd.map(([x,f])=>mFb(x,f,true)).join("")}</div></section></div>`); };
+R.mprofile=()=>{ const m=MENT[MT_ME]; return wrapApp(`${topbar("โปรไฟล์",false)}<div class="pad mt-w"><section class="mt-card"><div class="mt-id"><span class="mt-av" aria-hidden="true">${m.ini}</span><div><b>${esc(m.n)}</b><small>${esc(m.r)}</small></div></div><div class="sum" style="border:0;padding:0"><div class="r"><span>นักศึกษาในความดูแล</span><b>${mStus().length} คน</b></div><div class="r"><span>เบอร์ที่นักศึกษาโทรหา</span><b>053-94x-xxx</b></div></div></section>
+  <section aria-labelledby="mp-s"><div class="sec-h" style="padding:0"><h2 id="mp-s">สิ่งที่คุณเห็นและไม่เห็น</h2></div><div class="mt-card"><p class="mt-why">${ic("eye")}<span>เห็นงาน ชั่วโมง Feedback จากร้าน และเรื่องที่แอดมินส่งต่อให้</span></p><p class="mt-why">${ic("eyeoff")}<span>ไม่เห็นค่าตอบแทน เบอร์ผู้ปกครอง และเรื่องที่นักศึกษาแจ้งใน «ช่วยเหลือ»</span></p></div></section>
+  <div class="menu-rows"><button type="button" data-a="toast" data-m="เปิดช่องทางติดต่อแอดมิน (ต้นแบบ)">${ic("mail")}<span>ติดต่อแอดมิน<small>เปลี่ยนนักศึกษาที่ดูแล หรือขอความช่วยเหลือ</small></span>${ic("chev-r")}</button></div>
+  <div class="lo-wrap"><button type="button" class="lo-out" data-a="mtlogout">${ic("logout")}ออกจากระบบ</button></div></div>`); };
+function mNoteSheet(x){ S.mt.id=x.id; S.mt.ch="โทร"; S.mt.out=null;
+  sheet(`<div class="sh-h"><div><h2 id="shh">บันทึกการคุย</h2><p>${esc(x.n)}</p></div><button type="button" class="ib" data-a="close" aria-label="ปิด">${ic("x")}</button></div>
+  <div class="sh-b" style="display:grid;gap:20px"><div><p class="lbl" id="mn-c">คุยทางไหน</p><div class="chips" role="group" aria-labelledby="mn-c">${["โทร","พบตัว","ข้อความ"].map(c=>`<button type="button" class="chip" style="min-height:44px" data-a="mtch" data-v="${c}" aria-pressed="${c==="โทร"}">${c}</button>`).join("")}</div></div>
+   <div><label class="lbl" for="mn-t">คุยเรื่องอะไร</label><textarea class="inp" id="mn-t" aria-describedby="mn-te" placeholder="เช่น ป่วยและลืมแจ้งร้าน ตกลงว่าจะโทรบอกร้านก่อนทุกครั้ง"></textarea><p class="ferr" id="mn-te" hidden></p></div>
+   <div><p class="lbl" id="mn-o">หลังจากนี้</p><div class="mt-out" role="radiogroup" aria-labelledby="mn-o" aria-describedby="mn-oe">${Object.entries(MOUT).map(([k,v])=>`<button type="button" role="radio" aria-checked="false" data-a="mtout" data-v="${k}"><span><b>${v[0]}</b><small>${v[1]}</small></span></button>`).join("")}</div><p class="ferr" id="mn-oe" hidden></p></div></div>
+  <div class="sh-f"><button type="button" class="btn btn-p btn-blk" data-a="mtsave">บันทึก</button></div>`); }
 
 /* ── render & effects ── */
 let dir="in";
@@ -3732,7 +3880,7 @@ function afterRender(){
   const vis=el=>[...el.children].find(e=>!e.classList.contains("pg-deco") && e.offsetHeight>0);
   let first=vis(scr); while(first && first.matches(".app-main,main,.auth,.welcome-w") && getComputedStyle(first).backgroundColor==="rgba(0, 0, 0, 0)" && parseFloat(getComputedStyle(first).paddingTop)<1 && vis(first)) first=vis(first);
   if(first && sbOn){ const pt=parseFloat(getComputedStyle(first).paddingTop)||0; first.style.marginTop="-40px"; first.style.paddingTop=(pt+40)+"px"; }
-  const sb=$("#sbar"); const dark=["home","profile","ehome","estu"].includes(S.scr);
+  const sb=$("#sbar"); const dark=["home","profile","ehome","estu","mhome"].includes(S.scr);
   const band=dark?"#F37449":S.scr==="welcome"?"#FFFAF7":"#FFFAF7";
   sb.style.setProperty("--sbar",band); sb.style.setProperty("--sbar-fg",dark?"#fff":"var(--ink)");
   const full=document.body.classList.contains("full"); if(full) document.body.style.setProperty("--topband",band); else document.body.style.removeProperty("--topband");
@@ -3786,7 +3934,7 @@ function go(to,push=true){ if(!R[to]) return; clearT(); const from=S.scr; if(pus
   scr.innerHTML=meta.nav?wrapApp(body):body; scr.setAttribute("aria-busy","true"); scr.scrollTop=0; ov.innerHTML=""; S.sheet=null; syncShell();
   go.__sk=setTimeout(()=>{ scr.removeAttribute("aria-busy"); if(S.scr===to) render(); }, RM?150:620);
 }
-function back(){ clearT(); const p=S.hist.pop(); dir="back"; S.scr=p||(S.role==="employer"?"ehome":S.role==="admin"?"adash":S.role==="student"?"home":"welcome"); render(); }
+function back(){ clearT(); const p=S.hist.pop(); dir="back"; S.scr=p||(S.role==="employer"?"ehome":S.role==="admin"?"adash":S.role==="mentor"?"mhome":S.role==="student"?"home":"welcome"); render(); }
 
 /* ── events ── */
 vp.addEventListener("click",e=>{
@@ -3847,6 +3995,22 @@ vp.addEventListener("click",e=>{
       const item={d,tiers:ts.map(t=>({min:+t.min,r:+t.r})),n,by:"คุณ (แอดมิน)"}; EDR.push(item); S.adm.edrT=null; go("aedr",false);
       toastUndo(`บันทึกตารางราคา ${item.tiers.length} ช่วง · มีผล ${thd(d)}`,()=>{ EDR.splice(EDR.indexOf(item),1); go("aedr",false); }); break; }
     case "edrdel": { const i=EDR.findIndex(x=>x.d===v); if(i<0) break; const [it]=EDR.splice(i,1); go("aedr",false); toastUndo(`ยกเลิกเรทที่จะมีผล ${thd(v)} แล้ว`,()=>{ EDR.push(it); go("aedr",false); }); break; }
+    case "mtopen": S.mt.id=v; go("mstu"); break;
+    case "mtgo": S.mt.f=v; S.mt.q=""; go("mstus"); break;
+    case "mtf": S.mt.f=v; $$('[data-a="mtf"]',scr).forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v)); $("#mtl",scr).innerHTML=mList(); break;
+    case "mtclr": S.mt.f="all"; S.mt.q=""; rerenderKeep(); $("#mtq",scr)?.focus({preventScroll:true}); break;
+    case "mtcall": toast(`โทรหา ${mGet(v).n} (ต้นแบบ)`,false); break;
+    case "mtread": { const y=v; S.mt.read.add(y); rerenderKeep(); $("#h1",scr)?.focus({preventScroll:true}); toastUndo("ย้ายไปอ่านแล้ว",()=>{ S.mt.read.delete(y); if(S.role==="mentor") rerenderKeep(); }); break; }
+    case "mtnote": mNoteSheet(mGet(v)); break;
+    case "mtch": S.mt.ch=v; $$('[data-a="mtch"]',ov).forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v)); break;
+    case "mtout": S.mt.out=v; $$('[data-a="mtout"]',ov).forEach(b=>b.setAttribute("aria-checked",b.dataset.v===v)); $("#mn-oe",ov).hidden=true; break;
+    case "mtsave": { const t=$("#mn-t",ov), te=$("#mn-te",ov), oe=$("#mn-oe",ov), id=S.mt.id, o=S.mt.out; let bad=null;
+      if(!o){ oe.innerHTML=`${ic("alert")}<span>เลือกว่าจะทำอะไรต่อ</span>`; oe.hidden=false; bad=$('[data-a="mtout"]',ov); }
+      if(!t.value.trim()){ setErr(t,te,"เขียนสั้น ๆ ว่าคุยเรื่องอะไร"); bad=t; }
+      if(bad){ bad.focus(); break; }
+      const z={d:"10 พ.ย. 2569",ch:S.mt.ch,t:t.value.trim(),out:o,seen:mWhy(mGet(id)).map(w=>w.k)}; (S.mt.notes[id]=S.mt.notes[id]||[]).unshift(z); closeSheet(); rerenderKeep();
+      toastUndo(o==="adm"?"บันทึกและส่งต่อแอดมินแล้ว":o==="ok"?"บันทึกแล้ว · เอาออกจากรายการที่ต้องคุย":"บันทึกแล้ว · ยังอยู่ในรายการที่ต้องคุย",()=>{ S.mt.notes[id]=S.mt.notes[id].filter(k=>k!==z); if(S.role==="mentor") rerenderKeep(); }); break; }
+    case "mtlogout": sheet(`<div class="lo-sh"><span class="lo-big">${ic("logout")}</span><h2 id="shh">ออกจากระบบใช่ไหม?</h2><p>บันทึกและรายชื่อนักศึกษายังอยู่ครบ</p><div class="lo-acts"><button type="button" class="btn btn-o" data-a="close">ยกเลิก</button><button type="button" class="btn lo-go" data-a="logoutok">ออกจากระบบ</button></div></div>`); break;
     case "mpick": mentorSheet(+v, el.dataset.from); break;
     case "mset": { const i=+el.dataset.i, k=+v, fr=el.dataset.from; if(k<0) delete S.adm.men[i]; else S.adm.men[i]=k; closeSheet(); go(S.scr,false);
       if(fr==="astu") astuSheet(i); else if(fr==="voc"&&S.adm.lastVoc) vocSheet(...S.adm.lastVoc);
@@ -3861,7 +4025,7 @@ vp.addEventListener("click",e=>{
     case "wrs": S.work.rs=S.work.rs===v?null:v; $$('[data-a="wrs"]',scr).forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===S.work.rs)); break;
     case "wundo": { const w=S.work; w.saved=false; w.log.shift(); rerenderKeep(); break; }
     case "estar": { const i=el.dataset.w; S.efs[i]=+v; $$(`[data-a="estar"][data-w="${i}"]`,scr).forEach((b,k)=>{b.classList.toggle("on",k<+v); b.setAttribute("aria-checked",k+1===+v);}); break; }
-    case "efsend": { const i=v; if(!S.efs[i]){ toast("ให้คะแนนดาวก่อนส่ง",false); break; } S.efb[i]=true; rerenderKeep(); toast("ส่ง Feedback ให้ Mentor แล้ว"); break; }
+    case "efsend": { const i=v; if(!S.efs[i]){ toast("ให้คะแนนดาวก่อนส่ง",false); break; } S.efb[i]=true; (S.efc=S.efc||{})[i]=($("#ef-"+i,scr)?.value||"").trim(); rerenderKeep(); toast("ส่ง Feedback ให้ Mentor แล้ว"); break; }
     case "job": S.jobId=+el.dataset.id; S.openPos=0; go("job"); break;
     case "pos": { const i=+el.dataset.i; S.openPos=S.openPos===i?-1:i; rerenderKeep(); const b=$$(".pos-h",scr)[i]; if(b) b.focus({preventScroll:true}); break; }
     case "heart": { const id=+el.dataset.id, on=!S.saved.has(id); on?S.saved.add(id):S.saved.delete(id);
@@ -3988,7 +4152,7 @@ vp.addEventListener("click",e=>{
     case "verify": { closeSheet(); S.adm.verified.add(+v); rerenderKeep(); const tr=$(`tr[data-r="${v}"]`,scr); if(tr) tr.classList.add("flash"); toastUndo("อนุมัติผู้ประกอบการแล้ว",()=>{ S.adm.verified.delete(+v); rerenderKeep(); }); break; }
   }
 });
-vp.addEventListener("input",e=>{
+vp.addEventListener("input",e=>{ if(e.target.id==="mtq"){ S.mt.q=e.target.value; $("#mtl",scr).innerHTML=mList(); return; }
   const t=e.target;
   if(t.id==="q"){ S.q=t.value; clearTimeout(vp.qt); vp.qt=setTimeout(()=>refreshResults(400),300); }
   if(t.dataset.a==="rng"){ t.style.setProperty("--v",t.value+"%"); const b=$("#rv-"+t.id.slice(2),scr); if(b) b.textContent=t.value; }
