@@ -2495,6 +2495,19 @@ tr.clk:focus-visible{outline:2px solid #F37449;outline-offset:-2px}
 .mt-out small{display:block;font-size:0.8125rem;color:var(--muted)}
 .mt-w .lbl{margin-bottom:8px}
 @container app (min-width:760px){.bnav.n4{display:none}.mt-w,.mt-top{max-width:880px;margin-inline:auto;width:100%}.mt-top{padding-inline:32px}.mt-list{grid-template-columns:1fr 1fr;align-items:start}}
+/* v220 student sign-up uses CMU Account only */
+.ss-get{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;display:grid;gap:12px}
+.ss-get>b{font-weight:600}
+.ss-get ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ss-get li{display:flex;align-items:center;gap:8px}
+.ss-get li .ic{width:18px;height:18px;color:#2F5A2E;flex:none}
+.ss-get p{display:flex;gap:8px;align-items:center;margin:0;padding-top:12px;border-top:1px solid var(--line);font-size:0.875rem;color:var(--ink2)}
+.ss-get p .ic{width:16px;height:16px;flex:none}
+.lg-h{display:flex;align-items:center;gap:12px;font-size:1rem;font-weight:600;margin:8px 0 0;line-height:1.4}
+.lg-h>.ic{width:40px;height:40px;padding:9px;border-radius:12px;background:#FFE3D3;color:#712319;flex:none;box-sizing:border-box}
+.lg-h.emp{border-top:1px solid var(--line2);padding-top:20px}
+.lg-h.emp>.ic{background:#D4E6BD;color:#1A1A1A}
+.lg-h small{display:block;font-size:0.875rem;font-weight:400;color:var(--muted)}
 /* v219 mentor visual pass: orange heads, hour rings around avatars, tinted reason cards */
 .mt-head{padding:16px 16px 72px!important}
 .mt-head .hh-top{min-height:48px}
@@ -3072,7 +3085,7 @@ const clearT=()=>{T.splice(0).forEach(clearTimeout)};
 /* ── screen registry ── */
 const SCREENS={
  welcome:{g:"start",n:"Welcome",role:"guest"}, login:{g:"start",n:"Login",role:"guest"}, role:{g:"start",n:"เลือกบทบาท (สมัครครั้งแรก)",role:"guest"},
- ob1:{g:"stu",n:"สมัคร 1 · ข้อมูลส่วนตัว",role:"student"}, ob2:{g:"stu",n:"สมัคร 2 · ทักษะ & อาชีพในฝัน",role:"student"}, ob3:{g:"stu",n:"สมัคร 3 · Personality Test",role:"student"},
+ ssignup:{g:"stu",n:"สมัครด้วย CMU Account (ใหม่)",role:"guest"}, ob1:{g:"stu",n:"สมัคร 1 · ข้อมูลส่วนตัว",role:"student"}, ob2:{g:"stu",n:"สมัคร 2 · ทักษะ & อาชีพในฝัน",role:"student"}, ob3:{g:"stu",n:"สมัคร 3 · Personality Test",role:"student"},
  ai:{g:"stu",n:"อาชีพในฝัน",role:"student"}, courses:{g:"stu",n:"Skills4life · 6 คอร์ส",role:"student"},
  home:{g:"stu",n:"Home",role:"student",nav:"home"}, search:{g:"stu",n:"ค้นหา / หมวดงาน",role:"student",nav:"home"}, job:{g:"stu",n:"รายละเอียดร้าน & งาน",role:"student"},
  wish:{g:"stu",n:"Wishlist",role:"student",nav:"wish"}, profile:{g:"stu",n:"Profile",role:"student",nav:"profile"}, sapps:{g:"stu",n:"ใบสมัครของฉัน (ใหม่)",role:"student",nav:"profile"}, ssum:{g:"stu",n:"สรุปผลงานจากร้าน (ใหม่)",role:"student",nav:"profile"},
@@ -3142,17 +3155,18 @@ R.welcome=()=>`<div class="welcome">
     <button type="button" class="sso" data-a="sso"><span class="lg ll"><img src="${LLMARK}" alt=""></span>Continue with Lifelong</button>
   </div></div>`;
 R.login=()=>`${topbar("",true).replace('class="ib"','class="ib ib-vis"')}<div class="auth">
-  <div class="auth-h"><img src="${MARK}" alt=""><h1 id="h1" tabindex="-1">Welcome Back!</h1><p>เข้าสู่ระบบเพื่อดูงานที่เหมาะกับคุณ</p></div>
+  <div class="auth-h"><img src="${MARK}" alt=""><h1 id="h1" tabindex="-1">Welcome Back!</h1><p>เลือกวิธีเข้าตามบัญชีของคุณ</p></div>
+  <h2 class="lg-h">${ic("cap")}<span>นักศึกษา<small>ใช้บัญชีที่มีอยู่ ไม่มีรหัสผ่านแยก</small></span></h2>
+  <button type="button" class="sso" data-a="sso"><span class="lg cmu">CMU</span>Continue with CMU account</button>
+  <button type="button" class="sso" data-a="sso"><span class="lg ll"><img src="${LLMARK}" alt=""></span>Continue with Lifelong</button>
+  <h2 class="lg-h emp">${ic("building")}<span>ผู้ประกอบการ<small>ใช้อีเมลและรหัสผ่านที่ตั้งตอนสมัคร</small></span></h2>
   <form class="form" style="padding:0" id="loginf">
-    <div><label class="lbl" for="lg-u">Username หรือ E-mail</label><input class="inp" id="lg-u" type="email" inputmode="email" autocomplete="username" placeholder="name@cmu.ac.th" aria-describedby="lg-u-e"><p class="ferr" id="lg-u-e" hidden></p></div>
-    <div><label class="lbl" for="lg-p">Password</label><div class="pw"><input class="inp" id="lg-p" type="${S.pw?"text":"password"}" autocomplete="current-password" placeholder="อย่างน้อย 8 ตัวอักษร" aria-describedby="lg-p-e"><button type="button" class="ib" data-a="pw" aria-label="${S.pw?"ซ่อนรหัสผ่าน":"แสดงรหัสผ่าน"}">${ic(S.pw?"eyeoff":"eye")}</button></div></div>
+    <div><label class="lbl" for="lg-u">อีเมล</label><input class="inp" id="lg-u" type="email" inputmode="email" autocomplete="username" placeholder="name@example.com" aria-describedby="lg-u-e"><p class="ferr" id="lg-u-e" hidden></p></div>
+    <div><label class="lbl" for="lg-p">รหัสผ่าน</label><div class="pw"><input class="inp" id="lg-p" type="${S.pw?"text":"password"}" autocomplete="current-password" placeholder="อย่างน้อย 8 ตัวอักษร" aria-describedby="lg-p-e"><button type="button" class="ib" data-a="pw" aria-label="${S.pw?"ซ่อนรหัสผ่าน":"แสดงรหัสผ่าน"}">${ic(S.pw?"eyeoff":"eye")}</button></div></div>
     <p class="ferr" id="lg-p-e" hidden></p>
     <div class="remember"><label><input type="checkbox" checked> Remember me</label><button type="button" class="linkb" data-a="toast" data-m="ส่งลิงก์ตั้งรหัสผ่านใหม่ไปที่อีเมล (จำลอง)">Forgot password?</button></div>
     <button type="submit" class="btn btn-g btn-blk">Login</button>
   </form>
-  <p class="or">หรือ</p>
-  <button type="button" class="sso" data-a="sso"><span class="lg cmu">CMU</span>Continue with CMU account</button>
-  <button type="button" class="sso" data-a="sso"><span class="lg ll"><img src="${LLMARK}" alt=""></span>Continue with Lifelong</button>
   <button type="button" class="sso" data-a="toast" data-m="เข้าสู่ระบบด้วย Google (จำลอง)"><span class="lg gg" aria-hidden="true"><svg viewBox="0 0 48 48" width="20" height="20"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span>Continue with Google</button>
   <p class="priv" style="justify-content:center">${ic("info")}ต้นแบบ: กรอกอะไรก็ได้ ไม่มีการส่งข้อมูลจริง</p></div>`;
 R.role=()=>{const r=(k,t,d,i,bg,fg,off)=>`<button type="button" class="role" data-a="rolesel" data-v="${k}" aria-pressed="${S.roleSel===k}" ${off?"disabled":""}><span class="ri" style="background:${bg};color:${fg}">${ic(i)}</span><span><b>${t}</b><span>${d}</span></span><span class="chk">${ic("check")}</span></button>`;
@@ -3160,6 +3174,11 @@ R.role=()=>{const r=(k,t,d,i,bg,fg,off)=>`<button type="button" class="role" dat
   <div class="roles" role="group" aria-label="บทบาท">${r("student","Student","นักศึกษา มช. หางานและพัฒนาทักษะ","cap","#FFE3D3","#712319")}${r("employer","Entrepreneur","กิจการที่อยากจ้างนักศึกษา","building","#D4E6BD","#1A1A1A")}${r("mentor","Mentor","พี่เลี้ยงดูแลนักศึกษา · เปิดเฟสถัดไป","users","#F0ECEA","#5E5551",true)}</div>
   <button type="button" class="btn btn-g btn-blk" data-a="rolego" style="margin-top:auto">ต่อไป ${ic("chev-r")}</button></div>`;};
 const obSteps=n=>`<div class="steps" aria-label="ขั้นที่ ${n} จาก 3">${[1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div>`;
+R.ssignup=()=>`${topbar("",true).replace('class="ib"','class="ib ib-vis"')}<div class="auth">
+  <div class="auth-h"><span class="es-badge" style="background:#FFE3D3;color:#712319">${ic("cap")}</span><h1 id="h1" tabindex="-1">สมัครด้วย CMU Account</h1><p>ใช้บัญชีมหาวิทยาลัยที่มีอยู่ ไม่ต้องตั้งรหัสผ่านใหม่</p></div>
+  <div class="ss-get"><b>ข้อมูลที่ดึงมาให้</b><ul>${["ชื่อ-นามสกุล","รหัสนักศึกษา","คณะ สาขา ชั้นปี"].map(t=>`<li>${ic("check")}${t}</li>`).join("")}</ul><p>${ic("lock")}<span>SpringBoard ไม่เห็นรหัสผ่าน CMU ของคุณ</span></p></div>
+  <button type="button" class="sso" data-a="cmugo"><span class="lg cmu">CMU</span>Continue with CMU account</button>
+  <p class="es-login">เคยสมัครแล้ว? <button type="button" class="linkb" data-a="go" data-to="login">เข้าสู่ระบบ</button></p></div>`;
 R.esignup=()=>`${topbar("",true).replace('class="ib"','class="ib ib-vis"')}<div class="auth">
   <div class="auth-h"><span class="es-badge">${ic("building")}</span><h1 id="h1" tabindex="-1">สร้างบัญชีผู้ประกอบการ</h1><p>สร้างบัญชีก่อน ข้อมูลร้านค่อยกรอกตอนลงประกาศงาน</p></div>
   <button type="button" class="sso" data-a="toast" data-m="เชื่อมบัญชี Google (จำลอง)"><span class="lg gg" aria-hidden="true"><svg viewBox="0 0 48 48" width="20" height="20"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></span>สมัครด้วย Google</button>
@@ -4091,7 +4110,8 @@ vp.addEventListener("click",e=>{
     case "sso": S.hist=[]; go("home"); toast("เข้าสู่ระบบด้วยบัญชีแล้ว (จำลอง)"); break;
     case "pw": { S.pw=!S.pw; const i=$("#lg-p",scr)||$("#es-p",scr); i.type=S.pw?"text":"password"; el.innerHTML=ic(S.pw?"eyeoff":"eye"); el.setAttribute("aria-label",S.pw?"ซ่อนรหัสผ่าน":"แสดงรหัสผ่าน"); break; }
     case "rolesel": S.roleSel=v; $$(".role",scr).forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v)); break;
-    case "rolego": go(S.roleSel==="employer"?"esignup":"ob1"); break;
+    case "rolego": go(S.roleSel==="employer"?"esignup":"ssignup"); break;
+    case "cmugo": go("ob1"); toast("เชื่อม CMU Account แล้ว (จำลอง)"); break;
     case "obtog": { const g=el.dataset.g; S.ob[g].has(v)?S.ob[g].delete(v):S.ob[g].add(v); el.setAttribute("aria-pressed",S.ob[g].has(v)); break; }
     case "dream": S.ob.dream=v; $("#f-dream",scr).value=v; break;
     case "ptest": ptestSheet(S.ptStep||0); break;
@@ -4313,10 +4333,10 @@ vp.addEventListener("input",e=>{ if(e.target.id==="mtq"){ S.mt.q=e.target.value;
 vp.addEventListener("change",e=>{ const t=e.target; if(t.dataset.sf&&S.esf){ if(t.dataset.sf==="ok"){ S.esf.ok=t.checked; if(t.checked){ const oe=$("#es-ok-e",scr); if(oe) oe.hidden=true; } } if(t.dataset.sf==="mon"){ S.esf.mon=t.value; S.esf.per=`รายเดือน · ${t.value}`; } } if(t.dataset.day!=null&&S.eobf){ const i=+t.dataset.day; S.eobf.days[i].on=t.checked; jSync(i); if(t.checked){ const de=$("#jd-e",scr); if(de) de.hidden=true; } else { const bx=$("#jd-e-"+i,scr); if(bx) bx.hidden=true; } } if(t.id==="sortsel"){ S.sort=t.value; refreshResults(300); } if(t.dataset.a==="echk"&&S.eobf){ const g=t.dataset.g; t.checked?S.eobf[g].add(t.value):S.eobf[g].delete(t.value); updatePreview(); }});
 vp.addEventListener("submit",e=>{ if(e.target.id==="loginf"){ e.preventDefault();
   const u=$("#lg-u",scr), pw=$("#lg-p",scr); let bad=null;
-  bad = setErr(u,$("#lg-u-e",scr), !/^\S+@\S+\.\S+$/.test(u.value.trim()) ? (u.value.trim()?"อีเมลไม่ถูกรูปแบบ ตัวอย่าง name@cmu.ac.th":"กรอกอีเมลที่ใช้สมัคร") : "") || bad;
+  bad = setErr(u,$("#lg-u-e",scr), !/^\S+@\S+\.\S+$/.test(u.value.trim()) ? (u.value.trim()?"อีเมลไม่ถูกรูปแบบ ตัวอย่าง name@example.com":"กรอกอีเมลที่ใช้สมัคร") : "") || bad;
   bad = setErr(pw,$("#lg-p-e",scr), pw.value.length<8 ? `รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร ตอนนี้มี ${pw.value.length} ตัว` : "") || bad;
   if(bad){ bad.focus(); return; }
-  S.hist=[]; go("home"); toast("เข้าสู่ระบบแล้ว (จำลอง)"); }});
+  S.hist=[]; go("ehome"); toast("เข้าสู่ระบบแล้ว (จำลอง)"); }});
 function setErr(inp,box,msg){ if(!inp||!box) return null; if(msg){ box.innerHTML=`${ic("alert")}<span>${esc(msg)}</span>`; box.hidden=false; inp.setAttribute("aria-invalid","true"); return inp; } box.hidden=true; inp.removeAttribute("aria-invalid"); return null; }
 vp.addEventListener("keydown",e=>{ const ci=e.target.closest&&e.target.closest(".chip-in"); if(ci&&e.target.tagName==="INPUT"){ if(e.key==="Enter"){ e.preventDefault(); addChip(ci); return; } if(e.key==="Escape"){ e.stopPropagation(); ci.outerHTML=addBtn(ci.dataset.g,ci.dataset.o,ci.dataset.ph); return; } }
   if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("tr.clk")){ e.preventDefault(); e.target.click(); } if(S.sheet&&e.key==="Escape"){ closeSheet(); }
