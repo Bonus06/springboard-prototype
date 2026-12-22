@@ -2495,6 +2495,130 @@ tr.clk:focus-visible{outline:2px solid #F37449;outline-offset:-2px}
 .mt-out small{display:block;font-size:0.8125rem;color:var(--muted)}
 .mt-w .lbl{margin-bottom:8px}
 @container app (min-width:760px){.bnav.n4{display:none}.mt-w,.mt-top{max-width:880px;margin-inline:auto;width:100%}.mt-top{padding-inline:32px}.mt-list{grid-template-columns:1fr 1fr;align-items:start}}
+/* v219 mentor visual pass: orange heads, hour rings around avatars, tinted reason cards */
+.mt-head{padding:16px 16px 72px!important}
+.mt-head .hh-top{min-height:48px}
+.mt-head .hh-top .av{width:48px;height:48px;background:#fff;color:#712319;border:0;font-size:1.25rem;flex:none}
+.mt-head .hh-top b,.mt-head h1#h1{font-size:1.375rem;font-weight:600;line-height:1.35;color:#fff;margin:0}
+.mt-head .hh-top small{font-size:0.9375rem;font-weight:500;opacity:1}
+.mt-up{margin-top:-52px;position:relative;z-index:3}
+.mt-w{gap:32px}
+.mt-w .emp-stats{margin-inline:0;margin-top:-56px}
+.mt-w .es-card .es-lb{font-size:0.8125rem}
+.mt-av{width:var(--sz,52px);height:var(--sz,52px);padding:3px;background:conic-gradient(var(--rc,#88C887) calc(var(--p,0)*1%),#F1E6E0 0);font-size:calc(var(--sz,52px)*.36);box-sizing:border-box}
+.mt-av>i{font-style:normal;width:100%;height:100%;border-radius:50%;display:grid;place-items:center;border:2.5px solid #fff;box-sizing:border-box;background:var(--ab,#FAD0C2);color:var(--af,#712319)}
+.mt-card{border-radius:20px;box-shadow:0 10px 24px -18px rgba(113,35,25,.35)}
+.mt-card.flush{padding:0;gap:0;overflow:hidden}
+.mt-tile{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none;background:#fff;color:#712319}
+.mt-tile .ic{width:20px;height:20px}
+.k-rep{--kb:#FFE0D2;--kc:#F37449}.k-star{--kb:#FFE9CF;--kc:#FA9746}.k-clock{--kb:#FCE1EA;--kc:#AF5577}.k-ok{--kb:#E8F4DD;--kc:#88C887}
+.mt-cz{display:grid;grid-auto-flow:column;grid-auto-columns:min(300px,84%);gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-16px;padding:4px 16px 20px;scroll-padding-inline:16px;margin-bottom:-20px}
+.mt-cz::-webkit-scrollbar{display:none}
+.mt-need{scroll-snap-align:start;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 14px 28px -20px rgba(113,35,25,.45)}
+.mt-need .nh{background:var(--kb);padding:16px 16px 36px;display:flex;align-items:center;gap:12px;color:#712319}
+.mt-need .nh b{font-weight:600;font-size:1rem;line-height:1.35;flex:1;min-width:0}
+.mt-need .nh small{display:block;font-size:0.8125rem;font-weight:400;color:#4A3A33}
+.mt-need .nb{padding:0 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.mt-need .nb .mt-av{margin-top:-28px;--sz:60px;box-shadow:0 0 0 3px #fff}
+.mt-need .nn{font-size:1.125rem;font-weight:600;line-height:1.4}
+.mt-need .nn small{display:block;font-size:0.8125rem;font-weight:400;color:var(--muted)}
+.mt-need p{margin:0;font-size:0.9375rem;line-height:1.6;color:var(--ink2);flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;flex:0 0 auto}
+.mt-need .mt-act{margin-top:auto;padding-top:8px}
+.mt-hrs{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px 16px 16px;display:block;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer;box-shadow:0 14px 28px -20px rgba(113,35,25,.35)}
+.mt-hrs:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+.mt-hrs .hx{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:20px}
+.mt-hrs .hx b{font-family:"Poppins","Kanit",sans-serif;font-size:2rem;font-weight:600;line-height:1.1;display:block;color:var(--ink)}
+.mt-hrs .hx b small{font-family:"Kanit",sans-serif;font-size:1rem;font-weight:500;color:var(--ink2)}
+.mt-hrs .hx span{font-size:0.875rem;color:var(--muted)}
+.mt-bars{display:flex;align-items:flex-end;gap:6px;height:112px;position:relative;border-bottom:1.5px solid var(--line2)}
+.mt-bars::before{content:"60 ชม.";position:absolute;left:0;right:0;top:0;border-top:1.5px dashed #E2B9A6;font-size:0.75rem;color:var(--muted);line-height:1;padding-top:4px}
+.mt-bars i{flex:1;min-width:0;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#FBAA84,#F9C6AE);height:calc(var(--p)*1%);position:relative;z-index:1;transform-origin:bottom;animation:mtgrow .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--n)*30ms)}
+.mt-bars i.low{background:#AF5577}
+.mt-bars i.hi{background:#88C887}
+@keyframes mtgrow{from{transform:scaleY(0)}}
+.mt-ini{display:flex;gap:6px;margin-top:6px;font-size:0.75rem;color:var(--muted)}
+.mt-ini span{flex:1;min-width:0;text-align:center}
+.mt-key{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:0.8125rem;color:var(--ink2)}
+.mt-key span{display:inline-flex;align-items:center;gap:6px}
+.mt-key span::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.mt-rows{border-radius:20px;box-shadow:0 10px 24px -18px rgba(113,35,25,.35)}
+.mt-row{min-height:80px}
+.mt-row b{font-weight:600}
+.mt-pill{display:inline-flex;align-items:center;gap:4px;justify-self:start;border-radius:999px;background:var(--kb);color:#712319;font-size:0.8125rem;font-weight:500;line-height:1.4;padding:3px 10px 3px 8px;margin-top:4px}
+.mt-pill .ic{width:14px;height:14px}
+.mt-num{flex:none;text-align:right;font-family:"Poppins","Kanit",sans-serif;font-size:1.25rem;font-weight:600;line-height:1.2;color:var(--ink)}
+.mt-num small{display:block;font-size:0.75rem!important;font-weight:400;color:var(--muted)}
+.mt-rate{flex:none;display:inline-flex;align-items:center;gap:4px;border-radius:12px;background:#FFE9CF;color:#712319;font-family:"Poppins",sans-serif;font-weight:600;font-size:1rem;padding:6px 10px}
+.mt-rate .ic{width:16px;height:16px;fill:#FA9746;color:#FA9746}
+.mt-rate.lo{background:#FCE1EA}
+.mt-rate.lo .ic{fill:#AF5577;color:#AF5577}
+.mt-cov{background:linear-gradient(180deg,var(--ab) 0%,rgba(255,250,247,0) 100%);padding-bottom:4px;position:relative;overflow:hidden}
+.mt-cov>img{position:absolute;right:-28px;top:36px;width:190px;opacity:.12;transform:rotate(-14deg);pointer-events:none}
+.mt-who{display:grid;justify-items:center;text-align:center;gap:4px;padding:8px 16px 20px;position:relative}
+.mt-who .mt-av{--sz:104px;margin-bottom:8px;padding:5px;box-shadow:0 14px 28px -16px rgba(113,35,25,.5);background:conic-gradient(var(--rc) calc(var(--p)*1%),#fff 0)}
+.mt-who b{font-size:1.5rem;font-weight:600;line-height:1.3;color:var(--ink)}
+.mt-who small{font-size:0.9375rem;color:var(--ink2)}
+.mt-qa{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 14px 28px -20px rgba(113,35,25,.4);overflow:hidden}
+.mt-qa button{border:0;background:none;font:inherit;font-size:0.9375rem;font-weight:500;color:var(--ink);cursor:pointer;display:grid;justify-items:center;gap:6px;padding:14px 8px 12px;transition:background .2s}
+.mt-qa button:hover{background:#FFF7F3}
+.mt-qa button:focus-visible{outline:2px solid var(--act);outline-offset:-3px;border-radius:20px}
+.mt-qa .mt-tile{width:44px;height:44px;border-radius:50%;background:var(--kb)}
+.mt-reason{display:flex;gap:12px;align-items:flex-start;background:var(--kb);border-radius:20px;padding:16px}
+.mt-reason>span:last-child{min-width:0;font-size:1rem;line-height:1.55;color:var(--ink)}
+.mt-reason b{display:block;font-weight:600;color:#712319}
+.mt-reason small{display:block;font-size:0.8125rem;color:#4A3A33;margin-top:4px}
+.mt-job{display:flex;align-items:center;gap:12px}
+.mt-job>div{flex:1;min-width:0}
+.mt-job b{display:block;font-weight:600;line-height:1.4}
+.mt-job small{font-size:0.875rem;color:var(--muted)}
+.mt-job .mt-tile{width:48px;height:48px;border-radius:14px;background:#FFE0D2}
+.mt-job .mt-tile .ic{width:24px;height:24px}
+.mt-goal{background:linear-gradient(120deg,#FFE0D2,#FFE9CF);border-radius:16px;padding:16px;display:grid;gap:12px}
+.mt-goal .mt-hr b{font-size:2.25rem;line-height:1}
+.mt-goal .mt-hr b small,.mt-goal .mt-hr span{color:#4A3A33}
+.mt-goal .mt-bar{background:#fff;height:10px}
+.mt-goal .mt-bar i{background:linear-gradient(90deg,#F37449,#FA9746)}
+.mt-goal .mt-bar.low i{background:#AF5577}
+.mt-say{position:relative;background:var(--sb,#FFF1EB);border-radius:4px 20px 20px 20px;padding:14px 16px;margin:0;font-size:0.9375rem;line-height:1.65;color:var(--ink)}
+.mt-fb{display:grid;gap:12px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 10px 24px -18px rgba(113,35,25,.35)}
+.mt-rd{min-height:44px;border:0;border-radius:999px;background:#E8F4DD;color:#1A1A1A;font:inherit;font-size:0.9375rem;font-weight:500;padding:0 18px 0 14px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;transition:background .2s}
+.mt-rd:hover{background:#D4E6BD}
+.mt-rd .ic{width:18px;height:18px}
+.mt-rd:focus-visible,.mt-go:focus-visible{outline:2px solid var(--act);outline-offset:2px}
+.mt-fa{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mt-go{min-height:44px;border:0;background:none;font:inherit;font-size:0.9375rem;font-weight:500;color:#712319;display:inline-flex;align-items:center;gap:4px;cursor:pointer;padding:0 4px;border-radius:8px}
+.mt-go .ic{width:16px;height:16px}
+.mt-sum{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px;display:flex;align-items:center;gap:20px;box-shadow:0 14px 28px -20px rgba(113,35,25,.45)}
+.mt-sum>div:first-child{display:grid;justify-items:center;gap:4px;flex:none;font-size:0.8125rem;color:var(--muted)}
+.mt-sum>div>b{font-family:"Poppins",sans-serif;font-size:2.75rem;font-weight:600;line-height:1;color:var(--ink)}
+.mt-dist{flex:1;min-width:0;display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.mt-dist li{display:grid;grid-template-columns:12px 1fr 16px;gap:8px;align-items:center;font-size:0.8125rem;color:var(--ink2);font-family:"Poppins",sans-serif}
+.mt-dist li>span{height:8px;border-radius:99px;background:#F6ECE6;overflow:hidden}
+.mt-dist li>span i{display:block;height:100%;border-radius:99px;background:#FA9746}
+.mt-note{display:flex;gap:8px;font-size:0.875rem;line-height:1.6;color:var(--ink2);margin:0}
+.mt-note .ic{width:18px;height:18px;flex:none;margin-top:2px;color:#712319}
+.mt-log{gap:0}
+.mt-log li{border:0;padding:0 0 20px 32px;position:relative}
+.mt-log li::before{content:"";position:absolute;left:4px;top:4px;width:12px;height:12px;border-radius:50%;background:#F37449;box-shadow:0 0 0 4px #FFE0D2}
+.mt-log li:not(:last-child)::after{content:"";position:absolute;left:9px;top:24px;bottom:0;width:2px;background:#FAD0C2}
+.mt-emp{display:flex;align-items:center;gap:12px;border:1.5px dashed #EBCBBC;border-radius:20px;padding:16px;font-size:0.9375rem;color:var(--ink2);line-height:1.55}
+.mt-emp .mt-tile{background:#FFF1EB}
+.mt-done{border-radius:20px;padding:20px 16px}
+.mt-pc{background:#fff;border:1px solid var(--line);border-radius:24px;padding:20px 16px 8px;box-shadow:0 14px 28px -20px rgba(113,35,25,.45)}
+.mt-pc .mt-who{padding:0 0 16px}
+.mt-pc .mt-who .mt-av{margin-top:-64px;--sz:96px;padding:0;background:#fff}
+.mt-pc .mt-av>i{border-width:5px;background:#F37449;color:#fff}
+.mt-see{display:grid;gap:12px}
+.mt-see>div{background:var(--kb);border-radius:20px;padding:16px}
+.mt-see h3{display:flex;align-items:center;gap:12px;font-size:1rem;font-weight:600;margin:0 0 12px;color:var(--ink)}
+.mt-see ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.mt-see li{background:#fff;border-radius:999px;padding:6px 14px;font-size:0.9375rem;color:var(--ink)}
+.mt-out button{min-height:64px;border-radius:16px}
+.mt-out button::before{order:3;margin-left:auto}
+.mt-out .mt-tile{width:40px;height:40px;background:var(--kb)}
+.mt-shw{display:flex;align-items:center;gap:12px}
+@media (prefers-reduced-motion:reduce){.mt-bars i{animation:none}}
+@container app (min-width:760px){.mt-head .hh-top{padding-inline:32px}.mt-cz{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));overflow:visible;margin-inline:0;padding-inline:0}.mt-see{grid-template-columns:1fr 1fr}.mt-w .emp-stats{margin-inline:0}}
 /* v161 logout card */
 .lo-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:14px;box-shadow:0 6px 18px -12px rgba(113,35,25,.25)}
 .lo-me{display:flex;align-items:center;gap:12px}
@@ -3758,7 +3882,15 @@ const mNeedList=()=>mStus().filter(mNeed).sort((a,b)=>mWhy(a)[0].p-mWhy(b)[0].p)
 const mUnread=()=>mStus().flatMap(x=>x.fb.filter(f=>f.nw&&!S.mt.read.has(f.id)).map(f=>[x,f]));
 const MOUT={ok:["เรียบร้อยแล้ว","เอาออกจากรายการที่ต้องคุย","t-ok"],follow:["ติดตามต่อ","ยังอยู่ในรายการที่ต้องคุย","t-warn"],adm:["ส่งต่อแอดมิน","แอดมินเห็นบันทึกนี้และช่วยดูแลต่อ","t-blue"]};
 const mStars=n=>`<span class="mt-stars" role="img" aria-label="${n} จาก 5 ดาว">${[1,2,3,4,5].map(k=>ic("star",k<=n?"on":"")).join("")}</span>`;
-const mAv=x=>`<span class="mt-av" aria-hidden="true">${x.ini}</span>`;
+const MAC=[["#FAD0C2","#712319"],["#D4E6BD","#1A1A1A"],["#FCE1EA","#712319"],["#FFE0B8","#712319"]];
+const mCol=x=>MAC[(+x.id.slice(1)+(x.id[0]==="a"?3:0))%4];
+const mLow=x=>(MT_GOAL-x.h)/MT_WK>10;
+/* ring = hours done out of the goal */
+const mAv=x=>`<span class="mt-av" aria-hidden="true" style="--p:${Math.min(100,Math.round(x.h/MT_GOAL*100))};--rc:${mLow(x)?"#AF5577":"#88C887"};--ab:${mCol(x)[0]};--af:${mCol(x)[1]}"><i>${x.ini}</i></span>`;
+const mKey=w=>"k-"+({alert:"rep",star:"star",clock:"clock"})[w.i];
+const mRate=n=>`<span class="mt-rate${n<=2?" lo":""}" role="img" aria-label="${n} จาก 5 ดาว">${n}${ic("star")}</span>`;
+const mHead=(t,sub)=>`<div class="hhead home-h mt-head"><img class="hwm" src="${MARK}" alt=""><div class="hh-top mt-top"><div><h1 id="h1" tabindex="-1">${t}</h1><small>${sub}</small></div></div></div>`;
+const mEmp=(i,t)=>`<div class="mt-emp"><span class="mt-tile">${ic(i)}</span><span>${t}</span></div>`;
 const mJob=x=>x.st==="work"?`${esc(x.pos)} · ${esc(x.shop)}`:x.st==="wait"?"กำลังรอผลสมัครงาน":"ยังไม่มีงาน";
 function mnav(n){
   const u=mUnread().length, T=[["home","mhome","home","หน้าแรก"],["stus","mstus","users","นักศึกษา"],["feedback","mfb","smile","Feedback"],["profile","mprofile","user","โปรไฟล์"]];
@@ -3767,44 +3899,51 @@ function mnav(n){
   const it=(t,x)=>`<button type="button" data-a="go" data-to="${t[1]}" ${t[0]===n?'aria-current="page"':""}>${x}</button>`;
   return {top:`<header class="tnav"><button type="button" class="brand" data-a="go" data-to="mhome"><img src="${MARK}" alt="">Spring Board</button><nav aria-label="เมนูหลัก">${T.map(t=>it(t,t[3]+b(t[0]))).join("")}</nav></header>`,
    bottom:`<nav class="bnav n4${np!==ni?" moved":""}" aria-label="เมนูหลัก" style="--i:${ni};--p:${np}"><span class="ind" aria-hidden="true"></span>${T.map(t=>it(t,`${ic(t[2])}<span>${t[3]}</span>${b(t[0])}`)).join("")}</nav>`}; }
-const mWhyHTML=w=>`<p class="mt-why">${ic(w.i)}<span>${esc(w.t)}<small>${esc(w.sub)}</small></span></p>`;
+const mWhyHTML=w=>`<div class="mt-reason ${mKey(w)}"><span class="mt-tile">${ic(w.i)}</span><span><b>${esc(w.s)}</b>${esc(w.t)}<small>${esc(w.sub)}</small></span></div>`;
 function mNeedCard(x){ const w=mWhy(x), l=mLast(x);
-  return `<article class="mt-card"><div class="mt-id">${mAv(x)}<div><b>${esc(x.n)}</b><small>${esc(w[0].s)}${w.length>1?` และอีก ${w.length-1} เรื่อง`:""}</small></div>${l?`<span class="tag t-warn">ติดตามต่อ</span>`:""}</div>${mWhyHTML(w[0])}
-   <div class="mt-act"><button type="button" class="btn btn-o" data-a="mtopen" data-v="${x.id}" aria-label="ดูรายละเอียด ${esc(x.n)}">ดูรายละเอียด</button><button type="button" class="btn btn-p" data-a="mtcall" data-v="${x.id}" aria-label="โทรหา ${esc(x.n)}">${ic("phone")}โทร</button></div></article>`; }
+  return `<article class="mt-need ${mKey(w[0])}"><div class="nh"><span class="mt-tile">${ic(w[0].i)}</span><b>${esc(w[0].s)}${w.length>1?`<small>และอีก ${w.length-1} เรื่อง</small>`:""}</b>${l?`<span class="tag" style="background:#fff;color:#712319">ติดตามต่อ</span>`:""}</div>
+   <div class="nb">${mAv(x)}<div class="nn">${esc(x.n)}<small>${x.st==="work"?esc(x.shop):mJob(x)}</small></div><p>${esc(w[0].t)}</p>
+   <div class="mt-act"><button type="button" class="btn btn-o" data-a="mtopen" data-v="${x.id}" aria-label="ดูรายละเอียด ${esc(x.n)}">รายละเอียด</button><button type="button" class="btn btn-p" data-a="mtcall" data-v="${x.id}" aria-label="โทรหา ${esc(x.n)}">${ic("phone")}โทร</button></div></div></article>`; }
+function mHours(all){ const l=[...all].sort((a,b)=>a.h-b.h), low=l.filter(mLow).length, avg=Math.round(l.reduce((a,x)=>a+x.h,0)/l.length);
+  return `<button type="button" class="mt-hrs" data-a="mtgo" data-v="all" aria-label="ชั่วโมงเฉลี่ย ${avg} จาก ${MT_GOAL} ชั่วโมง อาจไม่ครบ ${low} คน ดูรายชื่อ"><span class="hx"><span><b>${avg}<small> ชม. เฉลี่ยต่อคน</small></b>เป้า ${MT_GOAL} ชม. · เหลือ ${MT_WK} สัปดาห์</span>${ic("chev-r")}</span>
+   <span class="mt-bars" aria-hidden="true">${l.map((x,n)=>`<i class="${mLow(x)?"low":x.h>=45?"hi":""}" style="--p:${Math.min(100,x.h/MT_GOAL*100)};--n:${n}"></i>`).join("")}</span><span class="mt-ini" aria-hidden="true">${l.map(x=>`<span>${x.ini}</span>`).join("")}</span>
+   <span class="mt-key" aria-hidden="true"><span style="--c:#AF5577">อาจไม่ครบ ${low}</span><span style="--c:#FBAA84">กำลังไป</span><span style="--c:#88C887">ใกล้ครบ</span></span></button>`; }
 R.mhome=()=>{ const all=mStus(), need=mNeedList(), u=mUnread(), m=MENT[MT_ME], c=k=>all.filter(x=>k==="work"?x.st==="work":x.st!=="work").length;
- return wrapApp(`<div class="hhead" style="padding-bottom:72px"><div class="hh-top mt-top"><span class="av" aria-hidden="true">${m.ini}</span><div style="min-width:0"><small>Mentor · ${esc(m.fac)}</small><b>${esc(m.n)}</b></div></div></div><h1 class="sr" id="h1" tabindex="-1">หน้าแรก Mentor</h1>
- <div class="pad mt-w"><div class="mt-st"><button type="button" data-a="mtgo" data-v="all"><b>${all.length}</b><span>ดูแลทั้งหมด</span></button><button type="button" data-a="mtgo" data-v="work"><b>${c("work")}</b><span>กำลังทำงาน</span></button><button type="button" data-a="mtgo" data-v="none"><b>${c("none")}</b><span>ยังไม่มีงาน</span></button></div>
-  <section aria-labelledby="mt-n"><div class="sec-h" style="padding:0"><h2 id="mt-n">ควรคุยด้วย ${need.length} คน</h2></div>${need.length?`<div class="mt-list">${need.map(mNeedCard).join("")}</div>`:`<div class="mt-done">${ic("check")}<span>คุยครบทุกคนแล้ว ถ้ามีเรื่องใหม่จะขึ้นตรงนี้</span></div>`}</section>
-  <section aria-labelledby="mt-f"><div class="sec-h" style="padding:0"><h2 id="mt-f">Feedback จากร้าน</h2><button type="button" data-a="go" data-to="mfb">ดูทั้งหมด ${ic("chev-r")}</button></div>${u.length?`<div class="mt-rows">${u.slice(0,3).map(([x,f])=>`<button type="button" class="mt-row" data-a="mtopen" data-v="${x.id}">${mAv(x)}<span class="mt-tx"><b>${esc(x.n)}</b><small>${esc(f.shop)}</small>${mStars(f.s)}</span>${ic("chev-r")}</button>`).join("")}</div>`:`<div class="mt-done">${ic("check")}<span>อ่าน Feedback ครบแล้ว</span></div>`}</section></div>`); };
+ return wrapApp(`<div class="hhead home-h mt-head"><img class="hwm" src="${MARK}" alt=""><div class="hh-top mt-top"><span class="av" aria-hidden="true">${m.ini}</span><div style="min-width:0"><small>สวัสดี ${esc(m.sn)}</small><b>${need.length?`มี ${need.length} คนที่ควรคุยด้วย`:"คุยครบทุกคนแล้ว"}</b></div></div></div><h1 class="sr" id="h1" tabindex="-1">หน้าแรก Mentor</h1>
+ <div class="pad mt-w"><div class="emp-stats solid-ic" role="group" aria-label="นักศึกษาในความดูแล">${[[all.length,"ดูแลทั้งหมด","all","users","#AF5577"],[c("work"),"กำลังทำงาน","work","brief","#F37449"],[c("none"),"ยังไม่มีงาน","none","search","#FA9746"]].map(([v,l,k,i,bg])=>`<button type="button" class="es-card" data-a="mtgo" data-v="${k}" aria-label="${l} ${v} คน · ดูรายชื่อ"><span class="es-ch" aria-hidden="true">${ic("chev-r")}</span><span class="es-ic" style="background:${bg};color:#fff">${ic(i)}</span><b>${v}</b><span class="es-lb">${l}</span></button>`).join("")}</div>
+  <section aria-labelledby="mt-n"><div class="sec-h" style="padding:0"><h2 id="mt-n">ควรคุยด้วย</h2>${need.length?`<button type="button" data-a="mtgo" data-v="need">ดูทั้งหมด ${ic("chev-r")}</button>`:""}</div>${need.length?`<div class="mt-cz">${need.map(mNeedCard).join("")}</div>`:`<div class="mt-done">${ic("check")}<span>คุยครบทุกคนแล้ว ถ้ามีเรื่องใหม่จะขึ้นตรงนี้</span></div>`}</section>
+  <section aria-labelledby="mt-h"><div class="sec-h" style="padding:0"><h2 id="mt-h">ชั่วโมงของทุกคน</h2></div>${mHours(all)}</section>
+  <section aria-labelledby="mt-f"><div class="sec-h" style="padding:0"><h2 id="mt-f">Feedback ใหม่จากร้าน</h2><button type="button" data-a="go" data-to="mfb">ดูทั้งหมด ${ic("chev-r")}</button></div>${u.length?`<div class="mt-rows">${u.slice(0,3).map(([x,f])=>mFbRow(x,f)).join("")}</div>`:`<div class="mt-done">${ic("check")}<span>อ่าน Feedback ครบแล้ว</span></div>`}</section></div>`); };
+const mFbRow=(x,f)=>`<button type="button" class="mt-row" data-a="mtopen" data-v="${x.id}">${mAv(x)}<span class="mt-tx"><b>${esc(x.n)}</b><small>${esc(f.shop)} · ${f.m}</small></span>${mRate(f.s)}</button>`;
 const MTF=[["all","ทั้งหมด",()=>true],["need","ควรคุยด้วย",mNeed],["work","กำลังทำงาน",x=>x.st==="work"],["none","ยังไม่มีงาน",x=>x.st!=="work"]];
 function mList(){ const q=S.mt.q.trim().toLowerCase(), l=mStus().filter(MTF.find(f=>f[0]===S.mt.f)[2]).filter(x=>!q||(x.n+x.shop+x.pos+x.sid).toLowerCase().includes(q));
-  return `<p class="mt-cnt" role="status">พบ ${l.length} คน</p>${l.length?`<div class="mt-rows">${l.map(x=>`<button type="button" class="mt-row" data-a="mtopen" data-v="${x.id}">${mAv(x)}<span class="mt-tx"><b>${esc(x.n)}</b><small>${mJob(x)}</small>${mNeed(x)?`<small class="mt-flag">${ic(mWhy(x)[0].i)}${esc(mWhy(x)[0].s)}</small>`:`<small>${x.h} จาก ${MT_GOAL} ชม.</small>`}</span>${ic("chev-r")}</button>`).join("")}</div>`:`<div class="empty">${ic("search")}<h2>ไม่พบนักศึกษา</h2><p>ลองพิมพ์คำอื่น หรือเลือก «ทั้งหมด»</p><button type="button" class="btn btn-o" data-a="mtclr">ดูทั้งหมด</button></div>`}`; }
-R.mstus=()=>wrapApp(`${topbar("นักศึกษาในความดูแล",false)}<div class="pad mt-w" style="gap:16px"><label class="sfield">${ic("search")}<span class="sr">ค้นหานักศึกษา</span><input id="mtq" type="search" value="${esc(S.mt.q)}" placeholder="ชื่อ รหัส หรือร้าน" autocomplete="off"></label>
+  return `<p class="mt-cnt" role="status">พบ ${l.length} คน</p>${l.length?`<div class="mt-rows">${l.map(x=>`<button type="button" class="mt-row" data-a="mtopen" data-v="${x.id}">${mAv(x)}<span class="mt-tx"><b>${esc(x.n)}</b><small>${mJob(x)}</small>${mNeed(x)?`<span class="mt-pill ${mKey(mWhy(x)[0])}">${ic(mWhy(x)[0].i)}${esc(mWhy(x)[0].s)}</span>`:""}</span><span class="mt-num">${x.h}<small>/ ${MT_GOAL} ชม.</small></span></button>`).join("")}</div>`:`<div class="empty">${ic("search")}<h2>ไม่พบนักศึกษา</h2><p>ลองพิมพ์คำอื่น หรือเลือก «ทั้งหมด»</p><button type="button" class="btn btn-o" data-a="mtclr">ดูทั้งหมด</button></div>`}`; }
+R.mstus=()=>wrapApp(`${mHead("นักศึกษาในความดูแล",`${mStus().length} คน · วงรอบชื่อคือชั่วโมงสะสม`)}<div class="pad mt-w" style="gap:16px"><label class="sfield mt-up" style="height:56px;box-shadow:0 14px 28px -18px rgba(113,35,25,.5)">${ic("search")}<span class="sr">ค้นหานักศึกษา</span><input id="mtq" type="search" value="${esc(S.mt.q)}" placeholder="ชื่อ รหัส หรือร้าน" autocomplete="off"></label>
  <div class="mt-chips" role="group" aria-label="กรองนักศึกษา">${MTF.map(f=>`<button type="button" class="chip" data-a="mtf" data-v="${f[0]}" aria-pressed="${S.mt.f===f[0]}">${f[1]} ${mStus().filter(f[2]).length}</button>`).join("")}</div><div id="mtl" style="display:grid;gap:12px">${mList()}</div></div>`);
-R.mstu=()=>{ const x=mGet(S.mt.id), w=mWhy(x), need=mNeed(x), l=S.mt.notes[x.id]||[], left=Math.max(0,MT_GOAL-x.h), low=left/MT_WK>10;
- return wrapApp(`${topbar("รายละเอียดนักศึกษา")}<div class="pad mt-w">
-  <section class="mt-card"><div class="mt-id">${mAv(x)}<div><b>${esc(x.n)}</b><small>บริหารธุรกิจ ${x.yr} · รหัส ${x.sid}</small></div></div><div class="mt-act"><button type="button" class="btn btn-o" data-a="mtcall" data-v="${x.id}">${ic("phone")}โทร</button><button type="button" class="btn btn-o" data-a="toast" data-m="เปิดอีเมลถึง ${esc(x.n)} (ต้นแบบ)">${ic("mail")}อีเมล</button></div></section>
-  ${w.length?`<section aria-labelledby="ms-w"><div class="sec-h" style="padding:0"><h2 id="ms-w">${need?"เรื่องที่ควรคุย":"เรื่องที่คุยแล้ว"}</h2></div><div class="mt-card">${w.map(mWhyHTML).join("")}<button type="button" class="btn ${need?"btn-p":"btn-o"} btn-blk" data-a="mtnote" data-v="${x.id}">${ic("edit")}บันทึกการคุย</button></div></section>`:""}
-  <section aria-labelledby="ms-j"><div class="sec-h" style="padding:0"><h2 id="ms-j">งานและชั่วโมง</h2></div><div class="mt-card"><div class="mt-id"><div><b>${x.st==="work"?esc(x.pos):mJob(x)}</b><small>${x.st==="work"?esc(x.shop):"ลองชวนดูงานที่ตรงทักษะในหน้าหางาน"}</small></div><span class="tag ${x.st==="work"?"t-ok":x.st==="wait"?"t-warn":"t-grey"}">${x.st==="work"?"กำลังทำงาน":x.st==="wait"?"รอผลสมัคร":"ยังไม่มีงาน"}</span></div>
-   <div class="mt-hr"><b>${x.h}<small> / ${MT_GOAL} ชม.</small></b><span>${left?`ขาดอีก ${left} ชม. เหลือ ${MT_WK} สัปดาห์`:"ครบแล้ว"}</span></div><div class="mt-bar${low?" low":""}" aria-hidden="true"><i style="width:${Math.min(100,x.h/MT_GOAL*100)}%"></i></div></div></section>
-  <section aria-labelledby="ms-f"><div class="sec-h" style="padding:0"><h2 id="ms-f">Feedback จากร้าน</h2></div>${x.fb.length?`<div class="mt-list" style="grid-template-columns:1fr">${x.fb.map(f=>mFb(x,f,false)).join("")}</div>`:`<p class="mt-none">ร้านยังไม่ได้ส่ง Feedback ร้านส่งให้ทุกสิ้นเดือน</p>`}</section>
-  <section aria-labelledby="ms-l"><div class="sec-h" style="padding:0"><h2 id="ms-l">บันทึกของฉัน</h2>${w.length?"":`<button type="button" data-a="mtnote" data-v="${x.id}">เพิ่มบันทึก</button>`}</div>${l.length?`<ol class="mt-log">${l.map(z=>`<li><small>${z.d} · ${esc(z.ch)}</small><span>${esc(z.t)}</span><span class="tag ${MOUT[z.out][2]}">${MOUT[z.out][0]}</span></li>`).join("")}</ol>`:`<p class="mt-none">ยังไม่มีบันทึก</p>`}</section>
-  <p class="priv">${ic("lock")}<span>นักศึกษาและร้านไม่เห็นบันทึกนี้ ส่วนคุณไม่เห็นค่าตอบแทนและเรื่องที่นักศึกษาแจ้งใน «ช่วยเหลือ»</span></p></div>`); };
+R.mstu=()=>{ const x=mGet(S.mt.id), w=mWhy(x), need=mNeed(x), l=S.mt.notes[x.id]||[], left=Math.max(0,MT_GOAL-x.h), low=mLow(x);
+ return wrapApp(`<div class="mt-cov" style="--ab:${mCol(x)[0]}"><img src="${MARK}" alt="">${topbar("รายละเอียดนักศึกษา")}<div class="mt-who">${mAv(x)}<b>${esc(x.n)}</b><small>บริหารธุรกิจ ${x.yr} · รหัส ${x.sid}</small></div></div><div class="pad mt-w">
+  <div class="mt-qa"><button type="button" class="k-ok" data-a="mtcall" data-v="${x.id}"><span class="mt-tile">${ic("phone")}</span>โทร</button><button type="button" class="k-star" data-a="toast" data-m="เปิดอีเมลถึง ${esc(x.n)} (ต้นแบบ)"><span class="mt-tile">${ic("mail")}</span>อีเมล</button>${need?"":`<button type="button" class="k-rep" data-a="mtnote" data-v="${x.id}"><span class="mt-tile">${ic("edit")}</span>จดบันทึก</button>`}</div>
+  ${w.length?`<section aria-labelledby="ms-w"><div class="sec-h" style="padding:0"><h2 id="ms-w">${need?"เรื่องที่ควรคุย":"เรื่องที่คุยแล้ว"}</h2></div><div class="mt-list" style="grid-template-columns:1fr">${w.map(mWhyHTML).join("")}${need?`<button type="button" class="btn btn-p btn-blk" data-a="mtnote" data-v="${x.id}">${ic("edit")}บันทึกการคุย</button>`:""}</div></section>`:""}
+  <section aria-labelledby="ms-j"><div class="sec-h" style="padding:0"><h2 id="ms-j">งานและชั่วโมง</h2></div><div class="mt-card"><div class="mt-job"><span class="mt-tile">${ic(x.st==="work"?"brief":"search")}</span><div><b>${x.st==="work"?esc(x.pos):mJob(x)}</b><small>${x.st==="work"?esc(x.shop):"ลองชวนดูงานที่ตรงทักษะในหน้าหางาน"}</small></div>${x.st==="work"?`<span class="tag t-ok">กำลังทำงาน</span>`:""}</div>
+   <div class="mt-goal"><div class="mt-hr"><b>${x.h}<small> / ${MT_GOAL} ชม.</small></b><span>${left?`ขาดอีก ${left} ชม.<br>เหลือ ${MT_WK} สัปดาห์`:"ครบแล้ว"}</span></div><div class="mt-bar${low?" low":""}" aria-hidden="true"><i style="width:${Math.min(100,x.h/MT_GOAL*100)}%"></i></div></div></div></section>
+  <section aria-labelledby="ms-f"><div class="sec-h" style="padding:0"><h2 id="ms-f">Feedback จากร้าน</h2></div>${x.fb.length?`<div class="mt-list" style="grid-template-columns:1fr">${x.fb.map(f=>mFb(x,f,false)).join("")}</div>`:mEmp("smile","ร้านยังไม่ได้ส่ง Feedback ปกติร้านส่งทุกสิ้นเดือน")}</section>
+  <section aria-labelledby="ms-l"><div class="sec-h" style="padding:0"><h2 id="ms-l">บันทึกของฉัน</h2></div>${l.length?`<ol class="mt-log">${l.map(z=>`<li><small>${z.d} · ${esc(z.ch)}</small><span>${esc(z.t)}</span><span class="tag ${MOUT[z.out][2]}">${MOUT[z.out][0]}</span></li>`).join("")}</ol>`:mEmp("edit","ยังไม่มีบันทึก คุยเสร็จแล้วจดไว้ที่นี่ได้")}</section>
+  <p class="mt-note">${ic("lock")}<span>นักศึกษาและร้านไม่เห็นบันทึกนี้ ส่วนคุณไม่เห็นค่าตอบแทนและเรื่องที่นักศึกษาแจ้งใน «ช่วยเหลือ»</span></p></div>`); };
 function mFb(x,f,who){ const un=f.nw&&!S.mt.read.has(f.id);
-  return `<article class="mt-card">${who?`<div class="mt-id">${mAv(x)}<div><b>${esc(x.n)}</b><small>${esc(f.shop)}</small></div>${un?`<span class="tag t-new">ใหม่</span>`:""}</div>`:""}<div class="mt-fbh">${mStars(f.s)}<span>${who?"":esc(f.shop)+" · "}${f.m}</span></div><p class="quote" style="margin:0">${f.t?esc(f.t):"ร้านไม่ได้เขียนความเห็น"}</p>${who||un?`<div class="mt-act"${who&&un?"":' style="grid-template-columns:1fr"'}>${who?`<button type="button" class="btn btn-o" data-a="mtopen" data-v="${x.id}" aria-label="ดูรายละเอียด ${esc(x.n)}">ดูรายละเอียด</button>`:""}${un?`<button type="button" class="btn ${who?"btn-p":"btn-o"}" data-a="mtread" data-v="${f.id}" aria-label="อ่าน Feedback ของ ${esc(x.n)} แล้ว">${ic("check")}อ่านแล้ว</button>`:""}</div>`:""}</article>`; }
-R.mfb=()=>{ const all=mStus().flatMap(x=>x.fb.map(f=>[x,f])), un=all.filter(([,f])=>f.nw&&!S.mt.read.has(f.id)), rd=all.filter(r=>!un.includes(r));
- return wrapApp(`${topbar("Feedback จากร้าน",false)}<div class="pad mt-w"><p class="priv">${ic("lock")}<span>นักศึกษาไม่เห็นข้อความนี้ ช่วยสรุปและคุยกับนักศึกษาด้วยคำของคุณเอง</span></p>
-  <section aria-labelledby="mf-u"><div class="sec-h" style="padding:0"><h2 id="mf-u">ยังไม่ได้อ่าน ${un.length}</h2></div>${un.length?`<div class="mt-list">${un.map(([x,f])=>mFb(x,f,true)).join("")}</div>`:`<div class="mt-done">${ic("check")}<span>อ่านครบแล้ว ร้านส่งรอบถัดไปสิ้นเดือนนี้</span></div>`}</section>
-  <section aria-labelledby="mf-r"><div class="sec-h" style="padding:0"><h2 id="mf-r">อ่านแล้ว ${rd.length}</h2></div><div class="mt-list">${rd.map(([x,f])=>mFb(x,f,true)).join("")}</div></section></div>`); };
-R.mprofile=()=>{ const m=MENT[MT_ME]; return wrapApp(`${topbar("โปรไฟล์",false)}<div class="pad mt-w"><section class="mt-card"><div class="mt-id"><span class="mt-av" aria-hidden="true">${m.ini}</span><div><b>${esc(m.n)}</b><small>${esc(m.r)}</small></div></div><div class="sum" style="border:0;padding:0"><div class="r"><span>นักศึกษาในความดูแล</span><b>${mStus().length} คน</b></div><div class="r"><span>เบอร์ที่นักศึกษาโทรหา</span><b>053-94x-xxx</b></div></div></section>
-  <section aria-labelledby="mp-s"><div class="sec-h" style="padding:0"><h2 id="mp-s">สิ่งที่คุณเห็นและไม่เห็น</h2></div><div class="mt-card"><p class="mt-why">${ic("eye")}<span>เห็นงาน ชั่วโมง Feedback จากร้าน และเรื่องที่แอดมินส่งต่อให้</span></p><p class="mt-why">${ic("eyeoff")}<span>ไม่เห็นค่าตอบแทน เบอร์ผู้ปกครอง และเรื่องที่นักศึกษาแจ้งใน «ช่วยเหลือ»</span></p></div></section>
+  return `<article class="mt-fb">${who?`<div class="mt-id">${mAv(x)}<div><b>${esc(x.n)}</b><small>${esc(f.shop)} · ${f.m}</small></div>${mRate(f.s)}</div>`:`<div class="mt-id"><div><b>${esc(f.shop)}</b><small>${f.m}</small></div>${mRate(f.s)}</div>`}<p class="mt-say" style="--sb:${f.s<=2?"#FDEEF3":"#FFF3EC"}">${f.t?esc(f.t):"ร้านไม่ได้เขียนความเห็น"}</p>${who||un?`<div class="mt-fa">${who?`<button type="button" class="mt-go" data-a="mtopen" data-v="${x.id}" aria-label="ดูรายละเอียด ${esc(x.n)}">ดูรายละเอียด${ic("chev-r")}</button>`:"<span></span>"}${un?`<button type="button" class="mt-rd" data-a="mtread" data-v="${f.id}" aria-label="อ่าน Feedback ของ ${esc(x.n)} แล้ว">${ic("check")}อ่านแล้ว</button>`:""}</div>`:""}</article>`; }
+R.mfb=()=>{ const all=mStus().flatMap(x=>x.fb.map(f=>[x,f])), un=all.filter(([,f])=>f.nw&&!S.mt.read.has(f.id)), rd=all.filter(r=>!un.includes(r)), avg=all.reduce((a,[,f])=>a+f.s,0)/all.length, n=k=>all.filter(([,f])=>f.s===k).length;
+ return wrapApp(`${mHead("Feedback จากร้าน",un.length?`ยังไม่ได้อ่าน ${un.length} รายการ`:"อ่านครบทุกรายการแล้ว")}<div class="pad mt-w"><div class="mt-sum mt-up"><div><b>${avg.toFixed(1)}</b>${mStars(Math.round(avg))}<span>จาก ${all.length} รายการ</span></div><ul class="mt-dist">${[5,4,3,2,1].map(k=>`<li aria-label="${k} ดาว ${n(k)} รายการ">${k}<span><i style="width:${n(k)/all.length*100}%"></i></span>${n(k)}</li>`).join("")}</ul></div>
+  <section aria-labelledby="mf-u"><div class="sec-h" style="padding:0"><h2 id="mf-u">ยังไม่ได้อ่าน</h2></div>${un.length?`<p class="mt-note" style="margin-bottom:12px">${ic("lock")}<span>นักศึกษาไม่เห็นข้อความนี้ เวลาคุยให้เล่าด้วยคำของคุณเอง</span></p><div class="mt-list">${un.map(([x,f])=>mFb(x,f,true)).join("")}</div>`:`<div class="mt-done">${ic("check")}<span>อ่านครบแล้ว ร้านส่งรอบถัดไปสิ้นเดือนนี้</span></div>`}</section>
+  <section aria-labelledby="mf-r"><div class="sec-h" style="padding:0"><h2 id="mf-r">อ่านแล้ว</h2></div><div class="mt-rows">${rd.map(([x,f])=>mFbRow(x,f)).join("")}</div></section></div>`); };
+R.mprofile=()=>{ const m=MENT[MT_ME]; return wrapApp(`<div class="hhead home-h mt-head" style="padding-bottom:104px!important"><img class="hwm" src="${MARK}" alt=""><div class="hh-top mt-top"><h1 id="h1" tabindex="-1">โปรไฟล์</h1></div></div><div class="pad mt-w"><section class="mt-pc mt-up"><div class="mt-who"><span class="mt-av" aria-hidden="true"><i>${m.ini}</i></span><b>${esc(m.n)}</b><small>${esc(m.r)}</small></div><div class="sum" style="border:0;padding:0"><div class="r"><span>นักศึกษาในความดูแล</span><b>${mStus().length} คน</b></div><div class="r"><span>เบอร์ที่นักศึกษาโทรหา</span><b>053-94x-xxx</b></div></div></section>
+  <section aria-labelledby="mp-s"><div class="sec-h" style="padding:0"><h2 id="mp-s">ข้อมูลที่คุณเห็น</h2></div><div class="mt-see"><div class="k-ok"><h3><span class="mt-tile">${ic("eye")}</span>เห็น</h3><ul><li>งานที่ทำ</li><li>ชั่วโมงสะสม</li><li>Feedback จากร้าน</li><li>เรื่องที่แอดมินส่งต่อให้</li></ul></div><div class="k-clock"><h3><span class="mt-tile">${ic("eyeoff")}</span>ไม่เห็น</h3><ul><li>ค่าตอบแทน</li><li>เบอร์ผู้ปกครอง</li><li>เรื่องที่แจ้งใน «ช่วยเหลือ»</li></ul></div></div></section>
   <div class="menu-rows"><button type="button" data-a="toast" data-m="เปิดช่องทางติดต่อแอดมิน (ต้นแบบ)">${ic("mail")}<span>ติดต่อแอดมิน<small>เปลี่ยนนักศึกษาที่ดูแล หรือขอความช่วยเหลือ</small></span>${ic("chev-r")}</button></div>
   <div class="lo-wrap"><button type="button" class="lo-out" data-a="mtlogout">${ic("logout")}ออกจากระบบ</button></div></div>`); };
 function mNoteSheet(x){ S.mt.id=x.id; S.mt.ch="โทร"; S.mt.out=null;
-  sheet(`<div class="sh-h"><div><h2 id="shh">บันทึกการคุย</h2><p>${esc(x.n)}</p></div><button type="button" class="ib" data-a="close" aria-label="ปิด">${ic("x")}</button></div>
+  sheet(`<div class="sh-h"><div class="mt-shw">${mAv(x)}<div><h2 id="shh">บันทึกการคุย</h2><p>${esc(x.n)}</p></div></div><button type="button" class="ib" data-a="close" aria-label="ปิด">${ic("x")}</button></div>
   <div class="sh-b" style="display:grid;gap:20px"><div><p class="lbl" id="mn-c">คุยทางไหน</p><div class="chips" role="group" aria-labelledby="mn-c">${["โทร","พบตัว","ข้อความ"].map(c=>`<button type="button" class="chip" style="min-height:44px" data-a="mtch" data-v="${c}" aria-pressed="${c==="โทร"}">${c}</button>`).join("")}</div></div>
    <div><label class="lbl" for="mn-t">คุยเรื่องอะไร</label><textarea class="inp" id="mn-t" aria-describedby="mn-te" placeholder="เช่น ป่วยและลืมแจ้งร้าน ตกลงว่าจะโทรบอกร้านก่อนทุกครั้ง"></textarea><p class="ferr" id="mn-te" hidden></p></div>
-   <div><p class="lbl" id="mn-o">หลังจากนี้</p><div class="mt-out" role="radiogroup" aria-labelledby="mn-o" aria-describedby="mn-oe">${Object.entries(MOUT).map(([k,v])=>`<button type="button" role="radio" aria-checked="false" data-a="mtout" data-v="${k}"><span><b>${v[0]}</b><small>${v[1]}</small></span></button>`).join("")}</div><p class="ferr" id="mn-oe" hidden></p></div></div>
+   <div><p class="lbl" id="mn-o">หลังจากนี้</p><div class="mt-out" role="radiogroup" aria-labelledby="mn-o" aria-describedby="mn-oe">${Object.entries(MOUT).map(([k,v])=>`<button type="button" role="radio" aria-checked="false" data-a="mtout" data-v="${k}" class="${({ok:"k-ok",follow:"k-star",adm:"k-clock"})[k]}"><span class="mt-tile">${ic(({ok:"check",follow:"clock",adm:"users"})[k])}</span><span><b>${v[0]}</b><small>${v[1]}</small></span></button>`).join("")}</div><p class="ferr" id="mn-oe" hidden></p></div></div>
   <div class="sh-f"><button type="button" class="btn btn-p btn-blk" data-a="mtsave">บันทึก</button></div>`); }
 
 /* ── render & effects ── */
