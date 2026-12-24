@@ -2619,7 +2619,7 @@ tr.clk:focus-visible{outline:2px solid #F37449;outline-offset:-2px}
 .mt-shw{display:flex;align-items:center;gap:12px}
 @media (prefers-reduced-motion:reduce){.mt-bars i{animation:none}}
 @container app (min-width:760px){.mt-head .hh-top{padding-inline:32px}.mt-cz{grid-auto-flow:row;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));overflow:visible;margin-inline:0;padding-inline:0}.mt-see{grid-template-columns:1fr 1fr}.mt-w .emp-stats{margin-inline:0}}
-/* v222 mentor home: people first. lead person + short rows, one 0-60 hour track, shop quotes */
+/* v222 mentor home: people first. lead person + short rows, fewest-hours list, shop quotes */
 .hhead.mt-head{background:linear-gradient(180deg,#FFD9C6 0%,#FBAA84 100%)!important;color:#712319}
 .hhead.mh-head{padding:16px 16px 88px}
 .mt-head::after{background:#FFE9CF!important;opacity:.55!important}
@@ -2647,7 +2647,7 @@ tr.clk:focus-visible{outline:2px solid #F37449;outline-offset:-2px}
 .mh-next li{display:flex;align-items:center;border-top:1px solid var(--line);padding-right:16px}
 .mh-next .go{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:80px;padding:12px 8px 12px 16px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer}
 .mh-next .go>span:last-child{min-width:0}
-.mh-next .go:hover,.mh-foot button:hover,.mh-track:hover,.mh-q:hover{background:#FFF7F3}
+.mh-next .go:hover,.mh-foot button:hover,.mh-q:hover{background:#FFF7F3}
 .mh-next b{display:block;font-weight:600;line-height:1.45}
 .mh-next small{display:block;font-size:0.875rem;color:var(--ink2);line-height:1.5}
 .mh-call{width:48px;height:48px;border-radius:50%;border:0;background:#FFE0D2;color:#712319;display:grid;place-items:center;flex:none;cursor:pointer;transition:background .2s}
@@ -2657,18 +2657,18 @@ tr.clk:focus-visible{outline:2px solid #F37449;outline-offset:-2px}
 .mh-w button:focus-visible{outline:2px solid #712319;outline-offset:-3px;border-radius:16px}
 .mh-w .btn:focus-visible,.mh-call:focus-visible{outline-offset:2px!important}
 .mh-call:focus-visible{border-radius:50%!important}
-.mh-track{display:block;width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;padding:20px 16px 16px}
-.mh-sum{display:block;font-size:1.125rem;font-weight:600;line-height:1.5}
-.mh-sub{display:block;font-size:0.875rem;color:var(--muted);line-height:1.5}
-.mh-road{display:block;position:relative;height:calc(var(--l)*36px + 36px);margin:20px 16px 0}
-.mh-road::before{content:"";position:absolute;left:-16px;right:-16px;bottom:24px;height:6px;border-radius:99px;background:linear-gradient(90deg,#FFE0D2,#F37449)}
-.mh-road i{position:absolute;left:calc(var(--x)*1%);bottom:calc(36px + var(--r)*36px);width:32px;height:32px;margin-left:-16px;border-radius:50%;background:#FFE0D2;color:#712319;font-style:normal;font-size:0.8125rem;font-weight:600;display:grid;place-items:center}
-.mh-road i.low{background:#AF5577;color:#fff}
-.mh-road u{position:absolute;bottom:0;left:calc(var(--x)*1%);transform:translateX(-50%);text-decoration:none;font-size:0.75rem;line-height:1.4;color:var(--muted);white-space:nowrap}
-.mh-road u:first-of-type{transform:none;margin-left:-16px}
-.mh-road u:last-of-type{transform:translateX(-100%);margin-left:16px}
-.mh-risk{display:flex;align-items:flex-start;gap:8px;margin-top:16px;font-size:0.875rem;line-height:1.55;color:var(--ink2)}
-.mh-risk::before{content:"";width:10px;height:10px;border-radius:50%;background:#AF5577;flex:none;margin-top:6px}
+.mh-sum{padding:20px 16px 8px;font-size:1.125rem;font-weight:600;line-height:1.5;margin:0}
+.mh-sum small{display:block;font-size:0.875rem;font-weight:400;color:var(--muted)}
+.mh-hl{list-style:none;margin:0;padding:0 0 8px}
+.mh-hl button{display:grid;grid-template-columns:1fr auto;gap:6px 12px;align-items:baseline;width:100%;min-height:64px;padding:10px 16px;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;align-content:center}
+.mh-hl button:hover{background:#FFF7F3}
+.mh-hl b{font-weight:500;line-height:1.45;min-width:0}
+.mh-hl em{font-style:normal;font-size:0.8125rem;font-weight:500;color:#712319;background:#FCE1EA;border-radius:999px;padding:2px 10px;margin-left:8px;white-space:nowrap;display:inline-block}
+.mh-hl .hv{font-size:0.875rem;color:var(--muted);white-space:nowrap}
+.mh-hl .hv strong{font-size:1rem;font-weight:600;color:var(--ink)}
+.mh-hl .hb{grid-column:1/-1;height:8px;border-radius:99px;background:#F6ECE6;overflow:hidden}
+.mh-hl .hb i{display:block;height:100%;border-radius:99px;background:#FA9746}
+.mh-hl .low i{background:#AF5577}
 .mh-foot{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
 .mh-foot button{border:0;background:none;font:inherit;font-size:0.9375rem;color:var(--ink2);min-height:56px;padding:8px 12px 8px 16px;display:flex;align-items:center;gap:8px;text-align:left;cursor:pointer}
 .mh-foot button+button{border-left:1px solid var(--line)}
@@ -2681,7 +2681,7 @@ tr.clk:focus-visible{outline:2px solid #F37449;outline-offset:-2px}
 .mh-q .qb>span:nth-child(2){flex:1;min-width:0}
 .mh-q .qb b{display:block;font-weight:600;font-size:0.9375rem;line-height:1.45}
 .mh-q .qb small{display:block;font-size:0.8125rem;color:var(--muted);line-height:1.45}
-@container app (min-width:760px){.mh-first .mh-card:has(.mh-next){display:grid;grid-template-columns:1.25fr 1fr}.mh-first .mh-next{border-left:1px solid var(--line);display:grid;grid-auto-rows:1fr}.mh-first .mh-next li:first-child{border-top:0}.mh-more{grid-column:1/-1}.mh-top{max-width:880px;margin-inline:auto;padding-inline:32px}.hhead.mt-head h1#h1{font-size:2.25rem}.mh-lead{padding:24px}.mh-track{padding:24px}.mh-road i{width:36px;height:36px;margin-left:-18px}.mh-road{height:calc(var(--l)*40px + 36px)}.mh-road i{bottom:calc(36px + var(--r)*40px)}.mh-next .go{padding-left:24px}.mh-next li{padding-right:24px}.mh-q{padding:20px 24px}}
+@container app (min-width:760px){.mh-first .mh-card:has(.mh-next){display:grid;grid-template-columns:1.25fr 1fr}.mh-first .mh-next{border-left:1px solid var(--line);display:grid;grid-auto-rows:1fr}.mh-first .mh-next li:first-child{border-top:0}.mh-more{grid-column:1/-1}.mh-top{max-width:880px;margin-inline:auto;padding-inline:32px}.hhead.mt-head h1#h1{font-size:2.25rem}.mh-lead{padding:24px}.mh-sum{padding:24px 24px 8px}.mh-hl button{padding-inline:24px}.mh-next .go{padding-left:24px}.mh-next li{padding-right:24px}.mh-q{padding:20px 24px}}
 /* v161 logout card */
 .lo-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;display:grid;gap:14px;box-shadow:0 6px 18px -12px rgba(113,35,25,.25)}
 .lo-me{display:flex;align-items:center;gap:12px}
@@ -3971,17 +3971,14 @@ function mLead(x){ const w=mWhy(x);
    <p class="mh-say ${mKey(w[0])}"><b>${ic(w[0].i)}${esc(w[0].s)}</b>${esc(w[0].t)}${w.length>1?`<small>และอีก ${w.length-1} เรื่อง</small>`:""}</p>
    <div class="mh-act"><button type="button" class="btn btn-o" data-a="mtopen" data-v="${x.id}" aria-label="ดูรายละเอียด ${esc(x.n)}">รายละเอียด</button><button type="button" class="btn btn-p" data-a="mtcall" data-v="${x.id}" aria-label="โทรหา ${esc(x.n)}">${ic("phone")}โทร</button></div></div>`; }
 const mNext=x=>`<li><button type="button" class="go" data-a="mtopen" data-v="${x.id}">${mFace(x)}<span><b>${esc(x.n)}</b><small>${esc(mWhy(x)[0].s)}</small></span></button>${mFollow(x)}<button type="button" class="mh-call" data-a="mtcall" data-v="${x.id}" aria-label="โทรหา ${esc(x.n)}">${ic("phone")}</button></li>`;
-/* everyone on one 0-60 track; faces that would overlap move up a lane */
-function mRoad(all){ const l=[...all].sort((a,b)=>a.h-b.h), low=l.filter(mLow), avg=Math.round(l.reduce((a,x)=>a+x.h,0)/l.length), end=[], gap=14.6;
-  const at=l.map(x=>{ const p=Math.min(100,x.h/MT_GOAL*100); let r=end.findIndex(e=>p-e>=gap); if(r<0) r=end.length; end[r]=p; return [x,p,r]; });
-  return `<button type="button" class="mh-track" data-a="mtgo" data-v="all"><span class="mh-sum">ทำไปแล้วเฉลี่ย ${avg} ชม.</span><span class="mh-sub">เป้าคนละ ${MT_GOAL} ชม. เหลือ ${MT_WK} สัปดาห์</span>
-   <span class="mh-road" aria-hidden="true" style="--l:${end.length}">${at.map(([x,p,r])=>`<i class="${mLow(x)?"low":""}" style="--x:${p.toFixed(1)};--r:${r}">${x.ini}</i>`).join("")}<u style="--x:0">0</u><u style="--x:50">${MT_GOAL/2}</u><u style="--x:100">${MT_GOAL} ชม.</u></span>
-   ${low.length?`<span class="mh-risk"><span>อาจไม่ครบ ${low.length} คน: ${low.slice(0,3).map(x=>`${esc(x.n.split(" ")[0])} (${x.h} ชม.)`).join(", ")}${low.length>3?` และอีก ${low.length-3} คน`:""}</span></span>`:""}</button>`; }
+/* four students with the fewest hours, by full name */
+function mLeast(all){ const l=[...all].sort((a,b)=>a.h-b.h), avg=Math.round(l.reduce((a,x)=>a+x.h,0)/l.length);
+  return `<p class="mh-sum">ชั่วโมงน้อยที่สุด ${Math.min(4,l.length)} คน<small>เป้าคนละ ${MT_GOAL} ชม. เหลือ ${MT_WK} สัปดาห์ · ทุกคนเฉลี่ย ${avg} ชม.</small></p><ul class="mh-hl">${l.slice(0,4).map(x=>`<li><button type="button" data-a="mtopen" data-v="${x.id}"><b>${esc(x.n)}${mLow(x)?`<em>อาจไม่ครบ</em>`:""}</b><span class="hv"><strong>${x.h}</strong> / ${MT_GOAL} ชม.</span><span class="hb${mLow(x)?" low":""}" aria-hidden="true"><i style="width:${Math.min(100,x.h/MT_GOAL*100).toFixed(1)}%"></i></span></button></li>`).join("")}</ul>`; }
 const mQuote=(x,f)=>`<button type="button" class="mh-q" data-a="mtopen" data-v="${x.id}"><span class="qt">${f.t?`“${esc(f.t)}”`:"ร้านไม่ได้เขียนความเห็น"}</span><span class="qb">${mFace(x,40)}<span><b>${esc(x.n)}</b><small>${esc(f.shop)}</small></span>${mRate(f.s)}</span></button>`;
 R.mhome=()=>{ const all=mStus(), need=mNeedList(), u=mUnread(), m=MENT[MT_ME], wk=all.filter(x=>x.st==="work").length;
  return wrapApp(`<div class="hhead home-h mt-head mh-head"><img class="hwm" src="${MARK}" alt=""><div class="mh-top"><p class="mh-hi"><span aria-hidden="true">${m.ini}</span>สวัสดี ${esc(m.sn)}</p><h1 id="h1" tabindex="-1">${need.length?`มี ${need.length} คนที่ควรคุยด้วย`:"คุยครบทุกคนแล้ว"}</h1></div></div>
  <div class="pad mt-w mh-w"><section class="mh-first" aria-label="ควรคุยด้วย">${need.length?`<div class="mh-card">${mLead(need[0])}${need.length>1?`<ul class="mh-next">${need.slice(1,4).map(mNext).join("")}</ul>`:""}${need.length>4?`<button type="button" class="mh-more" data-a="mtgo" data-v="need">ดูทั้ง ${need.length} คน</button>`:""}</div>`:`<div class="mt-done">${ic("check")}<span>ถ้ามีเรื่องใหม่จะขึ้นตรงนี้</span></div>`}</section>
-  <section aria-labelledby="mt-h"><div class="sec-h" style="padding:0"><h2 id="mt-h">นักศึกษา ${all.length} คน</h2><button type="button" data-a="mtgo" data-v="all">ดูทั้งหมด ${ic("chev-r")}</button></div><div class="mh-card">${mRoad(all)}<div class="mh-foot">${[["กำลังทำงาน",wk,"work"],["ยังไม่มีงาน",all.length-wk,"none"]].map(([l,v,k])=>`<button type="button" data-a="mtgo" data-v="${k}"><b>${v}</b>${l}${ic("chev-r")}</button>`).join("")}</div></div></section>
+  <section aria-labelledby="mt-h"><div class="sec-h" style="padding:0"><h2 id="mt-h">นักศึกษา ${all.length} คน</h2><button type="button" data-a="mtgo" data-v="all">ดูทั้งหมด ${ic("chev-r")}</button></div><div class="mh-card">${mLeast(all)}<div class="mh-foot">${[["กำลังทำงาน",wk,"work"],["ยังไม่มีงาน",all.length-wk,"none"]].map(([l,v,k])=>`<button type="button" data-a="mtgo" data-v="${k}"><b>${v}</b>${l}${ic("chev-r")}</button>`).join("")}</div></div></section>
   <section aria-labelledby="mt-f"><div class="sec-h" style="padding:0"><h2 id="mt-f">ร้านเขียนถึงนักศึกษา</h2><button type="button" data-a="go" data-to="mfb">ดูทั้งหมด ${ic("chev-r")}</button></div>${u.length?`<div class="mh-card">${u.slice(0,3).map(([x,f])=>mQuote(x,f)).join("")}</div>`:`<div class="mt-done">${ic("check")}<span>อ่าน Feedback ครบแล้ว</span></div>`}</section></div>`); };
 const mFbRow=(x,f)=>`<button type="button" class="mt-row" data-a="mtopen" data-v="${x.id}">${mAv(x)}<span class="mt-tx"><b>${esc(x.n)}</b><small>${esc(f.shop)} · ${f.m}</small></span>${mRate(f.s)}</button>`;
 const MTF=[["all","ทั้งหมด",()=>true],["need","ควรคุยด้วย",mNeed],["work","กำลังทำงาน",x=>x.st==="work"],["none","ยังไม่มีงาน",x=>x.st!=="work"]];
