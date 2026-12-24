@@ -7,7 +7,7 @@
 <meta name="description" content="หางานพาร์ทไทม์ใกล้คุณ ที่ตรงกับเวลาว่าง ได้ทั้งรายได้ ทักษะ และชั่วโมงทำงานในโปรไฟล์">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Poppins:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap">
 <style>
 :root{
   --coral:#F37449;--orange:#FA9746;--rose:#D16F8A;--plum:#AF5577;--green:#88C887;--mint:#D4E6BD;
@@ -17,7 +17,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{font-family:"Kanit",system-ui,sans-serif;font-weight:300;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{font-family:"Poppins","Kanit",system-ui,sans-serif;font-weight:300;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{max-width:100%;display:block}
 a{color:inherit}
 b,strong{font-weight:500}
@@ -28,7 +28,7 @@ b,strong{font-weight:500}
 svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:14px;font:500 1rem/1 "Kanit",sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .25s var(--spring),box-shadow .25s,background .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:14px;font:500 1rem/1 "Poppins","Kanit",sans-serif;text-decoration:none;border:0;cursor:pointer;transition:transform .25s var(--spring),box-shadow .25s,background .2s}
 .btn svg.i{width:18px;height:18px;transition:transform .25s var(--spring)}
 .btn:hover svg.i{transform:translateX(4px)}
 .btn-p{background:var(--brick);color:#fff;box-shadow:0 12px 24px -14px rgba(113,35,25,.8)}
@@ -40,8 +40,8 @@ svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke
 .nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.85);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);transition:box-shadow .25s}
 .nav.sc{box-shadow:0 1px 0 var(--line)}
 .nav .wrap{display:flex;align-items:center;gap:20px;height:72px}
-.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 1.4rem "Poppins",sans-serif;letter-spacing:.03em;color:var(--ink)}
-.logo img{width:40px}
+.logo{display:flex;align-items:center;gap:.33em;text-decoration:none;font:600 1.4rem "Poppins",sans-serif;letter-spacing:.036em;color:var(--ink)}
+.logo img{width:1.69em}
 .nav ul{display:flex;gap:2px;list-style:none;margin:0 auto}
 .nav ul a{display:block;padding:10px 14px;border-radius:10px;text-decoration:none;color:var(--ink2);font-weight:400;position:relative}
 .nav ul a::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;border-radius:2px;background:var(--coral);transform:scaleX(0);transition:transform .25s var(--out)}
@@ -75,7 +75,7 @@ h1{font-weight:600;font-size:clamp(2.3rem,5vw,3.9rem);line-height:1.15;letter-sp
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .avs{display:flex;align-items:center;gap:12px;margin-top:32px;font-size:.92rem;color:var(--ink2)}
 .avs .stack{display:flex}
-.avs .stack span{width:36px;height:36px;border-radius:50%;border:2.5px solid var(--bg);margin-left:-10px;display:grid;place-items:center;font:600 .78rem "Kanit",sans-serif;color:#fff}
+.avs .stack span{width:36px;height:36px;border-radius:50%;border:2.5px solid var(--bg);margin-left:-10px;display:grid;place-items:center;font:600 .78rem "Poppins","Kanit",sans-serif;color:#fff}
 .avs .stack span:first-child{margin-left:0}
 .avs b{color:var(--ink)}
 
@@ -85,7 +85,7 @@ h1{font-weight:600;font-size:clamp(2.3rem,5vw,3.9rem);line-height:1.15;letter-sp
 .ring.r1{width:440px;height:440px}
 .ring.r2{width:320px;height:320px;border-style:solid;border-color:rgba(250,208,194,.6);animation-duration:60s;animation-direction:reverse}
 @keyframes spin{to{transform:rotate(360deg)}}
-.blob{position:absolute;width:360px;height:360px;border-radius:42% 58% 55% 45%/48% 42% 58% 52%;background:linear-gradient(140deg,var(--coral),var(--orange));opacity:.95;animation:pop .7s .2s var(--spring) backwards,morph 10s ease-in-out infinite}
+.blob{position:absolute;width:360px;height:360px;border-radius:42% 58% 55% 45%/48% 42% 58% 52%;background:var(--coral);opacity:.95;animation:pop .7s .2s var(--spring) backwards,morph 10s ease-in-out infinite}
 @keyframes morph{50%{border-radius:58% 42% 45% 55%/55% 58% 42% 45%;transform:rotate(8deg) scale(1.03)}}
 .phone{position:relative;width:250px;height:510px;border-radius:40px;background:#000;padding:10px;box-shadow:0 40px 60px -30px rgba(113,35,25,.7),inset 0 0 0 2px #712319;animation:pop .8s .35s var(--spring) backwards,bob 6s 1.2s ease-in-out infinite;z-index:2}
 @keyframes bob{50%{transform:translateY(-12px) rotate(-1.5deg)}}
@@ -122,7 +122,7 @@ h1{font-weight:600;font-size:clamp(2.3rem,5vw,3.9rem);line-height:1.15;letter-sp
 .fl.f3{left:10px;bottom:70px;animation:pop .7s 1s var(--spring) backwards,float 5.5s 1.8s ease-in-out infinite}
 .fl.f3 .ic{background:rgba(209,111,138,.18);color:var(--plum)}
 .fl .bar{width:90px;height:6px;border-radius:3px;background:var(--soft);margin-top:5px;overflow:hidden}
-.fl .bar i{display:block;height:100%;width:70%;border-radius:3px;background:linear-gradient(90deg,var(--coral),var(--orange));animation:fill 2s 1.2s var(--out) both}
+.fl .bar i{display:block;height:100%;width:70%;border-radius:3px;background:var(--coral);animation:fill 2s 1.2s var(--out) both}
 @keyframes fill{from{width:0}}
 @keyframes float{50%{transform:translateY(-10px)}}
 .spark{position:absolute;z-index:1;color:var(--orange);animation:twinkle 3s ease-in-out infinite}
@@ -145,14 +145,14 @@ h1{font-weight:600;font-size:clamp(2.3rem,5vw,3.9rem);line-height:1.15;letter-sp
 .band{background:var(--brick);color:#fff;border-radius:28px;margin-top:8px;padding:30px 24px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;position:relative;overflow:hidden}
 .band::before{content:"";position:absolute;width:240px;height:240px;border-radius:50%;background:rgba(250,151,70,.18);right:-60px;top:-120px}
 .band div{text-align:center;position:relative}
-.band b{display:block;font:600 clamp(1.7rem,3vw,2.4rem)/1.2 "Kanit",sans-serif;color:#fff}
+.band b{display:block;font:600 clamp(1.7rem,3vw,2.4rem)/1.2 "Poppins","Kanit",sans-serif;color:#fff}
 .band b em{font-style:normal;color:var(--orange)}
 .band>div>span{font-size:.92rem;color:#FAD0C2}
 @media (max-width:760px){.band{grid-template-columns:1fr 1fr;row-gap:24px}}
 
 /* sections */
 section.s{padding:96px 0}
-.kick{display:inline-flex;align-items:center;gap:8px;font:500 .95rem "Kanit",sans-serif;letter-spacing:0;color:#712319}
+.kick{display:inline-flex;align-items:center;gap:8px;font:500 .95rem "Poppins","Kanit",sans-serif;letter-spacing:0;color:#712319}
 .kick::before{content:"";width:18px;height:2px;border-radius:2px;background:currentColor}
 h2{font-weight:600;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.22;margin:10px 0 14px;letter-spacing:-.01em}
 .sub{color:var(--ink2);max-width:34em}
@@ -161,7 +161,7 @@ h2{font-weight:600;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.22;margin:
 /* steps */
 .seg{display:inline-flex;background:#fff;border-radius:14px;padding:4px;margin-top:22px;box-shadow:inset 0 0 0 1px var(--line);position:relative}
 .seg .pill{position:absolute;top:4px;bottom:4px;left:4px;border-radius:11px;background:var(--brick);transition:transform .45s var(--spring),width .45s var(--spring)}
-.seg button{position:relative;z-index:1;min-height:44px;padding:0 22px;border:0;background:none;font:400 1rem "Kanit",sans-serif;color:var(--ink2);cursor:pointer;transition:color .3s}
+.seg button{position:relative;z-index:1;min-height:44px;padding:0 22px;border:0;background:none;font:400 1rem "Poppins","Kanit",sans-serif;color:var(--ink2);cursor:pointer;transition:color .3s}
 .seg button[aria-selected="true"]{color:#fff}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;list-style:none;margin-top:48px}
 .step{background:#fff;border-radius:24px;padding:30px 26px;box-shadow:0 1px 0 var(--line),0 20px 40px -30px rgba(113,35,25,.4);position:relative;transition:transform .35s var(--spring),box-shadow .35s}
@@ -197,7 +197,7 @@ h2{font-weight:600;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.22;margin:
 .pin button{all:unset;cursor:pointer;display:block;position:relative}
 .pin button:focus-visible{outline:3px solid var(--brick);outline-offset:4px;border-radius:12px}
 .cmu{position:absolute;left:46%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center}
-.cmu .core{width:64px;height:64px;border-radius:50%;background:var(--brick);color:#fff;display:grid;place-items:center;font:600 .95rem "Kanit";z-index:1;box-shadow:0 0 0 6px #fff}
+.cmu .core{width:64px;height:64px;border-radius:50%;background:var(--brick);color:#fff;display:grid;place-items:center;font:600 .95rem "Poppins","Kanit";z-index:1;box-shadow:0 0 0 6px #fff}
 .cmu .pulse{position:absolute;width:64px;height:64px;border-radius:50%;background:var(--coral);opacity:.4;animation:pulse 2.4s ease-out infinite}
 .cmu .pulse.p2{animation-delay:1.2s}
 @keyframes pulse{to{transform:scale(3.2);opacity:0}}
@@ -209,7 +209,7 @@ h2{font-weight:600;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.22;margin:
 .searchbar .f small{color:var(--ink2);font-size:.8rem}
 .searchbar .f>div{min-width:0;flex:1}
 .searchbar .f label{display:block;font-weight:600;font-size:.9rem}
-.searchbar select{appearance:none;-webkit-appearance:none;width:100%;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23712319' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right center/14px;padding:2px 18px 2px 0;font:400 .8rem "Kanit",sans-serif;color:var(--ink2);cursor:pointer;border-radius:6px}
+.searchbar select{appearance:none;-webkit-appearance:none;width:100%;border:0;background:transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23712319' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right center/14px;padding:2px 18px 2px 0;font:400 .8rem "Poppins","Kanit",sans-serif;color:var(--ink2);cursor:pointer;border-radius:6px}
 .searchbar select:focus-visible{outline:2px solid var(--coral);outline-offset:2px}
 .sres{margin-top:12px;font-size:.9rem;color:var(--ink2);min-height:1.4em}
 .sres b{color:var(--ink)}
@@ -235,7 +235,7 @@ h2{font-weight:600;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.22;margin:
 .orbit .ctr img{width:56%}
 .spin{position:absolute;inset:0;animation:spin 36s linear infinite}
 .spin.rev{inset:22%;animation-duration:28s;animation-direction:reverse}
-.av{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;color:#fff;font:600 1.05rem "Kanit",sans-serif;border:4px solid #fff;box-shadow:0 10px 20px -10px rgba(113,35,25,.6)}
+.av{position:absolute;width:58px;height:58px;margin:-29px 0 0 -29px;border-radius:50%;color:#fff;font:600 1.05rem "Poppins","Kanit",sans-serif;border:4px solid #fff;box-shadow:0 10px 20px -10px rgba(113,35,25,.6)}
 .av.sm{width:44px;height:44px;margin:-22px 0 0 -22px}
 .av .up{display:grid;place-items:center;width:100%;height:100%;animation:spin 36s linear infinite reverse}
 .spin.rev .av .up{animation:spin 28s linear infinite}
@@ -261,7 +261,7 @@ h2{font-weight:600;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1.22;margin:
 .rcard .q{width:36px;height:36px;color:var(--blush)}
 .rcard p{color:var(--ink2);flex:1}
 .rcard .who{display:flex;gap:12px;align-items:center}
-.rcard .who>span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 .95rem "Kanit",sans-serif;flex:none}
+.rcard .who>span{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;font:600 .95rem "Poppins","Kanit",sans-serif;flex:none}
 .stars{display:block;color:#FA9746;letter-spacing:2px;font-size:.9rem}
 .dots{display:flex;gap:6px;justify-content:center}
 .dots button{width:10px;height:10px;border-radius:5px;border:0;background:var(--blush);cursor:pointer;transition:width .35s var(--spring),background .2s;padding:0}
@@ -292,7 +292,7 @@ details.closing p,details.opening-start p{opacity:0;transform:translateY(-10px)}
 footer{background:var(--brick);color:#FAD0C2;margin-top:96px;padding:64px 0 32px;border-radius:40px 40px 0 0}
 footer .top{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.14)}
 footer .logo{color:#fff}
-footer .logo img{width:40px}
+footer .logo img{width:1.69em}
 footer .lead2{color:#FAD0C2;margin:-10px 0 22px;max-width:34ch}
 footer h3{color:#fff;font-weight:500;font-size:1rem;margin-bottom:12px}
 footer ul{list-style:none;display:grid;gap:8px}
@@ -519,13 +519,13 @@ section.s>.wrap{position:relative;z-index:1}
   <div class="wrap">
     <div class="center rv"><span class="kick">นักศึกษาและร้านค้า</span><h2 id="for-h">เชื่อมโอกาสระหว่างนักศึกษาและผู้ประกอบการ</h2></div>
     <div class="steps aud">
-      <article class="step rv d1" style="background:linear-gradient(160deg,rgba(250,208,194,.55),rgba(250,208,194,.22))">
+      <article class="step rv d1" style="background:rgba(250,208,194,.45)">
         <span class="ic" style="background:#fff;color:#712319"><svg class="i"><use href="#i-user"/></svg></span>
         <h3>สำหรับนักศึกษา</h3>
         <p>ได้งานที่ตรงกับเวลาว่าง เห็นค่าตอบแทน (Token) ก่อนสมัคร และได้ทักษะกับชั่วโมงทำงานเก็บไว้ในโปรไฟล์</p>
         <div class="cta" style="margin-top:22px"><a class="btn btn-p" href="index.html">สมัครหางาน<svg class="i"><use href="#i-arrow"/></svg></a></div>
       </article>
-      <article class="step rv d2" id="for-emp" style="background:linear-gradient(160deg,rgba(209,111,138,.18),rgba(209,111,138,.07))">
+      <article class="step rv d2" id="for-emp" style="background:rgba(250,208,194,.45)">
         <span class="ic" style="background:#fff;color:#AF5577"><svg class="i"><use href="#i-store"/></svg></span>
         <h3>สำหรับร้านค้า/ผู้ประกอบการ</h3>
         <p>ลงประกาศโดยกรอกแค่ 5 ข้อ ประกาศจะถึงนักศึกษาที่ว่างตรงกับเวลาทำงานของร้าน และได้ช่วยนักศึกษาที่ต้องการรายได้ระหว่างเรียน</p>
