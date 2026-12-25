@@ -2985,7 +2985,7 @@ tr.clk:focus-visible{outline:2px solid #F37449;outline-offset:-2px}
       <li>หน้า Home เป็นแบบ marketplace: หมวดงาน แบนเนอร์ และแถวการ์ดงาน 3 แถวตามไฟล์ (งานใหม่ / ตรงทักษะ / ตรงคณะ)</li>
       <li>การ์ดงานบอกค่าตอบแทน สถานที่ และความตรงกับทักษะทันที ไม่ต้องกด «ดูรายละเอียด» ก่อน</li>
       <li>ตำแหน่งงานในหน้าร้านพับ/กางได้ แยก skill ที่ใช้กับ skill ที่จะได้พัฒนา</li>
-      <li>Mentor อยู่เฟสถัดไปตาม TOR หน้าเลือกบทบาทจึงยังกดไม่ได้ ดูแบบร่างได้จากกลุ่ม Mentor ในเมนูนี้</li><li>รอบรีวิว: เพิ่มหน้าใบสมัครของฉัน งานที่กำลังทำ Feedback ถึงนักศึกษา โปรไฟล์ร้าน และการแจ้งเตือน (กดกระดิ่งที่ Home)</li>
+      <li>Mentor เลือกได้จากหน้าเลือกบทบาทในเฟสนี้ กด «ต่อไป» แล้วเข้าหน้าแรก Mentor</li><li>รอบรีวิว: เพิ่มหน้าใบสมัครของฉัน งานที่กำลังทำ Feedback ถึงนักศึกษา โปรไฟล์ร้าน และการแจ้งเตือน (กดกระดิ่งที่ Home)</li>
       <li>ช่อง Username/Password ทำตามไฟล์ แต่ยังรอ LE ยืนยันว่าใช้ได้หรือต้องผ่าน CMU Account/Lifelong อย่างเดียว</li>
     </ul></div>
     <div class="note"><b>ลูกเล่น</b><ul><li>ทุกการเคลื่อนไหวใช้จังหวะเด้งแบบสปริงให้เข้ากับแบรนด์</li><li>โลโก้เด้งหน้า Welcome · สโลแกนพิมพ์เอง · หัวใจเด้ง · แถบทักษะวิ่ง · วงแหวนชั่วโมง · คอนเฟตตีตอนสมัครสำเร็จ</li><li>ผู้ที่ตั้งค่าลดการเคลื่อนไหวในเครื่องจะเห็นแบบนิ่ง</li></ul></div>
@@ -3161,8 +3161,8 @@ const SCREENS={
  esignup:{g:"emp",n:"สร้างบัญชีผู้ประกอบการ (ใหม่)",role:"guest"}, eob:{g:"emp",n:"สร้างโปรไฟล์ร้าน + แนบเอกสาร",role:"employer"}, epost:{g:"emp",n:"ลงประกาศงาน",role:"employer"}, ehome:{g:"emp",n:"Home ผู้ประกอบการ",role:"employer",nav:"home"}, eapps:{g:"emp",n:"ผู้สมัคร",role:"employer",nav:"home"},
  estu:{g:"emp",n:"Profile นศ. (มุมผู้ประกอบการ)",role:"employer",nav:"home"}, ework:{g:"emp",n:"Work · นศ. ที่ทำงาน",role:"employer",nav:"work"}, esum:{g:"emp",n:"สรุปผลงาน (ใหม่)",role:"employer"}, efeedback:{g:"emp",n:"Feedback ถึง Mentor",role:"employer",nav:"feedback"}, eprofile:{g:"emp",n:"โปรไฟล์ร้าน (ใหม่)",role:"employer",nav:"profile"},
  adash:{g:"adm",n:"Dashboard",role:"admin"}, ausers:{g:"adm",n:"User & Account",role:"admin"}, afin:{g:"adm",n:"Financial & Tax Receipt",role:"admin"}, aedr:{g:"adm",n:"e-Donation Rate (ใหม่)",role:"admin"}, ajobs:{g:"adm",n:"Job Post & Matching",role:"admin"}, ajob:{g:"adm",n:"รายละเอียดประกาศ (ใหม่)",role:"admin"}, avoc:{g:"adm",n:"VOC & Dispute",role:"admin"},
- mhome:{g:"men",n:"หน้าแรก Mentor",role:"mentor",nav:"home",off:true}, mstus:{g:"men",n:"นักศึกษาในความดูแล",role:"mentor",nav:"stus",off:true}, mstu:{g:"men",n:"รายละเอียดนักศึกษา",role:"mentor",nav:"stus",off:true}, mfb:{g:"men",n:"Feedback จากร้าน",role:"mentor",nav:"feedback",off:true}, mprofile:{g:"men",n:"โปรไฟล์ Mentor",role:"mentor",nav:"profile",off:true}};
-const GROUPS=[["start","เริ่มต้น","#F37449"],["stu","นักศึกษา","#D16F8A"],["emp","ผู้ประกอบการ","#88C887"],["adm","แอดมิน","#712319"],["men","Mentor","rgba(0,0,0,.3)"]];
+ mhome:{g:"men",n:"หน้าแรก Mentor",role:"mentor",nav:"home"}, mstus:{g:"men",n:"นักศึกษาในความดูแล",role:"mentor",nav:"stus"}, mstu:{g:"men",n:"รายละเอียดนักศึกษา",role:"mentor",nav:"stus"}, mfb:{g:"men",n:"Feedback จากร้าน",role:"mentor",nav:"feedback"}, mprofile:{g:"men",n:"โปรไฟล์ Mentor",role:"mentor",nav:"profile"}};
+const GROUPS=[["start","เริ่มต้น","#F37449"],["stu","นักศึกษา","#D16F8A"],["emp","ผู้ประกอบการ","#88C887"],["adm","แอดมิน","#712319"],["men","Mentor","#AF5577"]];
 
 
 /* Springboard Token: coral coin with the spring coil */
@@ -3237,7 +3237,7 @@ R.login=()=>`${topbar("",true).replace('class="ib"','class="ib ib-vis"')}<div cl
   <p class="priv" style="justify-content:center">${ic("info")}ต้นแบบ: กรอกอะไรก็ได้ ไม่มีการส่งข้อมูลจริง</p></div>`;
 R.role=()=>{const r=(k,t,d,i,bg,fg,off)=>`<button type="button" class="role" data-a="rolesel" data-v="${k}" aria-pressed="${S.roleSel===k}" ${off?"disabled":""}><span class="ri" style="background:${bg};color:${fg}">${ic(i)}</span><span><b>${t}</b><span>${d}</span></span><span class="chk">${ic("check")}</span></button>`;
  return `${topbar("",true).replace('class="ib"','class="ib ib-vis"')}<div class="auth"><div class="auth-h"><img src="${MARK}" alt=""><h1 id="h1" tabindex="-1">คุณคือใคร?</h1><p>เลือกครั้งเดียวตอนสมัคร เพื่อเปิดเมนูที่ตรงกับคุณ</p></div>
-  <div class="roles" role="group" aria-label="บทบาท">${r("student","Student","นักศึกษา มช. หางานและพัฒนาทักษะ","cap","#FAD0C2","#712319")}${r("employer","Entrepreneur","กิจการที่อยากจ้างนักศึกษา","building","#D4E6BD","#000000")}${r("mentor","Mentor","พี่เลี้ยงดูแลนักศึกษา · เปิดเฟสถัดไป","users","rgba(250,208,194,.45)","rgba(0,0,0,.65)",true)}</div>
+  <div class="roles" role="group" aria-label="บทบาท">${r("student","Student","นักศึกษา มช. หางานและพัฒนาทักษะ","cap","#FAD0C2","#712319")}${r("employer","Entrepreneur","กิจการที่อยากจ้างนักศึกษา","building","#D4E6BD","#000000")}${r("mentor","Mentor","พี่เลี้ยงดูแลนักศึกษา","users","#D16F8A","#000000")}</div>
   <button type="button" class="btn btn-g btn-blk" data-a="rolego" style="margin-top:auto">ต่อไป ${ic("chev-r")}</button></div>`;};
 const obSteps=n=>`<div class="steps" aria-label="ขั้นที่ ${n} จาก 3">${[1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</div>`;
 R.esignup=()=>`${topbar("",true).replace('class="ib"','class="ib ib-vis"')}<div class="auth">
@@ -3733,7 +3733,7 @@ R.estu=()=>{const a=APPLICANTS.find(x=>x.id===S.stuId)||APPLICANTS[0], acc=S.emp
   ${a.wd?`<div class="lock-note" style="background:rgba(250,208,194,.45);color:rgba(0,0,0,.65)">${ic("x")}<span><b>นักศึกษายกเลิกใบสมัครเมื่อ ${a.wd.d}</b><br>เหตุผล: ${esc(a.wd.r)}${a.wd.m?` · «${esc(a.wd.m)}»`:""}</span></div>`:acc?`<div class="lock-note">${ic("check")}<span>รับเข้าทำงานแล้ว · เบอร์ติดต่อ 08x-xxx-1234 · ขั้นถัดไป: ยืนยันข้อตกลงงาน</span></div>`:dec?`<div class="lock-note" style="background:rgba(250,208,194,.45);color:rgba(0,0,0,.65)">${ic("x")}<span>แจ้งผลไม่ผ่านแล้ว · เหตุผล: ${esc((S.emp.dr||{})[a.id]||"—")}</span></div>`:`<div class="row2"><button type="button" class="btn btn-o btn-danger" data-a="decline" data-v="${a.id}">ไม่ผ่าน</button><button type="button" class="btn btn-g" data-a="accept" data-v="${a.id}">${ic("check")} รับ</button></div><button type="button" class="linkb" style="align-self:center" data-a="askinfo" data-v="${a.id}">ขอข้อมูลเพิ่มเติม</button>`}
  </div>`);};
 R.ework=()=>wrapApp(`${topbar("Work",false)}<p class="pad" style="color:var(--muted);font-size:0.875rem;margin:4px 0 12px">นักศึกษาที่กำลังทำงานกับร้าน · ตกลงเวลาและการส่งงานกันเองทาง LINE หรืออีเมล ตอนจบงาน ระบบรวมชั่วโมงที่คุณอนุมัติไว้ให้ แค่กด «ส่งสรุป»</p>
- <div class="pad" style="display:grid;gap:12px">${WORKERS.map((w,i)=>{const ap=S.emp.approved.has(i);return `<div class="worker"><div class="t"><span class="av" style="background:${AVC[w.c]}">${w.ini}</span><div><b>${w.n}</b><small>ตำแหน่ง: ${w.pos}</small><small>เบอร์ 08x-xxx-${4410+i} · Mentor: เฟสถัดไป</small></div></div>
+ <div class="pad" style="display:grid;gap:12px">${WORKERS.map((w,i)=>{const ap=S.emp.approved.has(i);return `<div class="worker"><div class="t"><span class="av" style="background:${AVC[w.c]}">${w.ini}</span><div><b>${w.n}</b><small>ตำแหน่ง: ${w.pos}</small><small>เบอร์ 08x-xxx-${4410+i} · Mentor: ${(menOf(stuIdx(w.n))||{sn:"ยังไม่มี"}).sn}</small></div></div>
   <p class="wk-job">${ic(w.jt==="piece"?"file":"clock")}<span>${jtName(w.jt)} · ${esc(w.sched)}<small>${esc(w.span)}</small></span></p>
   ${sumBlock(w,i)}
   <div style="display:flex;gap:8px"><button type="button" class="btn btn-o btn-sm" data-a="fbgo" data-v="${i}" aria-label="ให้ Feedback ${w.n}">${ic("smile")}ให้ Feedback</button></div></div>`;}).join("")}</div>`);
@@ -3926,8 +3926,8 @@ R.avoc=()=>{const tb=S.adm.vocTab; const data={stu:[["ปภาวรินท�
  const rows=data[tb];
  return admShell("avoc",`<div class="adm-h"><div><h1 id="h1" tabindex="-1">VOC & Dispute Management</h1><p>เลขบนแท็บคือเรื่องใหม่ ถ้าไม่มีเรื่องใหม่จะไม่แสดงเลข</p></div><span class="sample">ข้อมูลตัวอย่าง</span></div>
  <div class="tabs" role="tablist"><button type="button" role="tab" aria-selected="${tb==="stu"}" data-a="vtab" data-v="stu">คำร้องเรียนนักศึกษา <span class="cnt">${data.stu.filter(r=>r[4]==="ใหม่").length}</span></button><button type="button" role="tab" aria-selected="${tb==="emp"}" data-a="vtab" data-v="emp">คำร้องเรียนผู้ประกอบการ <span class="cnt">2</span></button><button type="button" role="tab" aria-selected="${tb==="men"}" data-a="vtab" data-v="men">คำร้องเรียน Mentor</button></div>
- ${rows.length?`<div class="tbl"><table><thead><tr><th>${tb==="emp"?"นักศึกษาที่ถูกรายงาน":"ชื่อ"}</th><th>ประเภทคำร้องเรียน</th><th>คณะ</th><th>สถานประกอบการ</th><th>สถานะ</th></tr></thead><tbody>${rows.map(r=>`<tr class="clk" tabindex="0" data-a="vocd" data-n="${r[0]}" data-k="${r[1]}" data-s="${r[3]}" data-e="${tb==="emp"?1:""}"><td>${stuCell(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]==="ใหม่"?'<span class="tag t-new">ใหม่</span>':r[4]==="ปิดแล้ว"?'<span class="tag t-ok">ปิดแล้ว</span>':'<span class="tag t-blue">กำลังดำเนินการ</span>'}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty"><h2>ยังไม่มีคำร้องเรียน</h2><p>ระบบ Mentor เปิดใช้ในเฟสถัดไป</p></div>`}`);};
-/* ── Mentor (next phase, draft) · signed in as MENT[0] ── */
+ ${rows.length?`<div class="tbl"><table><thead><tr><th>${tb==="emp"?"นักศึกษาที่ถูกรายงาน":"ชื่อ"}</th><th>ประเภทคำร้องเรียน</th><th>คณะ</th><th>สถานประกอบการ</th><th>สถานะ</th></tr></thead><tbody>${rows.map(r=>`<tr class="clk" tabindex="0" data-a="vocd" data-n="${r[0]}" data-k="${r[1]}" data-s="${r[3]}" data-e="${tb==="emp"?1:""}"><td>${stuCell(r[0])}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]==="ใหม่"?'<span class="tag t-new">ใหม่</span>':r[4]==="ปิดแล้ว"?'<span class="tag t-ok">ปิดแล้ว</span>':'<span class="tag t-blue">กำลังดำเนินการ</span>'}</td></tr>`).join("")}</tbody></table></div>`:`<div class="empty"><h2>ยังไม่มีคำร้องเรียน</h2><p>เรื่องที่แจ้งเข้ามาจะแสดงที่นี่</p></div>`}`);};
+/* ── Mentor · signed in as MENT[0] ── */
 const MT_ME=0, MT_GOAL=60, MT_WK=4;
 const MSX=[
  ["ชนาธิป แสงคำ","ช","ปี 2","660610041","work","ดอยดิน คอฟฟี่ โรสเตอร์","พนักงานร้านกาแฟ",31,{d:"วันนี้ 09:20",no:"VOC-2569-0141",t:"ขาดกะ 2 ครั้งสัปดาห์นี้ ร้านติดต่อไม่ได้"},[["ต.ค. 2569",4,"เรียนรู้งานไว ลูกค้าชอบ อยากให้มาตรงเวลาขึ้นอีกนิด",0]]],
@@ -4174,7 +4174,7 @@ vp.addEventListener("click",e=>{
     case "sso": S.hist=[]; go("home"); toast("เข้าสู่ระบบด้วยบัญชีแล้ว (จำลอง)"); break;
     case "pw": { S.pw=!S.pw; const i=$("#lg-p",scr)||$("#es-p",scr); i.type=S.pw?"text":"password"; el.innerHTML=ic(S.pw?"eyeoff":"eye"); el.setAttribute("aria-label",S.pw?"ซ่อนรหัสผ่าน":"แสดงรหัสผ่าน"); break; }
     case "rolesel": S.roleSel=v; $$(".role",scr).forEach(b=>b.setAttribute("aria-pressed",b.dataset.v===v)); break;
-    case "rolego": go(S.roleSel==="employer"?"esignup":"ob1"); break;
+    case "rolego": if(S.roleSel==="mentor"){ S.hist=[]; go("mhome",false); } else go(S.roleSel==="employer"?"esignup":"ob1"); break;
     case "obtog": { const g=el.dataset.g; S.ob[g].has(v)?S.ob[g].delete(v):S.ob[g].add(v); el.setAttribute("aria-pressed",S.ob[g].has(v)); break; }
     case "dream": S.ob.dream=v; $("#f-dream",scr).value=v; break;
     case "ptest": ptestSheet(S.ptStep||0); break;
@@ -4571,7 +4571,7 @@ function donateSheet(){ sheet(`<div class="sh-h"><div><h2 id="shh">ยืนย�
   <div class="sh-f"><button type="button" class="btn btn-p btn-blk" data-a="donok">ยืนยันเติม Token</button></div>`);}
 
 /* ── shell ── */
-function buildMap(){ const m=$("#map"); let h=""; for(const [g,label,c] of GROUPS){ h+=`<p class="grp"><i style="background:${c}"></i>${label}</p>`; if(g==="start") h+=`<a class="maplink" href="landing.html" style="text-decoration:none">Landing page<small>หน้าเว็บแยก</small></a>`; for(const k in SCREENS){ const s=SCREENS[k]; if(s.g!==g) continue; h+=`<button type="button" data-jump="${k}" ${s.off?"":""}>${s.n}${s.off?"<small>เฟสถัดไป</small>":""}</button>`; } if(g==="adm") h+=`<a class="maplink" href="dispute-flow.html" style="text-decoration:none">Flow ระบบโต้แย้งชั่วโมง<small>หน้าเว็บแยก</small></a>`; } m.innerHTML=h; }
+function buildMap(){ const m=$("#map"); let h=""; for(const [g,label,c] of GROUPS){ h+=`<p class="grp"><i style="background:${c}"></i>${label}</p>`; if(g==="start") h+=`<a class="maplink" href="landing.html" style="text-decoration:none">Landing page<small>หน้าเว็บแยก</small></a>`; for(const k in SCREENS){ const s=SCREENS[k]; if(s.g!==g) continue; h+=`<button type="button" data-jump="${k}" >${s.n}</button>`; } if(g==="adm") h+=`<a class="maplink" href="dispute-flow.html" style="text-decoration:none">Flow ระบบโต้แย้งชั่วโมง<small>หน้าเว็บแยก</small></a>`; } m.innerHTML=h; }
 function syncShell(){
   $$("[data-jump]").forEach(b=>b.setAttribute("aria-current",b.dataset.jump===S.scr));
   const admin=SCREENS[S.scr].role==="admin"; const dev=admin?"desk":S.dev;
